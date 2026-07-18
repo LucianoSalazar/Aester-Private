@@ -1,0 +1,48 @@
+import { Router } from 'express';
+import {
+  googleWorkspaceStatus,
+  handleGoogleWorkspaceMessage,
+  prepareGoogleToolIntent,
+} from '../aester/google-workspace/google-tools.js';
+import { safePublicText } from '../aester/security/security_manager.js';
+
+const router = Router();
+
+router.get('/google-workspace/status', async (req, res) => {
+  try {
+    return res.json(await googleWorkspaceStatus());
+  } catch (err) {
+    return res.status(502).json({ ok: false, error: safePublicText(err.message || 'google workspace status error', 220) });
+  }
+});
+
+router.post('/google-workspace/intent', async (req, res) => {
+  try {
+    return res.json({ ok: true, ...prepareGoogleToolIntent(req.body || {}) });
+  } catch (err) {
+    return res.status(400).json({ ok: false, error: safePublicText(err.message || 'google workspace intent error', 220) });
+  }
+});
+
+router.post('/google-workspace/handle', async (req, res) => {
+  try {
+    const result = await handleGoogleWorkspaceMessage(req.body || {});
+    return res.json({
+      ...result,
+      texto: result.text || result.telegramText || '',
+      response: result.text || result.telegramText || '',
+      reply: result.text || result.telegramText || '',
+      answer: result.text || result.telegramText || '',
+      message: result.text || result.telegramText || '',
+    });
+  } catch (err) {
+    return res.status(502).json({
+      ok: false,
+      route: 'google_workspace',
+      telegramText: 'Mi rey, no pude procesar Google Workspace ahora mismo. No envie ni modifique nada.',
+      error: safePublicText(err.message || 'google workspace handler error', 220),
+    });
+  }
+});
+
+export default router;

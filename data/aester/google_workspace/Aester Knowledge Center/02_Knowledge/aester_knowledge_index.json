@@ -1,0 +1,375 @@
+{
+  "ok": true,
+  "owner": "Luciano",
+  "rootName": "Aester Knowledge Center",
+  "createdAt": "2026-07-03T17:49:06.467Z",
+  "updatedAt": "2026-07-11T21:55:37.118Z",
+  "entries": [
+    {
+      "id": "b1b88c34-2eb1-47e2-9a7f-be3b3bd750a3",
+      "title": "Reportaje - Trasplantes - 2026-07-03",
+      "type": "doc",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\05_Generated_Docs\\2026-07-03-Reportaje---Trasplantes---2026-07-03-b1b88c34.md",
+      "tags": [
+        "trasplantes",
+        "guarda",
+        "memoria",
+        "trata"
+      ],
+      "summary": "Documento vivo preparado en modo create_report_draft.",
+      "createdAt": "2026-07-03T17:49:06.499Z",
+      "updatedAt": "2026-07-03T17:49:06.499Z",
+      "source": "telegram",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "de2689ef-171c-412e-9650-2b64933a9c48",
+      "title": "Evento calendario - , ma�ana a 18:00",
+      "type": "calendar",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\08_Calendar\\aester_calendar_events.json",
+      "tags": [],
+      "summary": "Evento preparado para 2026-07-03 18:00.",
+      "createdAt": "2026-07-03T17:49:06.523Z",
+      "updatedAt": "2026-07-03T17:49:06.523Z",
+      "source": "telegram",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "9247745b-305c-47b7-afd4-a657b8c75cea",
+      "title": "Noticia - Trasplantes Y Quiero Verlo Mientras Escribes - 2026-07-03",
+      "type": "doc",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\05_Generated_Docs\\2026-07-03-Noticia---Trasplantes-Y-Quiero-Verlo-Mientras-Escribes---2026-07-03-9247745b.md",
+      "tags": [
+        "trasplantes",
+        "quiero",
+        "verlo",
+        "mientras",
+        "escribes"
+      ],
+      "summary": "Documento vivo preparado en modo create_news_draft.",
+      "createdAt": "2026-07-03T17:49:06.556Z",
+      "updatedAt": "2026-07-03T17:49:06.556Z",
+      "source": "telegram",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "253327f3-38b0-4dad-b3f6-cdb2b1638905",
+      "title": "Reportaje - Trasplantes - 2026-07-03",
+      "type": "doc",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\05_Generated_Docs\\2026-07-03-Reportaje---Trasplantes---2026-07-03-253327f3.md",
+      "tags": [
+        "trasplantes",
+        "guarda",
+        "memoria",
+        "trata"
+      ],
+      "summary": "Documento vivo preparado en modo report_draft.",
+      "createdAt": "2026-07-03T17:50:15.191Z",
+      "updatedAt": "2026-07-03T17:50:15.191Z",
+      "source": "telegram",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "350c10d1-79d7-4dc4-b773-274d4ce57775",
+      "title": "Noticia - Trasplantes Y Quiero Verlo Mientras Escribes - 2026-07-03",
+      "type": "doc",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\05_Generated_Docs\\2026-07-03-Noticia---Trasplantes-Y-Quiero-Verlo-Mientras-Escribes---2026-07-03-350c10d1.md",
+      "tags": [
+        "trasplantes",
+        "quiero",
+        "verlo",
+        "mientras",
+        "escribes"
+      ],
+      "summary": "Documento vivo preparado en modo news_draft.",
+      "createdAt": "2026-07-03T17:50:15.441Z",
+      "updatedAt": "2026-07-03T17:50:15.441Z",
+      "source": "telegram",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "63b8073c-3cf5-4743-b9e1-7aefef12fb2d",
+      "title": "Evento calendario - trabajar en reportaje a 18:00",
+      "type": "calendar",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\08_Calendar\\aester_calendar_events.json",
+      "tags": [
+        "trabajar"
+      ],
+      "summary": "Evento preparado para 2026-07-04 18:00.",
+      "createdAt": "2026-07-03T17:50:15.731Z",
+      "updatedAt": "2026-07-03T17:50:15.731Z",
+      "source": "telegram",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "e3b94ba7-db53-41fe-a727-af6872490635",
+      "title": "Plan semanal - trasplantes esta semana",
+      "type": "calendar",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\08_Calendar\\2026-07-03-Plan-semanal---trasplantes-esta-semana-e3b94ba7.md",
+      "tags": [
+        "semanal",
+        "trasplantes",
+        "semana",
+        "lunes",
+        "buscar",
+        "fuentes",
+        "martes",
+        "documentos"
+      ],
+      "summary": "Plan semanal propuesto para trasplantes esta semana. Requiere confirmacion antes de crear eventos reales.",
+      "createdAt": "2026-07-03T17:50:16.079Z",
+      "updatedAt": "2026-07-03T17:50:16.079Z",
+      "source": "telegram",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "0f1bfa77-ef65-473a-aced-5fcaac7860fc",
+      "title": "trasplantes",
+      "type": "memory",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\01_Memory\\2026-07-03-trasplantes-0f1bfa77.md",
+      "tags": [
+        "trasplantes",
+        "trata"
+      ],
+      "summary": "mi reportaje trata sobre trasplantes",
+      "createdAt": "2026-07-03T17:51:50.066Z",
+      "updatedAt": "2026-07-03T17:51:50.066Z",
+      "source": "telegram",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "415bea37-5f5c-4f70-a2e8-0849ff642f44",
+      "title": "Evento calendario - trabajar en reportaje",
+      "type": "calendar",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\08_Calendar\\aester_calendar_events.json",
+      "tags": [
+        "trabajar"
+      ],
+      "summary": "Evento preparado para 2026-07-04 18:00.",
+      "createdAt": "2026-07-03T17:51:52.047Z",
+      "updatedAt": "2026-07-03T17:51:52.047Z",
+      "source": "telegram",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "6b90b258-a044-419a-891d-e3e97f49f178",
+      "title": "Drive: mi prioridad es arreglar la interfaz Desktop",
+      "type": "memory",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\01_Memory\\2026-07-03-Drive-mi-prioridad-es-arreglar-la-interfaz-Desktop-6b90b258.md",
+      "tags": [
+        "prioridad",
+        "arreglar",
+        "interfaz",
+        "desktop"
+      ],
+      "summary": "mi prioridad es arreglar la interfaz Desktop",
+      "createdAt": "2026-07-03T18:16:02.068Z",
+      "updatedAt": "2026-07-03T18:16:02.068Z",
+      "source": "telegram",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "f11def94-18a2-4647-82d6-6c0de23cc432",
+      "title": "Drive: prueba real de sincronizacion cloud desde n8n oficial",
+      "type": "memory",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\01_Memory\\2026-07-03-Drive-prueba-real-de-sincronizacion-cloud-desde-n8n-oficial-f11def94.md",
+      "tags": [
+        "prueba",
+        "sincronizacion",
+        "cloud",
+        "desde",
+        "oficial"
+      ],
+      "summary": "prueba real de sincronizacion cloud desde n8n oficial",
+      "createdAt": "2026-07-03T18:46:14.143Z",
+      "updatedAt": "2026-07-03T18:46:14.143Z",
+      "source": "local-test",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "66b4d988-aa48-46b7-95d9-3900d7b90b26",
+      "title": "Documento Aester - Google Doc Titulado Prueba Cloud Sync Con El - 2026-07-03",
+      "type": "doc",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\05_Generated_Docs\\2026-07-03-Documento-Aester---Google-Doc-Titulado-Prueba-Cloud-Sync-Con-El---2026-07-03-66b4d988.md",
+      "tags": [
+        "documento",
+        "titulado",
+        "prueba",
+        "cloud",
+        "texto",
+        "desde",
+        "oficial"
+      ],
+      "summary": "Documento vivo preparado en modo news_draft.",
+      "createdAt": "2026-07-03T18:46:53.015Z",
+      "updatedAt": "2026-07-03T18:46:53.015Z",
+      "source": "local-test",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "9e55a44b-beff-4bcf-8037-00e3c3cad3b2",
+      "title": "Documento Aester - Prueba Final De Link Cloud - 2026-07-03",
+      "type": "doc",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\05_Generated_Docs\\2026-07-03-Documento-Aester---Prueba-Final-De-Link-Cloud---2026-07-03-9e55a44b.md",
+      "tags": [
+        "documento",
+        "prueba",
+        "final",
+        "cloud"
+      ],
+      "summary": "Documento vivo preparado en modo news_draft.",
+      "createdAt": "2026-07-03T18:48:48.904Z",
+      "updatedAt": "2026-07-03T18:48:48.904Z",
+      "source": "local-test",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "18750a68-6fcc-4a3c-bcc4-7f974f3a4c61",
+      "title": "Documento Aester - Prueba Final Super Ia - 2026-07-03",
+      "type": "doc",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\05_Generated_Docs\\2026-07-03-Documento-Aester---Prueba-Final-Super-Ia---2026-07-03-18750a68.md",
+      "tags": [
+        "documento",
+        "prueba",
+        "final",
+        "super"
+      ],
+      "summary": "Documento vivo preparado en modo news_draft.",
+      "createdAt": "2026-07-04T01:09:45.159Z",
+      "updatedAt": "2026-07-04T01:09:45.159Z",
+      "source": "codex-test",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "3aae1231-9255-4bb7-9294-a4ac774d7627",
+      "title": "Evento calendario - Prueba Sync",
+      "type": "calendar",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\08_Calendar\\aester_calendar_events.json",
+      "tags": [
+        "prueba"
+      ],
+      "summary": "Evento preparado para 2026-07-04 18:00.",
+      "createdAt": "2026-07-04T01:09:45.308Z",
+      "updatedAt": "2026-07-04T01:09:45.308Z",
+      "source": "codex-test",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    },
+    {
+      "id": "dc7025d8-4455-49b8-b474-8acc7b545da9",
+      "title": "Documento Aester - Documento De Google Llamado Prueba Final Y : - 2026-07-11",
+      "type": "doc",
+      "driveFileId": "",
+      "url": "",
+      "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\05_Generated_Docs\\2026-07-11-Documento-Aester---Documento-De-Google-Llamado-Prueba-Final-Y---2026-07-11-dc7025d8.md",
+      "tags": [
+        "documento",
+        "llamado",
+        "prueba",
+        "final",
+        "escribe",
+        "integracion",
+        "funcionando",
+        "hagas"
+      ],
+      "summary": "Documento vivo preparado en modo news_draft.",
+      "createdAt": "2026-07-11T21:55:37.118Z",
+      "updatedAt": "2026-07-11T21:55:37.118Z",
+      "source": "desktop",
+      "owner": "Luciano",
+      "sync": {
+        "provider": "google_drive",
+        "state": "local_mirror_pending_n8n_sync"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "owner": "Luciano",
+  "events": [
+    {
+      "id": "63b8073c-3cf5-4743-b9e1-7aefef12fb2d",
+      "title": "trabajar en reportaje a 18:00",
+      "date": "2026-07-04",
+      "time": "18:00",
+      "source": "telegram",
+      "createdAt": "2026-07-03T17:50:15.615Z",
+      "status": "local_pending_google_calendar_sync"
+    },
+    {
+      "id": "415bea37-5f5c-4f70-a2e8-0849ff642f44",
+      "title": "trabajar en reportaje",
+      "date": "2026-07-04",
+      "time": "18:00",
+      "source": "telegram",
+      "createdAt": "2026-07-03T17:51:52.020Z",
+      "status": "local_pending_google_calendar_sync"
+    },
+    {
+      "id": "3aae1231-9255-4bb7-9294-a4ac774d7627",
+      "title": "Prueba Sync",
+      "date": "2026-07-04",
+      "time": "18:00",
+      "source": "codex-test",
+      "createdAt": "2026-07-04T01:09:45.290Z",
+      "status": "local_pending_google_calendar_sync"
+    }
+  ],
+  "updatedAt": "2026-07-04T01:09:45.290Z"
+}

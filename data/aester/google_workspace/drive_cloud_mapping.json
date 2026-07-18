@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "rootFolderId": "1ZMtmbDSBZocm4iNKCugwdT4oikHapMg-",
+  "rootLink": "https://drive.google.com/drive/folders/1ZMtmbDSBZocm4iNKCugwdT4oikHapMg-",
+  "folders": {
+    "__root": "1ZMtmbDSBZocm4iNKCugwdT4oikHapMg-",
+    "00_Inbox": "1Lp7VbI9ANJMzica1EzB3KS0dZ9zQOpQ5",
+    "01_Memory": "1UD9JrqoEL0_VjtvmL5oJHLGhTrs7-GwH",
+    "02_Knowledge": "1mpqFwYS5IU8A0rX_9ss3s55Hqj4xLLQM",
+    "03_Sources": "1ErITAJZnFdG-gKHL1nzSnNr1LD2LInGM",
+    "04_Journalism": "1KuA9XE37W9snfOofHKTdn7y1SxqvgBbc",
+    "05_Generated_Docs": "1KMq0QayGYhyxz6fRtkZSl5ZMDs9VCKzJ",
+    "06_Downloads": "1SLs_a1D3DGnP2a1Xk78rHX7VFBj7ugAz",
+    "07_Finance": "16YISGkMu5SjqQf-JjcqdwluycD9JsotT",
+    "08_Calendar": "1jdam5ZPgO9NQEjt3ZossPRvbL09jQ1vK",
+    "09_Gmail_Drafts_Metadata": "1-v4knelE-Oh5vxRVX8UdOwBKmgFcvz1k",
+    "10_Backups": "1djmQwprRdyBlgJE55j1Bo0jr5_JWYWlK",
+    "99_Logs": "1xwU1xdSTlsPOmvx5bQqc7_FczlvF57Yv"
+  },
+  "files": {
+    "aester_knowledge_index_json": "1BVlVHUeZRNf_9P0eEPUEU3L6YjxEVL53",
+    "aester_knowledge_index_md": "11i1PLYaj-O2MerYlD11spOk8fdBjG6qT"
+  },
+  "updatedAt": "2026-07-04T01:09:51.818Z",
+  "folderLinks": {
+    "00_Inbox": "https://drive.google.com/drive/folders/1Lp7VbI9ANJMzica1EzB3KS0dZ9zQOpQ5",
+    "01_Memory": "https://drive.google.com/drive/folders/1UD9JrqoEL0_VjtvmL5oJHLGhTrs7-GwH",
+    "02_Knowledge": "https://drive.google.com/drive/folders/1mpqFwYS5IU8A0rX_9ss3s55Hqj4xLLQM",
+    "03_Sources": "https://drive.google.com/drive/folders/1ErITAJZnFdG-gKHL1nzSnNr1LD2LInGM",
+    "04_Journalism": "https://drive.google.com/drive/folders/1KuA9XE37W9snfOofHKTdn7y1SxqvgBbc",
+    "05_Generated_Docs": "https://drive.google.com/drive/folders/1KMq0QayGYhyxz6fRtkZSl5ZMDs9VCKzJ",
+    "06_Downloads": "https://drive.google.com/drive/folders/1SLs_a1D3DGnP2a1Xk78rHX7VFBj7ugAz",
+    "07_Finance": "https://drive.google.com/drive/folders/16YISGkMu5SjqQf-JjcqdwluycD9JsotT",
+    "08_Calendar": "https://drive.google.com/drive/folders/1jdam5ZPgO9NQEjt3ZossPRvbL09jQ1vK",
+    "09_Gmail_Drafts_Metadata": "https://drive.google.com/drive/folders/1-v4knelE-Oh5vxRVX8UdOwBKmgFcvz1k",
+    "10_Backups": "https://drive.google.com/drive/folders/1djmQwprRdyBlgJE55j1Bo0jr5_JWYWlK",
+    "99_Logs": "https://drive.google.com/drive/folders/1xwU1xdSTlsPOmvx5bQqc7_FczlvF57Yv"
+  }
+}

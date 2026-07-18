@@ -1,0 +1,67 @@
+{
+  "phase": 11,
+  "generated_at": "2026-07-16T22:54:07.000Z",
+  "passed": true,
+  "backup": {
+    "path": "D:\\Aester\\Backups\\memory-repair-fase-11-2026-07-16_184301",
+    "files": 8889,
+    "bytes": 790284685
+  },
+  "tests": {
+    "memory_identity_sse": { "passed": 20, "total": 20 },
+    "actions_integrations": { "passed": 18, "total": 18, "env_loaded": true },
+    "secure_gateway": { "passed": 5, "total": 5 },
+    "cognitive_golden": { "passed": 60, "total": 60, "false_memory_confirmations": 0 },
+    "memory_path_comparison": { "passed": 3, "total": 3 },
+    "identity_contamination_matches": 0,
+    "frontend_build": "passed",
+    "orion_command_scopes": { "passed": 7, "total": 7 }
+  },
+  "runtime": {
+    "single_listeners": {
+      "5678": true,
+      "8001": true,
+      "8787": true,
+      "9999": true
+    },
+    "backend": "OPERATIONAL",
+    "memory": "OPERATIONAL",
+    "n8n_local": "OPERATIONAL",
+    "gateway_local": "OPERATIONAL",
+    "ollama": {
+      "status": "DEGRADED",
+      "connected": true,
+      "local_only_active": true,
+      "selected_model": "qwen2.5:1.5b"
+    },
+    "orion": {
+      "command_bridge": "OPERATIONAL",
+      "config_validator": "ok",
+      "memory_auditor": "ok",
+      "model_checker": "ok",
+      "router_checker": "ok",
+      "global_status": "critical_due_to_external_tunnel",
+      "remaining_external_issue": "Cloudflare tunnel unavailable"
+    }
+  },
+  "protected_integrations": {
+    "gmail_canonical_route": "configured_and_tested",
+    "calendar": "tested",
+    "drive": "mapping_ready_and_tested",
+    "docs": "tested",
+    "weather": "ready_and_tested",
+    "spotify": "ready_and_tested",
+    "youtube": "contract_tested",
+    "telegram": "real_delivery_7_of_7_in_phase10",
+    "n8n": "operational_and_tested",
+    "pending_actions": "tested_no_pending_runtime_items",
+    "voice_endpoint": "ok",
+    "voice_files_modified_by_memory_commits": false
+  },
+  "known_non_memory_conditions": [
+    "Cloudflare public tunnel is unavailable; local n8n and Gateway remain operational.",
+    "Ollama is connected and serving qwen2.5:1.5b in local-only mode, but cognitive-health classifies that runtime state as DEGRADED.",
+    "The legacy Quick Access Mail module requires its separate AESTER_N8N_MAIL_* configuration; the canonical Google Workspace Gmail route reports configured.",
+    "Historical logs contain prior timeout/error lines and Orion reports log-rotation attention items."
+  ]
+}

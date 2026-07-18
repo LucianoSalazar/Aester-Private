@@ -1,0 +1,42 @@
+{
+  "themeHue": 360,
+  "controls": {
+    "rotation": 5,
+    "resolution": 64,
+    "distortion": 3,
+    "reactivity": 2,
+    "sensitivity": 9.5
+  },
+  "chatInputHidden": false,
+  "nucleusHidden": true,
+  "appearance": {
+    "glow": 2,
+    "variant": "balanced",
+    "nucleusStyle": "halo"
+  },
+  "motion": {
+    "enabled": true,
+    "intensity": 2,
+    "speed": 2,
+    "reduced": false
+  },
+  "voice": {
+    "ttsEnabled": true,
+    "volume": 1,
+    "rate": 1.4,
+    "voiceName": "",
+    "pushToTalk": true,
+    "conversationMode": true,
+    "bargeIn": true
+  },
+  "miniAester": {
+    "visible": true,
+    "size": 1.25,
+    "motion": 0.65,
+    "cursorFollow": true,
+    "alwaysVisible": false,
+    "x": 1090.5,
+    "y": 301.6000061035156
+  },
+  "updatedAt": "2026-07-16T23:05:50.392Z"
+}

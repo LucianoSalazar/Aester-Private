@@ -1,0 +1,235 @@
+{
+  "test": "semantic_classifier_deterministic_vs_fast_vs_smart",
+  "generated_at": "2026-07-15T00:58:23.901Z",
+  "execution_performed": false,
+  "models_changed": false,
+  "cases": [
+    {
+      "id": "spotify",
+      "text": "Aester, abre Spotify",
+      "expected": "open_spotify_search"
+    },
+    {
+      "id": "youtube",
+      "text": "pon jazz en YouTube",
+      "expected": "play_youtube_search_safe"
+    },
+    {
+      "id": "choice",
+      "text": "quiero escuchar jazz",
+      "expected": "music_platform_choice"
+    },
+    {
+      "id": "word",
+      "text": "crea un documento Word que diga: hola",
+      "expected": "create_word_document"
+    },
+    {
+      "id": "conversation",
+      "text": "como estas hoy",
+      "expected": "conversation"
+    }
+  ],
+  "engines": {
+    "deterministic": {
+      "model": "rules",
+      "rows": [
+        {
+          "id": "spotify",
+          "normalized": "abre Spotify",
+          "type": "action",
+          "action": "open_spotify_search",
+          "parameters": {
+            "action": "open_spotify_search",
+            "query": "musica para estudiar"
+          },
+          "confidence": 0.94,
+          "reason": "deterministic_alias",
+          "schema_valid": true,
+          "correct": true
+        },
+        {
+          "id": "youtube",
+          "normalized": "pon jazz en YouTube",
+          "type": "action",
+          "action": "play_youtube_search_safe",
+          "parameters": {
+            "action": "play_youtube_search_safe",
+            "query": "jazz"
+          },
+          "confidence": 0.94,
+          "reason": "deterministic_alias",
+          "schema_valid": true,
+          "correct": true
+        },
+        {
+          "id": "choice",
+          "normalized": "quiero escuchar jazz",
+          "type": "action",
+          "action": "music_platform_choice",
+          "parameters": null,
+          "confidence": 0.82,
+          "reason": "deterministic_alias",
+          "schema_valid": true,
+          "correct": true
+        },
+        {
+          "id": "word",
+          "normalized": "crea un documento Word que diga: hola",
+          "type": "action",
+          "action": "create_word_document",
+          "parameters": {
+            "action": "create_word_document",
+            "title": "Documento Aester",
+            "content": "hola",
+            "filename": "documento_aester"
+          },
+          "confidence": 0.9,
+          "reason": "deterministic_alias",
+          "schema_valid": true,
+          "correct": true
+        },
+        {
+          "id": "conversation",
+          "normalized": "como estas hoy",
+          "type": "conversation",
+          "action": "conversation",
+          "parameters": null,
+          "confidence": 1,
+          "reason": "no_deterministic_action",
+          "schema_valid": true,
+          "correct": true
+        }
+      ],
+      "summary": {
+        "total": 5,
+        "schema_valid": 5,
+        "correct": 5,
+        "accuracy": 1
+      }
+    },
+    "fast": {
+      "model": "qwen2.5:1.5b",
+      "rows": [
+        {
+          "id": "spotify",
+          "type": "action|conversation",
+          "action": "open_spotify_search",
+          "parameters": {},
+          "confidence": 0,
+          "reason": "text contains 'Aester, abre Spotify'",
+          "schema_valid": false,
+          "correct": false
+        },
+        {
+          "id": "youtube",
+          "type": "action|conversation",
+          "action": "open_youtube_search",
+          "parameters": {},
+          "confidence": 0,
+          "reason": "text contains 'pon jazz en YouTube'",
+          "schema_valid": false,
+          "correct": false
+        },
+        {
+          "id": "choice",
+          "type": "action|conversation",
+          "action": "music_platform_choice",
+          "parameters": {},
+          "confidence": 0,
+          "reason": "text contains 'quiero escuchar jazz'",
+          "schema_valid": false,
+          "correct": false
+        },
+        {
+          "id": "word",
+          "type": "action|conversation",
+          "action": "create_word_document",
+          "parameters": {},
+          "confidence": 0,
+          "reason": "text contains 'crea un documento Word que diga: hola'",
+          "schema_valid": false,
+          "correct": false
+        },
+        {
+          "id": "conversation",
+          "type": "action|conversation",
+          "action": "conversation",
+          "parameters": {},
+          "confidence": 0,
+          "reason": "text contains 'como estas hoy'",
+          "schema_valid": false,
+          "correct": false
+        }
+      ],
+      "summary": {
+        "total": 5,
+        "schema_valid": 0,
+        "correct": 0,
+        "accuracy": 0
+      }
+    },
+    "smart": {
+      "model": "qwen3:4b",
+      "rows": [
+        {
+          "id": "spotify",
+          "type": "",
+          "action": "",
+          "parameters": null,
+          "confidence": null,
+          "reason": "",
+          "schema_valid": false,
+          "correct": false
+        },
+        {
+          "id": "youtube",
+          "type": "",
+          "action": "",
+          "parameters": null,
+          "confidence": null,
+          "reason": "",
+          "schema_valid": false,
+          "correct": false
+        },
+        {
+          "id": "choice",
+          "type": "",
+          "action": "",
+          "parameters": null,
+          "confidence": null,
+          "reason": "",
+          "schema_valid": false,
+          "correct": false
+        },
+        {
+          "id": "word",
+          "type": "",
+          "action": "",
+          "parameters": null,
+          "confidence": null,
+          "reason": "",
+          "schema_valid": false,
+          "correct": false
+        },
+        {
+          "id": "conversation",
+          "type": "",
+          "action": "",
+          "parameters": null,
+          "confidence": null,
+          "reason": "",
+          "schema_valid": false,
+          "correct": false
+        }
+      ],
+      "summary": {
+        "total": 5,
+        "schema_valid": 0,
+        "correct": 0,
+        "accuracy": 0
+      }
+    }
+  },
+  "decision": "deterministic_first_for_registered_basic_commands; model_only_for_real_ambiguity_after_schema_validation"
+}

@@ -1,0 +1,53 @@
+{
+  "phase": 5,
+  "workflow_backup": "backups/presence/master_20260714_010135/fase5/n8n_workflows_before_phase5.json",
+  "before": {
+    "main_action_webhook_survived_clean_restart": false,
+    "main_activation_error": "telegram_trigger_registration_failed",
+    "google_provider_failure_response_was_structured": false,
+    "google_oauth_state": "invalid_expired_or_revoked_grant",
+    "n8n_listen_address": "::"
+  },
+  "repairs": {
+    "google_provider_nodes_continue_on_error": 11,
+    "google_normalizers_with_safe_error_guard": 10,
+    "structured_google_error_code": "UPSTREAM_AUTH_OR_PROVIDER_ERROR",
+    "disabled_broken_node": "Telegram Trigger",
+    "telegram_send_node_preserved": true,
+    "main_action_webhook_preserved": true,
+    "n8n_user_listen_address": "127.0.0.1"
+  },
+  "after": {
+    "active_workflows": [
+      "Aester Web Search",
+      "Aester Main Orchestrator",
+      "Aester Google Workspace Cloud Bridge"
+    ],
+    "registered_webhooks": [
+      "aester",
+      "aester-action",
+      "aester-google-workspace-cloud-bridge"
+    ],
+    "main_action_webhook_survived_clean_restart": true,
+    "weather_via_main_http_status": 200,
+    "google_failure_via_main_http_status": 503,
+    "google_failure_response_is_structured": true,
+    "n8n_listen_address": "127.0.0.1",
+    "stored_cloudflare_tunnel_reachable": false
+  },
+  "external_blockers": [
+    "Reautorizar las credenciales OAuth de Gmail, Google Calendar, Google Docs y Google Drive en n8n.",
+    "Agregar lectura limitada de Gmail; el workflow sólo contiene crear borrador y enviar.",
+    "Agregar eliminación o papelera para Docs antes de una prueba de ciclo de vida real.",
+    "Agregar eliminación o papelera para Drive antes de crear carpetas temporales.",
+    "El webhook no aplica autenticación de cabecera; se mantiene limitado a loopback y sin túnel alcanzable."
+  ],
+  "privacy": {
+    "secrets_logged": false,
+    "email_sent": false,
+    "email_body_logged": false,
+    "calendar_event_created": false,
+    "document_created": false,
+    "drive_folder_created": false
+  }
+}

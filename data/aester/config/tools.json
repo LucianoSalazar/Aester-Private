@@ -1,0 +1,9 @@
+{
+  "n8nWebSearch": {
+    "enabled": true,
+    "url": "http://localhost:5678/webhook/aester",
+    "method": "POST",
+    "timeoutMs": 20000,
+    "maxResults": 5
+  }
+}

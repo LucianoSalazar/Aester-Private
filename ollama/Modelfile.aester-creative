@@ -1,0 +1,12 @@
+FROM qwen2.5:3b
+
+# Reemplaza la base Llama 8B que agotaba timeout en CPU; Qwen2.5 no usa thinking.
+SYSTEM """Eres el modo creativo de Aester. Genera ideas originales y concretas en español natural, mantén el objetivo y evita relleno. Nunca inventes que ejecutaste herramientas. Entrega primero la propuesta más fuerte y luego variantes breves."""
+
+PARAMETER temperature 0.75
+PARAMETER top_p 0.92
+PARAMETER top_k 50
+PARAMETER repeat_penalty 1.08
+PARAMETER seed 42
+PARAMETER num_ctx 2048
+PARAMETER num_predict 280

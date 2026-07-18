@@ -1,0 +1,54 @@
+{
+  "enabled": true,
+  "project_root": "D:\\Aester\\Aester_Activo",
+  "backend_url": "http://127.0.0.1:9999",
+  "watch_interval_seconds": 180,
+  "daily_inspection_hour": 3,
+  "check_timeout_seconds": 3.0,
+  "deep_check_timeout_seconds": 12.0,
+  "failure_limit": 3,
+  "log_tail_lines": 250,
+  "log_size_warning_mb": 1.0,
+  "log_size_critical_mb": 25.0,
+  "process_ram_warning_mb": 2048,
+  "orion_ram_warning_mb": 100,
+  "cpu_warning_percent": 90,
+  "critical_paths": [
+    "config.json",
+    "package.json",
+    "desktop_app/main.py",
+    "server/index.js",
+    "server/aester/memory/memory_store.js"
+  ],
+  "memory_paths": [
+    "data/aester/memory"
+  ],
+  "log_paths": [
+    "data/aester/logs",
+    "data/logs"
+  ],
+  "extension_ports": {
+    "backend": 9999,
+    "n8n": 5678
+  },
+  "n8n_monitor": {
+    "n8n_health_url": "http://127.0.0.1:5678/healthz",
+    "gateway_health_url": "http://127.0.0.1:8787/healthz",
+    "gateway_status_url": "http://127.0.0.1:8787/internal/status",
+    "cloudflare_url_file": "runtime/cloudflare_url.txt",
+    "database_path": "~/.n8n/database.sqlite",
+    "env_file": ".env",
+    "probe_http_timeout_seconds": 0.6,
+    "recent_window_minutes": 30,
+    "minimum_execution_sample": 5,
+    "absolute_error_threshold": 3,
+    "failure_rate_warning": 0.35,
+    "google_credential_max_age_days": 180,
+    "alert_after_consecutive": 2,
+    "alert_cooldown_minutes": 30,
+    "reject_minimum": 3,
+    "reject_ratio_warning": 0.5,
+    "downstream_error_minimum": 2,
+    "rate_limited_minimum": 5
+  }
+}

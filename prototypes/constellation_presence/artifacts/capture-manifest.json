@@ -1,0 +1,116 @@
+{
+  "size": [
+    640,
+    420
+  ],
+  "frames_per_gif": 20,
+  "states": {
+    "reposo": {
+      "label": "REPOSO",
+      "png": "artifacts\\screenshots\\reposo.png",
+      "gif": "artifacts\\gifs\\reposo.gif",
+      "png_sha256": "bae3fe4a516194c9a972a75e0b65751643b12b35bd0c8c3542fda35aa46a4cd9",
+      "gif_sha256": "552a853977beeb84bdc6ae2b2f72af938382a6a8b413cb126a9b600435c35baf"
+    },
+    "atencion": {
+      "label": "ATENCIÓN",
+      "png": "artifacts\\screenshots\\atencion.png",
+      "gif": "artifacts\\gifs\\atencion.gif",
+      "png_sha256": "4de4f3fc242476f4d22e77bf652bdb9599e6ec72781bec6e640bbcbf0c1d35ea",
+      "gif_sha256": "13097f9a28fc980dc043c85c1f36d68ae51af6e7e78e0ad4507e978aba8fe250"
+    },
+    "activacion": {
+      "label": "ACTIVACIÓN",
+      "png": "artifacts\\screenshots\\activacion.png",
+      "gif": "artifacts\\gifs\\activacion.gif",
+      "png_sha256": "ead684695d71e87483317355abe2cfd9837a3d706f6d092bcbd66a790695d82b",
+      "gif_sha256": "4325f6713c929b10c02cedf179010c373dad24927dd7c91063e2a6c51c620a8c"
+    },
+    "escuchando": {
+      "label": "ESCUCHANDO",
+      "png": "artifacts\\screenshots\\escuchando.png",
+      "gif": "artifacts\\gifs\\escuchando.gif",
+      "png_sha256": "dbcf6a2603f52f2e325b13dc44ff2124791e32c11f89ffe8914e7492d6d5fbf1",
+      "gif_sha256": "7f2aaf81f2c9cccf8f46421ee93e5d6c5b18ddd40568f82b5a20f15780f889b0"
+    },
+    "comprendiendo": {
+      "label": "COMPRENDIENDO",
+      "png": "artifacts\\screenshots\\comprendiendo.png",
+      "gif": "artifacts\\gifs\\comprendiendo.gif",
+      "png_sha256": "38e80419efdefca72b65fd654fb482dc16cab82409e804cb7fa8924a2636bf27",
+      "gif_sha256": "3eb58d5b1df76d7cf331e0565ab3bc9665720f0557b1f8cea4c8d502eb5b316f"
+    },
+    "pensando": {
+      "label": "PENSANDO",
+      "png": "artifacts\\screenshots\\pensando.png",
+      "gif": "artifacts\\gifs\\pensando.gif",
+      "png_sha256": "b59c8ef926731e35d7cba51f7db228bddb0c2f47003a0a1a090ba6b53b6b648e",
+      "gif_sha256": "a56bd11906d3674a05b63526841e80926caf13a1780e86f902955ce3498d9624"
+    },
+    "hablando": {
+      "label": "HABLANDO",
+      "png": "artifacts\\screenshots\\hablando.png",
+      "gif": "artifacts\\gifs\\hablando.gif",
+      "png_sha256": "d0d2e004ed74a1a2448adb2732bc955d5103a563efa2751a752530eb309ad7ce",
+      "gif_sha256": "7b06f08d094ec9ac454ab41aebe65513728239860de5f402ec1f0ed1f8211e7b"
+    },
+    "ejecutando": {
+      "label": "EJECUTANDO",
+      "png": "artifacts\\screenshots\\ejecutando.png",
+      "gif": "artifacts\\gifs\\ejecutando.gif",
+      "png_sha256": "87e6c9fdd792ce9b18a43056f08d55fed437ef6b3c6722c046901a82d974cd4e",
+      "gif_sha256": "1420d0caf03e008f020c877b00939e76b8a2a909940435f40e91b9cf7c2a4bea"
+    },
+    "exito": {
+      "label": "ÉXITO",
+      "png": "artifacts\\screenshots\\exito.png",
+      "gif": "artifacts\\gifs\\exito.gif",
+      "png_sha256": "d14466040c5d4d37e1f5db8af597538e84104d5a66923ca0c5eeac2ce239a19c",
+      "gif_sha256": "78c636ab72970b57613e3e980ea5d9b59b019008abbbbcf2ecf7ef0f142f1d12"
+    },
+    "error": {
+      "label": "ERROR",
+      "png": "artifacts\\screenshots\\error.png",
+      "gif": "artifacts\\gifs\\error.gif",
+      "png_sha256": "f5336acec2b3d149699cb336dddc8889a7423747cf77d45d6b12caf61fc03e38",
+      "gif_sha256": "8cd61f3c55f607fdb64e7c88c7729f599d2a8559721400c8300ab5fa21271433"
+    },
+    "confusion": {
+      "label": "CONFUSIÓN",
+      "png": "artifacts\\screenshots\\confusion.png",
+      "gif": "artifacts\\gifs\\confusion.gif",
+      "png_sha256": "f684273949f5554039d9e19009c01a98c900591039ae14f514ca9de220bf329a",
+      "gif_sha256": "32976449b803841fc466b543146356fb5ea2e918851e158bdd7819a7585e60d8"
+    },
+    "silenciada": {
+      "label": "SILENCIADA",
+      "png": "artifacts\\screenshots\\silenciada.png",
+      "gif": "artifacts\\gifs\\silenciada.gif",
+      "png_sha256": "68e32b3f6e264e72b90bcd9502643c527913160f1e11bcc0076e8cc6483b1aff",
+      "gif_sha256": "df86d10de80bbe0762de96eda4527cfdc8b8d5006c2df9d40530bbdcf71629bb"
+    },
+    "dormida": {
+      "label": "DORMIDA",
+      "png": "artifacts\\screenshots\\dormida.png",
+      "gif": "artifacts\\gifs\\dormida.gif",
+      "png_sha256": "faee4aa7c4a1a30129e588be002fe6aaf712dfc3ff5e07002bcafee202a0954b",
+      "gif_sha256": "80928102c3f6903b0457d908a97221b39e181e94a863d06bc82fa3cc653f9a63"
+    },
+    "retirada": {
+      "label": "RETIRADA",
+      "png": "artifacts\\screenshots\\retirada.png",
+      "gif": "artifacts\\gifs\\retirada.gif",
+      "png_sha256": "a848b286a630b1bbc0b231f1f8c0a81f8c6cbaaf6efd8da3655d5e52a07c01cc",
+      "gif_sha256": "e5c7004e7d9e6ae9a50cb9e25653b6cef15eb28c6f570ee8265e9ccdddefa7ac"
+    },
+    "emergencia": {
+      "label": "ALERTA",
+      "png": "artifacts\\screenshots\\emergencia.png",
+      "gif": "artifacts\\gifs\\emergencia.gif",
+      "png_sha256": "19d8b8f622449a7654f9672dfb96e185888472a53359851499aaea4025757083",
+      "gif_sha256": "b59b263682b6c3bd091e971ec94bfe7a7c339c692afe0305e4a6fef5e80a5ff4"
+    }
+  },
+  "contact_sheet": "artifacts\\contact-sheet.png",
+  "contact_sheet_sha256": "9b1e0d12557ea630ba33d9a205c45c734fdd47bd6eea2bcfb5d3072843e0d519"
+}

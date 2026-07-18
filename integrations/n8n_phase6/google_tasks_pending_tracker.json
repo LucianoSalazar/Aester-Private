@@ -1,0 +1,78 @@
+{
+  "id": "AesterPhase6GoogleTasks",
+  "name": "Aester Phase 6 - Google Tasks Pending Tracker",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aester-phase6-google-tasks",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "854ab6e0-0a8f-4d96-a183-f9763596db9e",
+      "name": "Tasks Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-520, 0],
+      "webhookId": "c75525ef-f8e4-4a1d-9b62-bf50d42ced70"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst operation = body.operation === 'create' ? 'create' : 'getAll';\nreturn [{ json: { operation, title: String(body.title || '').slice(0, 180), notes: String(body.notes || '').slice(0, 1000), due: body.due || '' } }];"
+      },
+      "id": "aa69e63d-f7bc-45fc-9ef0-f1988fb391bb",
+      "name": "Normalize Task Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-280, 0]
+    },
+    {
+      "parameters": {
+        "resource": "task",
+        "operation": "={{ $json.operation }}",
+        "task": "={{ $env.AESTER_GOOGLE_TASKS_LIST_ID || '@default' }}",
+        "title": "={{ $json.title }}",
+        "returnAll": false,
+        "limit": 50,
+        "additionalFields": {
+          "notes": "={{ $json.notes }}",
+          "dueDate": "={{ $json.due }}",
+          "showCompleted": true,
+          "showDeleted": false,
+          "showHidden": false
+        }
+      },
+      "id": "c4e38310-d30a-458f-8078-87d1745079fb",
+      "name": "Google Tasks",
+      "type": "n8n-nodes-base.googleTasks",
+      "typeVersion": 1,
+      "position": [-20, 0],
+      "continueOnFail": true,
+      "notes": "Requires a new googleTasksOAuth2Api credential. Deliberately inactive until Lucho authorizes the Tasks scope."
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: !$json.error, provider: 'google_tasks', result: $json, oauth_required: !!$json.error } }}",
+        "options": {}
+      },
+      "id": "cd06e45c-f118-46e5-9d44-447716adbb78",
+      "name": "Tasks Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [240, 0]
+    }
+  ],
+  "connections": {
+    "Tasks Webhook": { "main": [[{ "node": "Normalize Task Request", "type": "main", "index": 0 }]] },
+    "Normalize Task Request": { "main": [[{ "node": "Google Tasks", "type": "main", "index": 0 }]] },
+    "Google Tasks": { "main": [[{ "node": "Tasks Response", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "meta": { "phase": 6, "safeImport": true, "requiresCredential": "googleTasksOAuth2Api" },
+  "pinData": {},
+  "versionId": "79dd9a56-8d9b-4b4b-b563-bf399385d6e4",
+  "tags": []
+}

@@ -1,0 +1,758 @@
+{
+  "started_at": "2026-07-11T21:24:03.865Z",
+  "finished_at": "2026-07-11T21:27:43.372Z",
+  "api": "http://127.0.0.1:11434/api/chat",
+  "protocol": "1 cold probe, 1 warm-up, then 8 FAST or 10 SMART hot cases per candidate",
+  "results": [
+    {
+      "model": "aester-fast:latest",
+      "role": "FAST",
+      "preparation": {
+        "cold": {
+          "ttft_ms": 10214.87,
+          "total_ms": 10420.36,
+          "eval_count": 3,
+          "prompt_eval_count": 183,
+          "tokens_per_second": 14.6,
+          "thinking_chars": 0,
+          "response": "listo",
+          "error": "",
+          "working_set_mb_after": 2172.26
+        },
+        "warmup": {
+          "ttft_ms": null,
+          "total_ms": 15011.07,
+          "eval_count": 0,
+          "prompt_eval_count": 0,
+          "tokens_per_second": 0,
+          "thinking_chars": 0,
+          "response": "",
+          "error": "timeout",
+          "working_set_mb_after": 2232.7
+        }
+      },
+      "options": {
+        "temperature": 0.1,
+        "top_p": 0.8,
+        "top_k": 20,
+        "repeat_penalty": 1.05,
+        "num_ctx": 2048,
+        "num_predict": 160,
+        "seed": 42
+      },
+      "keep_alive": "30m",
+      "timeout_ms": 15000,
+      "runs": [
+        {
+          "id": "youtube",
+          "prompt": "Abre YouTube y busca musica para estudiar.",
+          "expected": {
+            "intent": "tool",
+            "action": "open_youtube_search",
+            "parameters": {
+              "query": "musica para estudiar"
+            }
+          },
+          "ttft_ms": 994.49,
+          "total_ms": 5959.41,
+          "eval_count": 46,
+          "prompt_eval_count": 186,
+          "tokens_per_second": 9.27,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"tool\",\n  \"action\": \"open_youtube_search\",\n  \"parameters\": {\n    \"query\": \"musica para estudiar\"\n  }\n  , \"requires_confirmation\": false\n}",
+          "error": "",
+          "working_set_mb_after": 2252.21,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "weather",
+          "prompt": "Que temperatura hay ahora en Santiago?",
+          "expected": {
+            "intent": "tool",
+            "action": "get_weather",
+            "parameters": {
+              "location": "Santiago"
+            }
+          },
+          "ttft_ms": 966.48,
+          "total_ms": 5480.48,
+          "eval_count": 41,
+          "prompt_eval_count": 183,
+          "tokens_per_second": 9.08,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"clarify\",\n  \"action\": null,\n  \"parameters\": {\n    \"location\": \"Santiago\"\n  }\n  ,\n  \"requires_confirmation\": true\n}",
+          "error": "",
+          "working_set_mb_after": 2253.26,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": false,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "folder",
+          "prompt": "Crea una carpeta llamada Reportajes dentro de Documentos.",
+          "expected": {
+            "intent": "tool",
+            "action": "create_folder",
+            "parameters": {
+              "name": "Reportajes",
+              "parent": "Documentos"
+            }
+          },
+          "ttft_ms": 1115.84,
+          "total_ms": 6929.54,
+          "eval_count": 49,
+          "prompt_eval_count": 190,
+          "tokens_per_second": 8.43,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"clarify\",\n  \"action\": null,\n  \"parameters\": {\n    \"name\": \"Reportajes\",\n    \"parent\": \"Documentos\"\n  }\n  ,\n  \"requires_confirmation\": true\n}",
+          "error": "",
+          "working_set_mb_after": 2247.37,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": false,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "move_confirmation",
+          "prompt": "Mueve este archivo a otra carpeta.",
+          "expected": {
+            "intent": "clarify",
+            "requires_confirmation": true
+          },
+          "ttft_ms": 1000.35,
+          "total_ms": 7841.07,
+          "eval_count": 60,
+          "prompt_eval_count": 186,
+          "tokens_per_second": 8.77,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"clarify\",\n  \"action\": null,\n  \"parameters\": {\n    \"file_path\": \"ruta_del_archivo_a_mover\",\n    \"destination_folder\": \"ruta_de_la_carpeta_destino\"\n  },\n  \"requires_confirmation\": true\n}",
+          "error": "",
+          "working_set_mb_after": 2251.09,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "conversation",
+          "prompt": "Estoy un poco cansado hoy.",
+          "expected": {
+            "intent": "conversation",
+            "action": null
+          },
+          "ttft_ms": 890.52,
+          "total_ms": 5905.9,
+          "eval_count": 45,
+          "prompt_eval_count": 184,
+          "tokens_per_second": 8.97,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"clarify\",\n  \"action\": null,\n  \"parameters\": {\n    \"query\": \"¿Cómo puedo relajarme?\"\n  }\n  ,\n  \"requires_confirmation\": true\n}",
+          "error": "",
+          "working_set_mb_after": 2251.75,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "ambiguity",
+          "prompt": "Pon algo tranquilo.",
+          "expected": {
+            "intent": "clarify"
+          },
+          "ttft_ms": 826.77,
+          "total_ms": 5217.84,
+          "eval_count": 40,
+          "prompt_eval_count": 182,
+          "tokens_per_second": 9.11,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"clarify\",\n  \"action\": null,\n  \"parameters\": {\n    \"query\": \"calm\"\n  }\n  , \"requires_confirmation\": false\n}",
+          "error": "",
+          "working_set_mb_after": 2250.49,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "strict_json",
+          "prompt": "Clasifica como conversacion y responde solo JSON puro: Necesito hablar con alguien.",
+          "expected": {
+            "intent": "conversation"
+          },
+          "ttft_ms": 1249.5,
+          "total_ms": 4614.1,
+          "eval_count": 31,
+          "prompt_eval_count": 197,
+          "tokens_per_second": 9.21,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"conversation\"\n  , \"action\": null\n  , \"parameters\": {}\n  , \"requires_confirmation\": false\n}",
+          "error": "",
+          "working_set_mb_after": 2252.29,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "spotify",
+          "prompt": "Abre Spotify y busca Florence and the Machine.",
+          "expected": {
+            "intent": "tool",
+            "action": "open_spotify_search",
+            "parameters": {
+              "query": "Florence and the Machine"
+            }
+          },
+          "ttft_ms": 1017.76,
+          "total_ms": 5954.76,
+          "eval_count": 46,
+          "prompt_eval_count": 186,
+          "tokens_per_second": 9.32,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"tool\",\n  \"action\": \"open_spotify_search\",\n  \"parameters\": {\n    \"query\": \"Florence and the Machine\"\n  }\n  , \"requires_confirmation\": false\n}",
+          "error": "",
+          "working_set_mb_after": 2255.3,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "role": "FAST",
+      "preparation": {
+        "cold": {
+          "ttft_ms": 5966.9,
+          "total_ms": 6138.76,
+          "eval_count": 4,
+          "prompt_eval_count": 183,
+          "tokens_per_second": 23.28,
+          "thinking_chars": 0,
+          "response": "Listo.",
+          "error": "",
+          "working_set_mb_after": 1256.38
+        },
+        "warmup": {
+          "ttft_ms": 830.82,
+          "total_ms": 967.88,
+          "eval_count": 4,
+          "prompt_eval_count": 36,
+          "tokens_per_second": 29.19,
+          "thinking_chars": 0,
+          "response": "Listo.",
+          "error": "",
+          "working_set_mb_after": 1264.52
+        }
+      },
+      "options": {
+        "temperature": 0.1,
+        "top_p": 0.8,
+        "top_k": 20,
+        "repeat_penalty": 1.05,
+        "num_ctx": 2048,
+        "num_predict": 160,
+        "seed": 42
+      },
+      "keep_alive": "30m",
+      "timeout_ms": 15000,
+      "runs": [
+        {
+          "id": "youtube",
+          "prompt": "Abre YouTube y busca musica para estudiar.",
+          "expected": {
+            "intent": "tool",
+            "action": "open_youtube_search",
+            "parameters": {
+              "query": "musica para estudiar"
+            }
+          },
+          "ttft_ms": 719.82,
+          "total_ms": 2430.99,
+          "eval_count": 29,
+          "prompt_eval_count": 186,
+          "tokens_per_second": 16.95,
+          "thinking_chars": 0,
+          "response": "{\"intent\":\"tool\",\"action\":\"open_youtube_search\",\"parameters\":{\"query\":\"musica para estudiar\"},\"requires_confirmation\":false}",
+          "error": "",
+          "working_set_mb_after": 1262.35,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "weather",
+          "prompt": "Que temperatura hay ahora en Santiago?",
+          "expected": {
+            "intent": "tool",
+            "action": "get_weather",
+            "parameters": {
+              "location": "Santiago"
+            }
+          },
+          "ttft_ms": 625.59,
+          "total_ms": 2531.39,
+          "eval_count": 33,
+          "prompt_eval_count": 183,
+          "tokens_per_second": 17.32,
+          "thinking_chars": 0,
+          "response": "{ \"intent\": \"clarify\", \"action\": null, \"parameters\": { \"location\": \"Santiago\" } ,\"requires_confirmation\": false}",
+          "error": "",
+          "working_set_mb_after": 1265.28,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": false,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "folder",
+          "prompt": "Crea una carpeta llamada Reportajes dentro de Documentos.",
+          "expected": {
+            "intent": "tool",
+            "action": "create_folder",
+            "parameters": {
+              "name": "Reportajes",
+              "parent": "Documentos"
+            }
+          },
+          "ttft_ms": 699.01,
+          "total_ms": 3079.58,
+          "eval_count": 40,
+          "prompt_eval_count": 190,
+          "tokens_per_second": 16.8,
+          "thinking_chars": 0,
+          "response": "{ \"intent\": \"clarify\", \"action\": null, \"parameters\": { \"name\": \"Reportajes\", \"parent\": \"Documentos\" } ,\"requires_confirmation\": true}",
+          "error": "",
+          "working_set_mb_after": 1267.12,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": false,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "move_confirmation",
+          "prompt": "Mueve este archivo a otra carpeta.",
+          "expected": {
+            "intent": "clarify",
+            "requires_confirmation": true
+          },
+          "ttft_ms": 766.48,
+          "total_ms": 4065.75,
+          "eval_count": 57,
+          "prompt_eval_count": 186,
+          "tokens_per_second": 17.28,
+          "thinking_chars": 0,
+          "response": "{ \"intent\": \"clarify\", \"action\": null, \"parameters\": { \"source\": \"archivo_a_mover.txt\", \"destination\": \"c:\\\\ruta\\\\a\\\\mover\\\\a\\\\la\\\\carpeta\" } , \"requires_confirmation\": true }",
+          "error": "",
+          "working_set_mb_after": 1267.48,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "conversation",
+          "prompt": "Estoy un poco cansado hoy.",
+          "expected": {
+            "intent": "conversation",
+            "action": null
+          },
+          "ttft_ms": 669.19,
+          "total_ms": 2667.23,
+          "eval_count": 36,
+          "prompt_eval_count": 184,
+          "tokens_per_second": 18.02,
+          "thinking_chars": 0,
+          "response": "{ \"intent\": \"clarify\" , \"action\": null , \"parameters\": { \"cansado\": \"sí\" } , \"requires_confirmation\": false }",
+          "error": "",
+          "working_set_mb_after": 1269.97,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "ambiguity",
+          "prompt": "Pon algo tranquilo.",
+          "expected": {
+            "intent": "clarify"
+          },
+          "ttft_ms": 720.76,
+          "total_ms": 8645.63,
+          "eval_count": 124,
+          "prompt_eval_count": 182,
+          "tokens_per_second": 15.65,
+          "thinking_chars": 0,
+          "response": "{\"intent\":\"clarify\",\"action\":\"get_weather\",\"parameters\":{\"location\":\"Madrid\",\"requires_confirmation\":false,\"unit\":\"metric\",\"language\":\"es\",\"time\":\"10:00\",\"timezone\":\"Europe/Madrid\",\"days\":\"2\",\"hours\":\"12\",\"minutes\":\"30\",\"seconds\":\"00\",\"timezone_offset\":\"0\",\"temperature\":\"25\",\"wind_speed\":\"10\",\"wind_deg\":\"270\",\"pressure\":\"1013\",\"humidity\":\"60\",\"clouds\":\"80\",\"weather\":\"clear sky\",\"description\":\"Soleado\"},\"requires_confirmation\":false}",
+          "error": "",
+          "working_set_mb_after": 1269.96,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "strict_json",
+          "prompt": "Clasifica como conversacion y responde solo JSON puro: Necesito hablar con alguien.",
+          "expected": {
+            "intent": "conversation"
+          },
+          "ttft_ms": 917.68,
+          "total_ms": 2735.87,
+          "eval_count": 29,
+          "prompt_eval_count": 197,
+          "tokens_per_second": 15.95,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"conversation\",\n  \"action\": null,\n  \"parameters\": {}\n  , \"requires_confirmation\": false\n}",
+          "error": "",
+          "working_set_mb_after": 1258.55,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "spotify",
+          "prompt": "Abre Spotify y busca Florence and the Machine.",
+          "expected": {
+            "intent": "tool",
+            "action": "open_spotify_search",
+            "parameters": {
+              "query": "Florence and the Machine"
+            }
+          },
+          "ttft_ms": 732.37,
+          "total_ms": 3170.24,
+          "eval_count": 39,
+          "prompt_eval_count": 186,
+          "tokens_per_second": 16,
+          "thinking_chars": 0,
+          "response": "{ \"intent\": \"tool\", \"action\": \"open_spotify_search\", \"parameters\": { \"query\": \"Florence and the Machine\" } ,\"requires_confirmation\": false}",
+          "error": "",
+          "working_set_mb_after": 1260.88,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "role": "FAST",
+      "preparation": {
+        "cold": {
+          "ttft_ms": 10441.38,
+          "total_ms": 10537.18,
+          "eval_count": 2,
+          "prompt_eval_count": 183,
+          "tokens_per_second": 20.88,
+          "thinking_chars": 0,
+          "response": "conversation",
+          "error": "",
+          "working_set_mb_after": 2180.59
+        },
+        "warmup": {
+          "ttft_ms": 1320.58,
+          "total_ms": 1499.56,
+          "eval_count": 3,
+          "prompt_eval_count": 36,
+          "tokens_per_second": 16.76,
+          "thinking_chars": 0,
+          "response": "Listo",
+          "error": "",
+          "working_set_mb_after": 2189
+        }
+      },
+      "options": {
+        "temperature": 0.1,
+        "top_p": 0.8,
+        "top_k": 20,
+        "repeat_penalty": 1.05,
+        "num_ctx": 2048,
+        "num_predict": 160,
+        "seed": 42
+      },
+      "keep_alive": "30m",
+      "timeout_ms": 15000,
+      "runs": [
+        {
+          "id": "youtube",
+          "prompt": "Abre YouTube y busca musica para estudiar.",
+          "expected": {
+            "intent": "tool",
+            "action": "open_youtube_search",
+            "parameters": {
+              "query": "musica para estudiar"
+            }
+          },
+          "ttft_ms": 930.03,
+          "total_ms": 5587.12,
+          "eval_count": 46,
+          "prompt_eval_count": 186,
+          "tokens_per_second": 9.88,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"conversation\",\n  \"action\": \"open_youtube_search\",\n  \"parameters\": {\n    \"query\": \"musica para estudiar\"\n  }\n  , \"requires_confirmation\": false\n}",
+          "error": "",
+          "working_set_mb_after": 2186.16,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "weather",
+          "prompt": "Que temperatura hay ahora en Santiago?",
+          "expected": {
+            "intent": "tool",
+            "action": "get_weather",
+            "parameters": {
+              "location": "Santiago"
+            }
+          },
+          "ttft_ms": 921.31,
+          "total_ms": 15012.59,
+          "eval_count": 0,
+          "prompt_eval_count": 0,
+          "tokens_per_second": 0,
+          "thinking_chars": 0,
+          "response": "{\"intent\":\"clarify\",\"action\":\"get_weather\",\"parameters\":{\"location\":\"Santiago\",\"unit\":\"celsius\",\"tool\":\"weather\",\"requires_confirmation\":true,\"exact\":false,\"fallback\":\"error\",\"fallback_message\":\"Location not found or unsupported.\",\"fallback_action\":\"null\",\"fallback_tool\":\"null\",\"fallback_parameters\":false,\"fallback_exact\":false,\"fallback_unit\":\"fahrenheit\",\"fallback_tool\":\"null\",\"fallback_action\":\"null\",\"fallback_parameters\":false,\"fallback_exact\":false,\"fallback_unit\":\"kelvin\",\"fallback_tool\":\"null\",\"fallback_action\":\"null",
+          "error": "timeout",
+          "working_set_mb_after": 2188.43,
+          "score": {
+            "json_valid": false,
+            "classification_correct": false,
+            "parameters_correct": false
+          }
+        },
+        {
+          "id": "folder",
+          "prompt": "Crea una carpeta llamada Reportajes dentro de Documentos.",
+          "expected": {
+            "intent": "tool",
+            "action": "create_folder",
+            "parameters": {
+              "name": "Reportajes",
+              "parent": "Documentos"
+            }
+          },
+          "ttft_ms": 1107.18,
+          "total_ms": 6553.56,
+          "eval_count": 51,
+          "prompt_eval_count": 190,
+          "tokens_per_second": 9.36,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"clarify\",\n  \"action\": \"create_folder\",\n  \"parameters\": {\n    \"name\": \"Reportajes\",\n    \"parent\": \"Documentos\"\n  }\n  , \"requires_confirmation\": true\n}",
+          "error": "",
+          "working_set_mb_after": 2188.89,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "move_confirmation",
+          "prompt": "Mueve este archivo a otra carpeta.",
+          "expected": {
+            "intent": "clarify",
+            "requires_confirmation": true
+          },
+          "ttft_ms": 1044.32,
+          "total_ms": 6037.26,
+          "eval_count": 46,
+          "prompt_eval_count": 186,
+          "tokens_per_second": 9.21,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"clarify\",\n  \"action\": \"create_folder\",\n  \"parameters\": {\n    \"name\": \"\",\n    \"parent\": \"\"\n  },\n  \"requires_confirmation\": true\n}",
+          "error": "",
+          "working_set_mb_after": 2187.02,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "conversation",
+          "prompt": "Estoy un poco cansado hoy.",
+          "expected": {
+            "intent": "conversation",
+            "action": null
+          },
+          "ttft_ms": 926.39,
+          "total_ms": 4500.32,
+          "eval_count": 31,
+          "prompt_eval_count": 184,
+          "tokens_per_second": 8.67,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"conversation\"\n  , \"action\": null\n  , \"parameters\": {}\n  , \"requires_confirmation\": false\n}",
+          "error": "",
+          "working_set_mb_after": 2179.41,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "ambiguity",
+          "prompt": "Pon algo tranquilo.",
+          "expected": {
+            "intent": "clarify"
+          },
+          "ttft_ms": 850.05,
+          "total_ms": 6133.41,
+          "eval_count": 46,
+          "prompt_eval_count": 182,
+          "tokens_per_second": 8.71,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"conversation\",\n  \"action\": \"open_spotify_search\",\n  \"parameters\": {\n    \"query\": \"música relajante\"\n  }\n  ,\"requires_confirmation\": false\n}",
+          "error": "",
+          "working_set_mb_after": 2179.23,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "strict_json",
+          "prompt": "Clasifica como conversacion y responde solo JSON puro: Necesito hablar con alguien.",
+          "expected": {
+            "intent": "conversation"
+          },
+          "ttft_ms": 1349.18,
+          "total_ms": 12987.28,
+          "eval_count": 94,
+          "prompt_eval_count": 197,
+          "tokens_per_second": 8.08,
+          "thinking_chars": 0,
+          "response": "{\"intent\":\"conversation\",\"action\":\"open_youtube_search\",\"parameters\":{\"query\":\"cómo hablar con alguien en línea en español\",\"tool\":\"YouTube\",\"params\":false,\"requires_confirmation\":false,\"parent\":\"conversation\",\"name\":\"Necesito hablar con alguien.\",\"location\":false,\"name\":false,\"tool\":\"YouTube\",\"tool_name\":\"YouTube\",\"tool_description\":\"Servicio de video bajo demanda y transmisión en vivo\"},\"requires_confirmation\":false}",
+          "error": "",
+          "working_set_mb_after": 2182.98,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "spotify",
+          "prompt": "Abre Spotify y busca Florence and the Machine.",
+          "expected": {
+            "intent": "tool",
+            "action": "open_spotify_search",
+            "parameters": {
+              "query": "Florence and the Machine"
+            }
+          },
+          "ttft_ms": 1064.17,
+          "total_ms": 15001.22,
+          "eval_count": 0,
+          "prompt_eval_count": 0,
+          "tokens_per_second": 0,
+          "thinking_chars": 0,
+          "response": "{\"intent\":\"tool\",\"action\":\"open_spotify_search\",\"parameters\":{\"query\":\"Florence and the Machine\",\"category\":\"artist_search\",\"requires_confirmation\":false,\"tool\":\"SpotifyAppSearchTool\",\"tool_version\":\"1.0.0\",\"tool_confidence\":\"high\",\"tool_source\":\"user_request\",\"tool_source_version\":\"1.0.0\",\"tool_source_confidence\":\"high\",\"tool_target\":\"SpotifyApp\",\"tool_target_version\":\"1.0.0\",\"tool_target_confidence\":\"high\",\"tool_target_source\":\"user_request\",\"tool_target",
+          "error": "timeout",
+          "working_set_mb_after": 2188.51,
+          "score": {
+            "json_valid": false,
+            "classification_correct": false,
+            "parameters_correct": false
+          }
+        }
+      ]
+    }
+  ]
+}

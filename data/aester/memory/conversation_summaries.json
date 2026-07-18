@@ -1,0 +1,244 @@
+{
+  "summaries": [
+    {
+      "id": "summary-5abee779a8",
+      "timestamp": "2026-06-14T04:16:13.159831+00:00",
+      "summary": "Se conversaron 1 turnos sobre calculate. Inicio: cuanto es 50 mas 2. Ultimo foco: cuanto es 50 mas 2.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-3aec900768",
+      "timestamp": "2026-06-14T04:16:51.621617+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Aester, analiza si esto va bien. Ultimo foco: Aester, analiza si esto va bien.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-e325e53dd3",
+      "timestamp": "2026-06-14T04:17:11.834084+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: cuentame algo breve de Aester. Ultimo foco: cuentame algo breve de Aester.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-12b83d880e",
+      "timestamp": "2026-06-14T04:17:11.848888+00:00",
+      "summary": "Se conversaron 1 turnos sobre local_fast_path. Inicio: Hola Aester, pres?ntate.. Ultimo foco: Hola Aester, pres?ntate..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-31d8d5f391",
+      "timestamp": "2026-06-14T04:17:22.533662+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: ?Qu? opinas del proyecto Aester?. Ultimo foco: ?Qu? opinas del proyecto Aester?.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-49ee3e084a",
+      "timestamp": "2026-06-14T04:17:31.427588+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Estoy frustrado con el proyecto.. Ultimo foco: Estoy frustrado con el proyecto..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-572fae1e74",
+      "timestamp": "2026-06-14T04:20:47.607663+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Expl?came memoria relevante paso a paso.. Ultimo foco: Expl?came memoria relevante paso a paso..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-a8d7523e66",
+      "timestamp": "2026-06-14T04:21:31.102598+00:00",
+      "summary": "Se conversaron 1 turnos sobre memory_remember. Inicio: Recuerda que prefiero respuestas breves.. Ultimo foco: Recuerda que prefiero respuestas breves..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-7d98ce3a37",
+      "timestamp": "2026-06-14T04:22:19.327453+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: ?Qu? recuerdas de m??. Ultimo foco: ?Qu? recuerdas de m??.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-9e37757d20",
+      "timestamp": "2026-06-14T04:23:10.371275+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Dime directo qu? sigue ahora con Aester.. Ultimo foco: Dime directo qu? sigue ahora con Aester..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-a2f292afa6",
+      "timestamp": "2026-06-14T04:23:34.047895+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Aester, analiza si esto va bien. Ultimo foco: Aester, analiza si esto va bien.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-79675e95da",
+      "timestamp": "2026-06-14T04:23:34.061319+00:00",
+      "summary": "Se conversaron 1 turnos sobre local_fast_path. Inicio: Hola Aester, pres?ntate.. Ultimo foco: Hola Aester, pres?ntate..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-b9d119a7ed",
+      "timestamp": "2026-06-14T04:23:34.073347+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: ?Qu? opinas del proyecto Aester?. Ultimo foco: ?Qu? opinas del proyecto Aester?.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-3e8453b1e8",
+      "timestamp": "2026-06-14T04:23:52.028942+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Estoy frustrado con el proyecto.. Ultimo foco: Estoy frustrado con el proyecto..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-460197d135",
+      "timestamp": "2026-06-14T04:28:19.940519+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Expl?came memoria relevante paso a paso.. Ultimo foco: Expl?came memoria relevante paso a paso..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-b2f3ff54be",
+      "timestamp": "2026-06-14T04:28:26.902705+00:00",
+      "summary": "Se conversaron 1 turnos sobre memory_remember. Inicio: Recuerda que prefiero respuestas breves.. Ultimo foco: Recuerda que prefiero respuestas breves..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-f3e31a9649",
+      "timestamp": "2026-06-14T04:30:17.579077+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: ?Qu? recuerdas de m??. Ultimo foco: ?Qu? recuerdas de m??.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-92c260f64d",
+      "timestamp": "2026-06-14T04:31:17.705274+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Dime directo qu? sigue ahora con Aester.. Ultimo foco: Dime directo qu? sigue ahora con Aester..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-c4e78ba985",
+      "timestamp": "2026-06-14T04:31:46.751662+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Aester, analiza si esto va bien. Ultimo foco: Aester, analiza si esto va bien.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-7b4c22e025",
+      "timestamp": "2026-06-14T04:32:11.001264+00:00",
+      "summary": "Se conversaron 1 turnos sobre local_fast_path. Inicio: Hola Aester, preséntate.. Ultimo foco: Hola Aester, preséntate..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-15bb676e9a",
+      "timestamp": "2026-06-14T04:32:11.012803+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: ¿Qué opinas del proyecto Aester?. Ultimo foco: ¿Qué opinas del proyecto Aester?.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-a27d050659",
+      "timestamp": "2026-06-14T04:32:11.022829+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Estoy frustrado con el proyecto.. Ultimo foco: Estoy frustrado con el proyecto..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-b9085e44f5",
+      "timestamp": "2026-06-14T04:32:34.847739+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Explícame memoria relevante paso a paso.. Ultimo foco: Explícame memoria relevante paso a paso..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-b6d755ca73",
+      "timestamp": "2026-06-14T04:36:26.030378+00:00",
+      "summary": "Se conversaron 1 turnos sobre memory_remember. Inicio: Recuerda que prefiero respuestas breves.. Ultimo foco: Recuerda que prefiero respuestas breves..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-6eb09551d2",
+      "timestamp": "2026-06-14T04:36:26.184633+00:00",
+      "summary": "Se conversaron 1 turnos sobre memory_show. Inicio: ¿Qué recuerdas de mí?. Ultimo foco: ¿Qué recuerdas de mí?.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-ac072089be",
+      "timestamp": "2026-06-14T04:37:01.940653+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Dime directo qué sigue ahora con Aester.. Ultimo foco: Dime directo qué sigue ahora con Aester..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-124da25719",
+      "timestamp": "2026-06-14T04:37:45.078840+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Aester, analiza si esto va bien. Ultimo foco: Aester, analiza si esto va bien.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-47ed62b291",
+      "timestamp": "2026-06-14T04:38:39.929292+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: cuentame algo breve de Aester. Ultimo foco: cuentame algo breve de Aester.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-8e21954e0e",
+      "timestamp": "2026-06-14T04:38:39.941350+00:00",
+      "summary": "Se conversaron 1 turnos sobre local_fast_path. Inicio: Hola Aester, preséntate.. Ultimo foco: Hola Aester, preséntate..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-d2246655ab",
+      "timestamp": "2026-06-14T04:38:39.951663+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: ¿Qué opinas del proyecto Aester?. Ultimo foco: ¿Qué opinas del proyecto Aester?.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-c8ac349633",
+      "timestamp": "2026-06-14T04:38:39.960093+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Estoy frustrado con el proyecto.. Ultimo foco: Estoy frustrado con el proyecto..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-9a20b06d67",
+      "timestamp": "2026-06-14T04:38:39.971459+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Explícame memoria relevante paso a paso.. Ultimo foco: Explícame memoria relevante paso a paso..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-b6b6936d5f",
+      "timestamp": "2026-06-14T04:38:39.979218+00:00",
+      "summary": "Se conversaron 1 turnos sobre memory_remember. Inicio: Recuerda que prefiero respuestas breves.. Ultimo foco: Recuerda que prefiero respuestas breves..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-8220ae63a1",
+      "timestamp": "2026-06-14T04:38:39.987235+00:00",
+      "summary": "Se conversaron 1 turnos sobre memory_show. Inicio: ¿Qué recuerdas de mí?. Ultimo foco: ¿Qué recuerdas de mí?.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-9c1391903e",
+      "timestamp": "2026-06-14T04:41:04.729657+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: Dime directo qué sigue ahora con Aester.. Ultimo foco: Dime directo qué sigue ahora con Aester..",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-5ddfafb48c",
+      "timestamp": "2026-06-14T04:41:04.733778+00:00",
+      "summary": "Se conversaron 1 turnos sobre local_fast_path. Inicio: Aester, analiza si esto va bien. Ultimo foco: Aester, analiza si esto va bien.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-489344ba42",
+      "timestamp": "2026-06-14T04:41:04.741828+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: cuentame algo breve de Aester. Ultimo foco: cuentame algo breve de Aester.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-f067db6774",
+      "timestamp": "2026-06-14T04:41:04.751669+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: cuentame algo breve de estabilidad local. Ultimo foco: cuentame algo breve de estabilidad local.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-6d56d90878",
+      "timestamp": "2026-06-14T04:41:04.755686+00:00",
+      "summary": "Se conversaron 1 turnos sobre chat. Inicio: cuentame algo breve de estabilidad local. Ultimo foco: cuentame algo breve de estabilidad local.",
+      "turn_count": 1
+    },
+    {
+      "id": "summary-8f7728a4d6",
+      "timestamp": "2026-06-14T04:41:04.762459+00:00",
+      "summary": "Se conversaron 1 turnos sobre local_fast_path. Inicio: Hola Aester, preséntate.. Ultimo foco: Hola Aester, preséntate..",
+      "turn_count": 1
+    }
+  ]
+}

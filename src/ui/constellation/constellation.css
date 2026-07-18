@@ -1,0 +1,128 @@
+.aester-dashboard-home .ad-orb-stage.ad-constellation-stage {
+  width: min(680px, 100%) !important;
+  aspect-ratio: 640 / 420 !important;
+  min-height: 0 !important;
+  margin-top: clamp(0px, 1.8vh, 18px) !important;
+  display: grid !important;
+  place-items: center !important;
+  pointer-events: none !important;
+  isolation: isolate;
+}
+
+.ad-constellation-panel {
+  --constellation-accent: 61, 123, 255;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(var(--constellation-accent), 0.34);
+  border-radius: clamp(16px, 2.2vw, 24px);
+  background:
+    radial-gradient(ellipse at 48% 52%, rgba(var(--constellation-accent), 0.10), transparent 54%),
+    linear-gradient(135deg, rgba(8, 10, 26, 0.98), rgba(3, 5, 16, 0.98) 55%, rgba(7, 3, 21, 0.98));
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.30),
+    0 0 42px rgba(var(--constellation-accent), 0.12),
+    inset 0 1px 0 rgba(230, 233, 255, 0.04);
+  contain: layout paint size;
+  transform: translateZ(0);
+  transition: border-color 600ms ease, box-shadow 600ms ease;
+}
+
+.ad-constellation-panel[data-constellation-state="atencion"],
+.ad-constellation-panel[data-constellation-state="activacion"],
+.ad-constellation-panel[data-constellation-state="escuchando"] { --constellation-accent: 0, 230, 255; }
+.ad-constellation-panel[data-constellation-state="comprendiendo"],
+.ad-constellation-panel[data-constellation-state="hablando"] { --constellation-accent: 255, 77, 255; }
+.ad-constellation-panel[data-constellation-state="pensando"],
+.ad-constellation-panel[data-constellation-state="confusion"] { --constellation-accent: 138, 92, 255; }
+.ad-constellation-panel[data-constellation-state="ejecutando"] { --constellation-accent: 255, 201, 102; }
+.ad-constellation-panel[data-constellation-state="exito"] { --constellation-accent: 100, 245, 193; }
+.ad-constellation-panel[data-constellation-state="error"],
+.ad-constellation-panel[data-constellation-state="emergencia"] { --constellation-accent: 255, 107, 107; }
+.ad-constellation-panel[data-constellation-state="silenciada"],
+.ad-constellation-panel[data-constellation-state="dormida"],
+.ad-constellation-panel[data-constellation-state="retirada"] { --constellation-accent: 151, 142, 190; }
+
+.ad-constellation-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.ad-constellation-hud {
+  position: absolute;
+  top: clamp(13px, 2.5vw, 20px);
+  right: clamp(16px, 3.8vw, 28px);
+  left: clamp(16px, 3.8vw, 28px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: rgba(230, 233, 255, 0.72);
+  font-family: var(--font-body, Inter, sans-serif);
+  font-size: clamp(6px, 0.62vw, 9px);
+  line-height: 1;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+}
+
+.ad-constellation-state {
+  color: rgba(var(--constellation-accent), 0.88);
+  letter-spacing: 0.18em;
+  text-align: right;
+  transition: color 600ms ease;
+}
+
+.ad-constellation-baseline {
+  position: absolute;
+  right: clamp(16px, 3.8vw, 28px);
+  bottom: clamp(13px, 2.4vw, 20px);
+  left: clamp(16px, 3.8vw, 28px);
+  z-index: 2;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(var(--constellation-accent), 0.18), rgba(var(--constellation-accent), 0.03));
+  pointer-events: none;
+  transition: background 600ms ease;
+}
+
+body[data-orb-glow="soft"] .ad-constellation-panel {
+  box-shadow: 0 22px 62px rgba(0, 0, 0, 0.28), 0 0 24px rgba(var(--constellation-accent), 0.08);
+}
+
+body[data-orb-glow="high"] .ad-constellation-panel {
+  box-shadow: 0 30px 86px rgba(0, 0, 0, 0.34), 0 0 58px rgba(var(--constellation-accent), 0.20), inset 0 1px 0 rgba(230, 233, 255, 0.06);
+}
+
+@media (max-width: 1480px) {
+  .aester-dashboard-home .ad-orb-stage.ad-constellation-stage {
+    width: min(590px, 100%) !important;
+  }
+}
+
+@media (max-height: 820px) {
+  .aester-dashboard-home .ad-orb-stage.ad-constellation-stage {
+    width: min(560px, 100%) !important;
+    margin-top: 0 !important;
+  }
+}
+
+@media (max-width: 1180px) {
+  .aester-dashboard-home .ad-orb-stage.ad-constellation-stage {
+    width: min(520px, 100%) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-constellation-panel,
+  .ad-constellation-state,
+  .ad-constellation-baseline {
+    transition: none !important;
+  }
+}

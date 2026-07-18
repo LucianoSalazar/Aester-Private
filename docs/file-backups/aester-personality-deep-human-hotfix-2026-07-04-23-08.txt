@@ -1,0 +1,19 @@
+AESTER PERSONALITY DEEP HUMAN CONVERSATION HOTFIX MANIFEST
+
+FECHA: 2026-07-04-23-08
+CAUSA: Aester responde con respuestas cerradas a temas emocionales y esquiva debates politicos. 
+Archivos tocados:
+- server/aester/conversation/intent_router.js
+- server/aester/conversation/real_companion.js
+- server/aester/core.js
+- server/aester/personality/aester-personality.js
+- server/aester/personality/personality-rules.js
+
+Cambios planeados:
+- Anadir "political_debate" y reglas robustas para "emotional_support"
+- Eliminar hardcoding interceptor emocional de core.js
+- Actualizar modos en aester-personality y personality-rules.
+
+Rollback:
+- Restaurar desde este directorio D:\Aester\Aester_Activo\docs\file-backups\aester-personality-deep-human-hotfix-2026-07-04-23-08.
+- Reiniciar el backend en caso de fallo.

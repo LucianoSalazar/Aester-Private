@@ -1,0 +1,85 @@
+{
+  "id": "AesterPhase6PageWatch",
+  "name": "Aester Phase 6 - Page Change Telegram Alerts",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [{ "field": "hours", "hoursInterval": 2 }] } },
+      "id": "0048effc-62c6-48c3-a3f0-7ecc1e7a429e",
+      "name": "Every 2 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-580, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "const urls = String($env.AESTER_PAGE_WATCH_URLS || '').split(',').map(v => v.trim()).filter(Boolean).slice(0, 20);\nreturn urls.map(url => ({ json: { url } }));"
+      },
+      "id": "aa55504e-b848-4c14-8548-476989c17154",
+      "name": "Configured Pages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-360, 0]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": { "response": { "response": { "responseFormat": "text", "outputPropertyName": "html" } }, "timeout": 15000 }
+      },
+      "id": "f15e95da-c0fa-4cea-aa2e-a429474be68d",
+      "name": "Fetch Page HTML",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-120, 0],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const state = $getWorkflowStaticData('global');\nconst url = $('Configured Pages').item.json.url;\nconst normalized = String($json.html || $json.body || '').replace(/<script\\b[\\s\\S]*?<\\/script>/gi, ' ').replace(/<style\\b[\\s\\S]*?<\\/style>/gi, ' ').replace(/\\s+/g, ' ').trim();\nlet value = 2166136261;\nfor (let index = 0; index < normalized.length; index += 1) { value ^= normalized.charCodeAt(index); value = Math.imul(value, 16777619); }\nconst hash = (value >>> 0).toString(16).padStart(8, '0');\nconst previous = state[url] || '';\nstate[url] = hash;\nreturn { json: { url, hash, previousHash: previous, changed: !!previous && previous !== hash, alertText: `Cambio detectado: ${url}` } };"
+      },
+      "id": "0de4ff75-39fa-431a-92f5-cf0128da62fa",
+      "name": "Compare HTML Hash",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [120, 0]
+    },
+    {
+      "parameters": { "jsCode": "return $input.all().filter(item => item.json.changed === true);" },
+      "id": "a14734b8-992f-47ed-b69b-9631b76c6223",
+      "name": "Only Changes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [360, 0]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.AESTER_TELEGRAM_CHAT_ID }}",
+        "text": "={{ $json.alertText }}",
+        "additionalFields": { "disable_web_page_preview": true }
+      },
+      "id": "1429dbb0-d1d1-4596-a920-bebd124befac",
+      "name": "Send Page Change Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [600, 0],
+      "credentials": { "telegramApi": { "id": "stAnCKYK6smnFzZb", "name": "Telegram account" } },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Every 2 Hours": { "main": [[{ "node": "Configured Pages", "type": "main", "index": 0 }]] },
+    "Configured Pages": { "main": [[{ "node": "Fetch Page HTML", "type": "main", "index": 0 }]] },
+    "Fetch Page HTML": { "main": [[{ "node": "Compare HTML Hash", "type": "main", "index": 0 }]] },
+    "Compare HTML Hash": { "main": [[{ "node": "Only Changes", "type": "main", "index": 0 }]] },
+    "Only Changes": { "main": [[{ "node": "Send Page Change Alert", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1", "timezone": "America/Santiago" },
+  "staticData": null,
+  "meta": { "phase": 6, "safeImport": true, "paidApi": false },
+  "pinData": {},
+  "versionId": "29c1f6a7-5fb3-4fc2-a76a-cf11ff13eae2",
+  "tags": []
+}

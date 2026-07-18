@@ -1,0 +1,63 @@
+Memory Base Parallel Work Warning - 2026-07-03 14:24:31
+
+Context:
+- The repository had preexisting modified and untracked files before this memory-base delivery continued.
+- Parallel work is active in UI/Desktop and n8n/Google/Orchestrator areas.
+- This delivery must not touch those areas.
+- All current repository changes are treated as preexisting and potentially owned by other active chats.
+
+Files planned for this delivery:
+- docs/file-backups/memory-base-parallel-work-warning-20260703-142431.txt
+- server/aester/memory-base/memory-schema.js
+- server/aester/memory-base/memory-store.js
+- server/aester/memory-base/project-state-store.js
+- server/aester/memory-base/tool-state-store.js
+- server/aester/memory-base/default-memory-seed.json
+- server/aester/memory-base/run-memory-base-tests.js
+- server/aester/memory-base/README.md
+
+Rule for planned files:
+- If any planned path already exists or appears to be modified by another parallel effort, stop and ask Luciano before editing it.
+- Do not modify existing chat, UI, n8n, Google cloud, Finance, Web Search, credential, token, or model files.
+
+Forbidden files and areas:
+- UI Desktop
+- CSS
+- Vite
+- dist
+- avatar, character, and visual assets
+- desktop_app/main.py
+- desktop_app/
+- start_aester.ps1
+- Starter V2
+- Cloudflare
+- Telegram Trigger
+- n8n workflows, except read-only inspection or documentation
+- Finance logic
+- Google Workspace cloud
+- Supabase configuration
+- Web Search
+- Voice, TTS, and STT
+- Local models
+- tokens, credentials, secrets, and .env files
+- index.html
+- package.json
+- package-lock.json
+- public/manifest.json
+- style.css
+- src/
+- assets/
+- config.json
+- server/routes/chat.js
+- server/routes/memory.js
+- server/routes/google-workspace.js
+- server/routes/finance.js
+- server/routes/web-search.js
+- server/aester/google-workspace/
+- server/aester/knowledge/
+- n8n workflow files
+
+Operating mode:
+- High / controlled cognitive architecture.
+- Implement safe base memory only.
+- Preserve existing work from other chats.

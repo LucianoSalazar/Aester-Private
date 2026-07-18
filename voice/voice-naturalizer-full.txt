@@ -1,0 +1,63 @@
+﻿export function buildSpokenResponse(textResponse = '', options = {}) {
+  const mode = options.voiceMode || 'normal';
+  if (mode === 'literal') return textResponse;
+
+  let text = String(textResponse || '').trim();
+  if (!text) return '';
+
+  // Regla 7: Memoria visible
+  if (text.includes('Esto es lo principal que tengo registrado:') || text.includes('Sobre mi memoria tengo registrado lo siguiente:')) {
+    return 'Te mostrÃ© un resumen de mi memoria en pantalla.';
+  }
+
+  // Regla 4: Web Search (huella de noticias o lista de busqueda)
+  if (text.includes('Busqueda usada:') || (text.includes('Encontre esto') && text.includes('1.'))) {
+    return 'EncontrÃ© algunos resultados. Te resumo los principales y te dejÃ© las fuentes escritas.';
+  }
+
+  // Regla 6: Docs / Drive
+  if (text.includes('docs.google.com/document') || text.includes('drive.google.com')) {
+    text = text.replace(/https?:\/\/(docs|drive)\.google\.com\/\S+/g, '');
+    if (!text.includes('enlace')) {
+      text += ' Te dejÃ© el enlace al documento en pantalla.';
+    }
+  }
+
+  // Regla 2 y 3: URLs largas (Finance, general)
+  const urlRegex = /https?:\/\/[^\s]+/g;
+  const urls = text.match(urlRegex);
+  if (urls && urls.length > 0) {
+    text = text.replace(urlRegex, '').trim();
+    if (urls.length > 1) {
+      text += ' Te dejÃ© los enlaces escritos para que los revises.';
+    } else {
+      text += ' Te dejÃ© el enlace en pantalla.';
+    }
+  }
+
+  // Regla 9: Markdown y sÃ­mbolos crudos
+  // Eliminar negritas, cursivas, headers (#), bloques de cÃ³digo (```...``` o `...`)
+  text = text.replace(/```[\s\S]*?```/g, ' [cÃ³digo en pantalla] ');
+  text = text.replace(/`[^`]+`/g, ' [cÃ³digo] ');
+  text = text.replace(/[#*~_>|]/g, '');
+
+  // Regla 1: Emojis
+  // Limpiamos los emojis mÃ¡s comunes o usamos Regex de emojis
+  text = text.replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F000}-\u{1F02F}\u{1F0A0}-\u{1F0FF}\u{1F100}-\u{1F64F}\u{1F680}-\u{1F6FF}\u{1F900}-\u{1F9FF}\u{1FA70}-\u{1FAFF}\u{2B50}\u{231A}\u{231B}\u{23F0}\u{23F3}\u{25FD}\u{25FE}]/gu, '');
+
+  // Limpiar espacios mÃºltiples dejados por los reemplazos
+  text = text.replace(/\s+/g, ' ').trim();
+
+  // Regla 10: Resumen de textos muy largos si queda largo
+  if (text.length > 600) {
+    // Tomar las primeras 2 oraciones o cortar
+    const sentences = text.match(/[^.!?]+[.!?]+/g) || [];
+    if (sentences.length > 2) {
+      text = sentences.slice(0, 2).join(' ') + ' Te dejÃ© el resto del detalle escrito en pantalla.';
+    } else {
+      text = text.substring(0, 300) + '... Te dejÃ© el detalle completo en pantalla.';
+    }
+  }
+
+  return text;
+}

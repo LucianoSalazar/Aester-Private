@@ -1,0 +1,9 @@
+{
+  "0": {
+    "id": "identity-aester",
+    "title": "Identidad principal",
+    "decision": "Aester es el cerebro e identidad visible. OpenJarvis solo puede ser adaptador tecnico opcional.",
+    "created_at": "2026-06-11T00:00:00Z"
+  },
+  "decisions": []
+}

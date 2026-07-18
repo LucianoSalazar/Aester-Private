@@ -1,0 +1,7 @@
+PySide6
+requests
+psutil
+faster-whisper
+pyaudio
+pyttsx3
+vosk

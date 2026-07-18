@@ -1,0 +1,46 @@
+{
+  "test": "presence_privacy_ambient_microphone",
+  "started_at": "2026-07-14T03:56:37.512059+00:00",
+  "completed_at": "2026-07-14T03:58:37.778460+00:00",
+  "duration_seconds": 120.0,
+  "sample_interval_seconds": 5.0,
+  "conditions": {
+    "environment": "uncontrolled_room_ambient_microphone",
+    "intended_wakeword_utterances": 0,
+    "audio_persisted": false,
+    "transcript_content_persisted_by_test": false,
+    "backend": "http://127.0.0.1:9999"
+  },
+  "hotword_started": true,
+  "hotword_status": {
+    "provider": "vosk-keyword",
+    "wake_word": "Aester",
+    "custom_model_available": false,
+    "vosk_keyword_model_available": true,
+    "paused": false,
+    "windows_observed": 474,
+    "detections": 0,
+    "false_positives": 1,
+    "keyword_confidence": 0.995,
+    "observed_detection_rate": 0.0,
+    "audio_local_only": true,
+    "free_form_transcription": false
+  },
+  "continuous_default": false,
+  "unsolicited_activations": 0,
+  "free_form_transcriptions": 0,
+  "backend_responses": 0,
+  "voice_errors": 0,
+  "free_form_transcript_log_lines": 0,
+  "samples": 24,
+  "cpu_percent": {
+    "average": 10.508,
+    "max": 103.4
+  },
+  "memory_mb": {
+    "average": 520.348,
+    "min": 66.027,
+    "max": 550.836
+  },
+  "passed": true
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Aester",
+  "agent": {
+    "name": "Aester",
+    "emoji": "✦",
+    "sessionKey": "aester:main",
+    "skills": [
+      "memoria",
+      "personalidad",
+      "ollama",
+      "herramientas",
+      "automatizaciones"
+    ]
+  },
+  "server": {
+    "port": 9999,
+    "gatewayUrl": "ws://127.0.0.1:18789"
+  },
+  "ollama": {
+    "primaryModel": "qwen2.5:3b",
+    "fallbackModels": [
+      "qwen2.5:1.5b",
+      "phi3:mini"
+    ],
+    "numCtx": 2048,
+    "numPredict": 120,
+    "temperature": 0.7,
+    "keepAlive": "30m"
+  },
+  "tts": {
+    "voice": "Samantha",
+    "maxChars": 500,
+    "engine": "browser",
+    "edgeVoice": "es-CL-LorenzoNeural",
+    "edgeVoiceAlt": "es-CL-CatalinaNeural"
+  },
+  "theme": {
+    "accentPrimary": "#22ddff",
+    "accentSecondary": "#2b9dff"
+  }
+}

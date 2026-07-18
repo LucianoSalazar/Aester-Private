@@ -1,0 +1,1584 @@
+{
+  "updatedAt": "2026-07-11T01:54:23.000Z",
+  "createdAt": "2026-07-02T04:04:55.747Z",
+  "id": "AesterMainOrchestrator_344674767d",
+  "name": "Aester Main Orchestrator",
+  "description": "Orquestador canonico de Aester: Telegram, cerebro, integraciones y Action API segura.",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 1. ENTRADA TELEGRAM\nRecibe mensajes del bot. Original queda intacto como respaldo.",
+        "height": 170,
+        "width": 330,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1504,
+        -224
+      ],
+      "id": "4574aeb3-d676-4dad-860f-2c33dd45f9bf",
+      "name": "01 - ENTRADA TELEGRAM"
+    },
+    {
+      "parameters": {
+        "content": "## 2. PREPARAR MENSAJE\nNormaliza chatId, rawText, textLower, source y user.",
+        "height": 170,
+        "width": 330,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1264,
+        -224
+      ],
+      "id": "c38691d8-34c0-4e4b-aadb-bc3e1f5a383f",
+      "name": "02 - PREPARAR MENSAJE"
+    },
+    {
+      "parameters": {
+        "content": "## 3. ROUTER / CEREBRO\nDecide CHAT_NORMAL, WEB_SEARCH, GOOGLE_DRIVE, FINANCE, GOOGLE_DOCS, GMAIL, JOURNALISM_WORKFLOW o APPS_FUTURE.",
+        "height": 170,
+        "width": 360,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1024,
+        -224
+      ],
+      "id": "ea2c49c8-1480-4396-8504-92abd1d4a92c",
+      "name": "03 - ROUTER CEREBRO"
+    },
+    {
+      "parameters": {
+        "content": "## 4. RAMA CHAT NORMAL\nMantiene POST http://localhost:9999/api/chat con el body actual.",
+        "height": 180,
+        "width": 450,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -512,
+        -544
+      ],
+      "id": "93fc4236-9788-47b5-a875-1cd1a7ba9f4f",
+      "name": "04 - RAMA CHAT NORMAL"
+    },
+    {
+      "parameters": {
+        "content": "## 5. RAMA WEB SEARCH\nPlaceholder seguro. No copia tokens del workflow Web Search existente.",
+        "height": 180,
+        "width": 450,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -512,
+        -256
+      ],
+      "id": "a94655b5-2ad2-468d-a6fb-64915b898416",
+      "name": "05 - RAMA WEB SEARCH"
+    },
+    {
+      "parameters": {
+        "content": "## 6. GOOGLE DRIVE SEARCH\nSolo lectura. Busca/lista o avisa que falta credencial Google.",
+        "height": 180,
+        "width": 450,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -512,
+        32
+      ],
+      "id": "59f2cfaa-6e4a-4aa9-9414-bac2b66b1fc9",
+      "name": "06 - RAMA GOOGLE DRIVE"
+    },
+    {
+      "parameters": {
+        "content": "## 7. APPS / APPSHEET FUTURE\nPomodoro, finanzas, habitos y herramientas futuras.",
+        "height": 180,
+        "width": 450,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -512,
+        992
+      ],
+      "id": "bd32bb1c-7acc-4d16-bec3-02903a4e81de",
+      "name": "07 - RAMA FUTURAS APPS"
+    },
+    {
+      "parameters": {
+        "content": "## 8. NORMALIZAR Y RESPONDER\nTodas las ramas terminan en chatId + telegramText y una sola salida Telegram.",
+        "height": 180,
+        "width": 560,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        -224
+      ],
+      "id": "77e417d8-ec7f-4f43-8607-86009d040da0",
+      "name": "08 - SALIDA FINAL"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1424,
+        0
+      ],
+      "id": "9b5dfcd0-1e29-4725-b2ac-b4f4240e3cd4",
+      "name": "Telegram Trigger",
+      "webhookId": "d45e3274-8d5a-4df1-aa53-3738668fb287",
+      "credentials": {
+        "telegramApi": {
+          "id": "stAnCKYK6smnFzZb",
+          "name": "Telegram account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first()?.json || {};\nconst message = input.message || {};\nconst rawText = typeof message.text === \"string\" ? message.text : \"\";\nconst chatId = message.chat?.id ?? input.chatId ?? 5938605126;\n\nreturn [\n  {\n    json: {\n      chatId,\n      rawText,\n      textLower: rawText.toLowerCase(),\n      source: \"telegram\",\n      user: \"Luciano\",\n      message: {\n        text: rawText\n      }\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1184,
+        0
+      ],
+      "id": "85d939d3-8f78-47ab-bf97-8bc4e0c22ea6",
+      "name": "Prepare Telegram Input"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first()?.json || {};\nconst rawText = typeof item.rawText === \"string\" ? item.rawText : \"\";\nconst normalized = rawText\n  .toLowerCase()\n  .normalize(\"NFD\")\n  .replace(/[\\u0300-\\u036f]/g, \"\");\n\nconst includesAny = (terms) => terms.some((term) => normalized.includes(term));\nconst matches = (pattern) => pattern.test(normalized);\n\nconst gmailConfirmation = matches(/^(si,? envialo|envialo|mandalo ahora|confirma envio|manda ese correo|si,? manda el correo|manda el correo)$/);\nconst journalismCombined = matches(/\\b(busca fuentes y crea noticia|busca en drive y crea|crea reportaje con estos datos|arma una noticia|prepara una pauta y un correo|redacta nota para rdn|convierte esto en noticia|prepara una noticia)\\b/);\nconst calendarIntent = includesAny([\n  \"calendario\",\n  \"calendar\",\n  \"agenda\",\n  \"agendar\",\n  \"evento\",\n  \"reunion\",\n  \"recordatorio\",\n  \"recuerdame\",\n  \"deadline\",\n  \"plan semanal\",\n  \"bloque de estudio\",\n  \"que tengo hoy\",\n  \"que tengo manana\",\n  \"organiza mi semana\",\n  \"organizame\"\n]) || matches(/\\b(agenda|agendar|organiza|organizame|programa|recuerdame)\\b.*\\b(hoy|manana|semana|evento|reunion|reportaje|estudio|trabajar)\\b/);\nconst gmailIntent = includesAny([\n  \"gmail\",\n  \"correo\",\n  \"email\",\n  \"mail\",\n  \"redacta un correo\",\n  \"prepara un correo\",\n  \"crea un borrador\",\n  \"manda un correo\",\n  \"envia un correo\",\n  \"enviar mail\",\n  \"responder correo\"\n]);\nconst docsIntent = includesAny([\"google docs\", \"docs\", \"crea un documento\", \"crea un google docs\", \"escribe en docs\", \"guarda en docs\", \"quiero verlo mientras escribes\", \"paso a paso\", \"borrador de noticia\", \"borrador periodistico\"])\n  || matches(/\\b(crea|crear|escribe|redacta)\\b.*\\b(noticia|reportaje|pauta|minuta|documento)\\b/)\n  || matches(/\\b(crea noticia|crea una noticia|crea reportaje|crea pauta|crea minuta)\\b/);\nconst journalismIntent = journalismCombined\n  || matches(/\\b(escribe|redacta|arma|convierte|prepara)\\b.*\\b(noticia|reportaje|pauta|minuta|nota|fuentes|entrevista)\\b/);\nconst driveIntent = includesAny([\n  \"drive\",\n  \"google drive\",\n  \"knowledge center\",\n  \"centro de conocimiento\",\n  \"memoria de drive\",\n  \"guarda esto\",\n  \"guardar esto\",\n  \"busca en tu conocimiento\",\n  \"busca en conocimiento\",\n  \"busca en drive\",\n  \"archivo\",\n  \"archivos\",\n  \"pdf\",\n  \"documento en drive\",\n  \"carpeta\",\n  \"fuente\",\n  \"fuentes\",\n  \"encuentra mi documento\",\n  \"busca mi informe\",\n  \"busca mi presentacion\",\n  \"busca mi pauta\"\n]);\nconst financeIntent = includesAny([\n  \"finance\",\n  \"aester finance\",\n  \"finanzas\",\n  \"gastos\",\n  \"gasto\",\n  \"plata\",\n  \"dinero\",\n  \"presupuesto\",\n  \"registrar gasto\",\n  \"registra un gasto\",\n  \"gaste\",\n  \"gastado\",\n  \"ayuda con mis gastos\",\n  \"ordenar mi plata\",\n  \"revisar mis finanzas\",\n  \"cuanto he gastado\",\n  \"resumen de gastos\",\n  \"abrir finance\",\n  \"abre finance\"\n]);\nconst webIntent = includesAny([\n  \"busca en internet\",\n  \"buscar en internet\",\n  \"noticias\",\n  \"hoy\",\n  \"actual\",\n  \"ultima\",\n  \"ultimas\",\n  \"verifica\",\n  \"investiga\",\n  \"que paso\"\n]);\nconst appsIntent = includesAny([\n  \"pomodoro\",\n  \"estudiar\",\n  \"temporizador\",\n  \"foco\",\n  \"concentracion\"\n]);\n\nlet route = \"CHAT_NORMAL\";\nlet routeIndex = 0;\n\nif (gmailConfirmation) {\n  route = \"GMAIL\";\n  routeIndex = 5;\n} else if (financeIntent) {\n  route = \"FINANCE\";\n  routeIndex = 3;\n} else if (calendarIntent) {\n  route = \"GOOGLE_CALENDAR\";\n  routeIndex = 5;\n} else if (driveIntent && matches(/\\b(memoria de drive|guarda esto|guardar esto|centro de conocimiento|knowledge center|busca en tu conocimiento|busca en conocimiento)\\b/)) {\n  route = \"GOOGLE_DRIVE\";\n  routeIndex = 2;\n} else if (journalismIntent && (docsIntent || driveIntent || gmailIntent)) {\n  route = \"JOURNALISM_WORKFLOW\";\n  routeIndex = 6;\n} else if (gmailIntent) {\n  route = \"GMAIL\";\n  routeIndex = 5;\n} else if (docsIntent) {\n  route = \"GOOGLE_DOCS\";\n  routeIndex = 4;\n} else if (driveIntent) {\n  route = \"GOOGLE_DRIVE\";\n  routeIndex = 2;\n} else if (journalismIntent) {\n  route = \"JOURNALISM_WORKFLOW\";\n  routeIndex = 6;\n} else if (webIntent) {\n  route = \"WEB_SEARCH\";\n  routeIndex = 1;\n} else if (appsIntent) {\n  route = \"APPS_FUTURE\";\n  routeIndex = 7;\n}\n\nreturn [\n  {\n    json: {\n      ...item,\n      textLower: normalized,\n      route,\n      routeIndex,\n      busqueda: rawText,\n      query: rawText\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -944,
+        0
+      ],
+      "id": "32c2fcad-461e-4ab4-a50b-7e68ae1da8f0",
+      "name": "Aester Intent Router"
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 8,
+        "output": "={{ $json.routeIndex }}"
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -704,
+        0
+      ],
+      "id": "ed9737cf-5273-452a-93c5-79323265616c",
+      "name": "Visual Branch Switch"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:9999/api/chat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": \"{{ $json.message.text }}\",\n  \"source\": \"telegram\",\n  \"user\": \"Luciano\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -256,
+        -416
+      ],
+      "id": "6b8b0669-83e3-47f3-95b6-8d4f4a2faffc",
+      "name": "CHAT NORMAL - HTTP Request to Aester"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:5678/webhook/aester",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"query\": $json.rawText || $json.query || $json.busqueda || \"busca noticias de Chile hoy\", \"rawText\": $json.rawText || $json.query || $json.busqueda || \"\", \"chatId\": $json.chatId || 5938605126, \"source\": \"telegram\", \"user\": \"Luciano\" } }}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -256,
+        -144
+      ],
+      "id": "f96278ad-6191-4331-b27a-c45dbba685a1",
+      "name": "WEB SEARCH - Placeholder Response"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:9999/api/google-workspace/handle",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        96,
+        96
+      ],
+      "id": "6a831f66-637e-4c58-900a-ace425dc47d5",
+      "name": "GOOGLE DRIVE SEARCH - Local Bridge"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first()?.json || {};\nreturn [\n  {\n    json: {\n      chatId: input.chatId ?? 5938605126,\n      route: \"APPS_FUTURE\",\n      rawText: input.rawText ?? \"\",\n      telegramText: \"Mi rey, esta sera la zona de mini apps de Aester: Pomodoro, finanzas, habitos y herramientas utiles. Todavia no la activo para no romper el flujo principal.\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -256,
+        1056
+      ],
+      "id": "67c9fdba-6c01-4074-826d-99152b38a673",
+      "name": "APPS / APPSHEET FUTURE - Placeholder Response"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first()?.json || {};\nconst chatId = input.chatId ?? input.body?.chatId ?? input.message?.chat?.id ?? 5938605126;\nconst LF = String.fromCharCode(10);\n\nconst cleanString = (value) => {\n  if (typeof value !== \"string\") return \"\";\n  const text = value.trim();\n  if (!text || text === \"=\" || text.toLowerCase() === \"undefined\" || text === \"[object Object]\") return \"\";\n  return text;\n};\n\nconst pickText = (value, depth = 0) => {\n  if (depth > 5 || value === null || value === undefined) return \"\";\n  if (typeof value === \"string\") return cleanString(value);\n  if (typeof value === \"number\" || typeof value === \"boolean\") return String(value);\n\n  if (Array.isArray(value)) {\n    const lines = value\n      .map((entry, index) => {\n        if (entry && typeof entry === \"object\") {\n          const title = pickText(entry.title ?? entry.name ?? entry.heading, depth + 1) || `Resultado ${index + 1}`;\n          const url = pickText(entry.url ?? entry.link ?? entry.href, depth + 1);\n          const content = pickText(entry.content ?? entry.snippet ?? entry.description ?? entry.summary ?? entry.text, depth + 1);\n          return [`${index + 1}. ${title}`, content, url].filter(Boolean).join(LF);\n        }\n        return pickText(entry, depth + 1);\n      })\n      .filter(Boolean);\n    return lines.join(LF + LF).trim();\n  }\n\n  if (typeof value === \"object\") {\n    if (Array.isArray(value.results)) return pickText(value.results, depth + 1);\n    const preferredKeys = [\n      \"telegramText\",\n      \"texto\",\n      \"text\",\n      \"reply\",\n      \"answer\",\n      \"summary\",\n      \"content\",\n      \"message\",\n      \"response\",\n      \"result\",\n      \"results\",\n      \"data\",\n      \"body\"\n    ];\n    for (const key of preferredKeys) {\n      const picked = pickText(value[key], depth + 1);\n      if (picked) return picked;\n    }\n  }\n\n  return \"\";\n};\n\nconst resultText = pickText(input.results);\nlet telegramText = pickText(input.telegramText) ||\n  pickText(input.texto) ||\n  pickText(input.text) ||\n  pickText(input.body?.texto) ||\n  pickText(input.body?.text) ||\n  pickText(input.data?.texto) ||\n  pickText(input.data?.text) ||\n  pickText(input.response?.texto) ||\n  pickText(input.response?.text) ||\n  pickText(input.result?.texto) ||\n  pickText(input.result?.text) ||\n  pickText(input.reply) ||\n  pickText(input.response) ||\n  pickText(input.answer) ||\n  resultText ||\n  pickText(input.message) ||\n  pickText(input);\n\nif (resultText && telegramText === resultText) {\n  const query = cleanString(input.query || input.body?.query || input.rawText || \"\");\n  telegramText = [\n    \"Encontre esto, mi rey:\",\n    \"\",\n    resultText,\n    \"\",\n    query ? `Busqueda usada: ${query}` : \"\"\n  ].filter(Boolean).join(LF);\n}\n\nif (!telegramText) {\n  telegramText = \"Mi rey, recibi tu mensaje, pero no pude leer bien la respuesta de Aester.\";\n}\n\nreturn [\n  {\n    json: {\n      chatId,\n      telegramText\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        48
+      ],
+      "id": "50d3ec44-6b86-4e25-b91d-49709f524c82",
+      "name": "Normalize Final Telegram Response"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.telegramText }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        528,
+        48
+      ],
+      "id": "99ddc65d-3f38-44e7-8c6b-838e02becba6",
+      "name": "Send Final Telegram Message",
+      "webhookId": "c76190d1-d58d-4a5a-8926-0bef8f360bd3",
+      "credentials": {
+        "telegramApi": {
+          "id": "stAnCKYK6smnFzZb",
+          "name": "Telegram account"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "content": "## 07 - RAMA AESTER FINANCE\nDetecta gastos, abre Aester Finance y persiste gastos en storage local seguro.",
+        "height": 220,
+        "width": 320,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -512,
+        288
+      ],
+      "id": "finance-sticky-e7742cd66672",
+      "name": "07 - RAMA AESTER FINANCE"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first()?.json || {};\nconst rawText = typeof input.rawText === \"string\" ? input.rawText : (input.message?.text || \"\");\nconst normalized = rawText\n  .toLowerCase()\n  .normalize(\"NFD\")\n  .replace(/[\\u0300-\\u036f]/g, \"\");\n\nconst date = new Date().toLocaleDateString(\"en-CA\", { timeZone: \"America/Santiago\" });\nconst amountMatch = rawText.match(/(?:\\$|clp)?\\s*(\\d{1,3}(?:[.,]\\d{3})+|\\d+)(?:\\s*(?:clp|pesos?))?/i);\nconst amount = amountMatch ? Number(amountMatch[1].replace(/[.,](?=\\d{3}\\b)/g, \"\").replace(\",\", \".\")) : null;\n\nconst cleanCategory = (value) => String(value || \"\")\n  .normalize(\"NFD\")\n  .replace(/[\\u0300-\\u036f]/g, \"\")\n  .toLowerCase()\n  .replace(/\\b(y|con|por|para|de|del|la|el|los|las|un|una|unos|unas|en|clp|pesos?)\\b/g, \" \")\n  .replace(/[^a-z0-9\\s_-]/g, \" \")\n  .replace(/\\s+/g, \" \")\n  .trim()\n  .split(/\\s+/)\n  .slice(0, 3)\n  .join(\" \") || null;\n\nlet category = null;\nconst categoryMatch = rawText.match(/(?:\\$|clp)?\\s*(?:\\d{1,3}(?:[.,]\\d{3})+|\\d+)(?:\\s*(?:clp|pesos?))?\\s+(?:en|para|por|de)\\s+(.+)$/i);\nif (categoryMatch) category = cleanCategory(categoryMatch[1]);\nif (!category) {\n  const known = [\"comida\", \"transporte\", \"salud\", \"hogar\", \"ocio\", \"ropa\", \"otros\"];\n  category = known.find((term) => normalized.includes(term)) || null;\n}\n\nconst wantsSummary = /\\b(cuanto he gastado|cuanto gaste|cuanto llevo|resumen|gastado hoy|gastos de hoy|muestrame mis gastos|mostrar mis gastos|lista mis gastos|listar gastos)\\b/.test(normalized);\nconst wantsAdd = /\\b(gaste|gasto|registra|registrar|anota|agrega|pague|compre)\\b/.test(normalized);\nconst wantsOpen = /\\b(abre|abrir|open|link|muestrame)\\b.*\\b(finance|aester finance|finanzas)\\b/.test(normalized) || /\\b(necesito ayuda con mis gastos|ayuda con mis gastos|ordenar mi plata|revisar mis finanzas|quiero revisar mis finanzas)\\b/.test(normalized);\n\nlet financeIntent = \"help\";\nif (wantsSummary) {\n  financeIntent = \"summary\";\n} else if (wantsAdd) {\n  financeIntent = \"add_expense\";\n} else if (wantsOpen) {\n  financeIntent = \"open_app\";\n}\n\nreturn [\n  {\n    json: {\n      chatId: input.chatId ?? 5938605126,\n      rawText,\n      route: \"finance\",\n      financeIntent,\n      amount,\n      category,\n      description: category,\n      date,\n      source: input.source || \"telegram\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -256,
+        352
+      ],
+      "id": "prepare-finance-f56744518dea",
+      "name": "Prepare Finance Intent"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:9999/api/finance/handle",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        0,
+        352
+      ],
+      "id": "finance-bridge-37619d5b5027",
+      "name": "Aester Finance App Bridge"
+    },
+    {
+      "parameters": {
+        "content": "## 9. GOOGLE DOCS CREATE / WRITE\nCrea documentos nuevos o avisa que falta credencial Google.",
+        "height": 200,
+        "width": 450,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -512,
+        544
+      ],
+      "id": "google-docs-sticky-5e5695268f5d",
+      "name": "09 - RAMA GOOGLE DOCS"
+    },
+    {
+      "parameters": {
+        "content": "## 10. GMAIL DRAFT / SEND CONFIRMED\nPrimero borradores. Envio solo con confirmacion explicita y accion pendiente valida.",
+        "height": 200,
+        "width": 450,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -512,
+        736
+      ],
+      "id": "gmail-sticky-6cb5f71899b1",
+      "name": "10 - RAMA GMAIL"
+    },
+    {
+      "parameters": {
+        "content": "## 11. JOURNALISM WORKFLOW\nNoticia, reportaje, pauta, minuta, fuentes, preguntas y proximos pasos.",
+        "height": 190,
+        "width": 450,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -512,
+        848
+      ],
+      "id": "journalism-sticky-c4fd1a829b20",
+      "name": "11 - JOURNALISM WORKFLOW"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first()?.json || {};\nconst rawText = typeof input.rawText === \"string\" ? input.rawText : (input.message?.text || \"\");\nconst normalized = rawText\n  .toLowerCase()\n  .normalize(\"NFD\")\n  .replace(/[\\u0300-\\u036f]/g, \"\");\n\nconst clean = (value, max = 1000) => String(value || \"\").replace(/\\s+/g, \" \").trim().slice(0, max);\nconst stripCommands = (value) => clean(value)\n  .replace(/\\b(aester|por favor|buscame|busca|encuentra|crea|crear|redacta|redactar|escribe|prepara|preparar|guarda|guardar|en drive|en google drive|en google docs|en docs|en gmail|google docs|gmail|drive|calendario|calendar|agenda|un|una|sobre|para)\\b/gi, \" \")\n  .replace(/^[,.;:\\-\\s]+|[,.;:\\-\\s]+$/g, \" \")\n  .replace(/\\s+/g, \" \")\n  .trim();\nconst extractTopic = (value) => {\n  const text = clean(value);\n  const colon = text.includes(\":\") ? text.split(\":\").slice(1).join(\":\").trim() : \"\";\n  if (colon) return clean(colon, 240);\n  const sobre = text.match(/\\bsobre\\s+(.+)$/i);\n  if (sobre) return stripCommands(sobre[1]);\n  const acerca = text.match(/\\bacerca\\s+de\\s+(.+)$/i);\n  if (acerca) return stripCommands(acerca[1]);\n  return stripCommands(text);\n};\nconst titleCase = (value = \"\") => clean(value, 80)\n  .replace(/^[,.;:\\-\\s]+|[,.;:\\-\\s]+$/g, \" \")\n  .split(/\\s+/)\n  .filter(Boolean)\n  .slice(0, 8)\n  .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())\n  .join(\" \");\nconst extractEmail = (text = \"\") => {\n  const match = String(text || \"\").match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/i);\n  return match ? match[0] : \"\";\n};\nconst extractRecipientName = (text = \"\") => {\n  const match = String(text || \"\").match(/\\bpara\\s+(.+?)(?:\\s+sobre|\\s+por|\\s+acerca|$)/i);\n  if (!match) return \"\";\n  return clean(match[1].replace(extractEmail(match[1]), \"\"), 120);\n};\nconst today = new Date().toLocaleDateString(\"en-CA\", { timeZone: \"America/Santiago\" });\nconst docsIntent = (() => {\n  if (/\\b(reportaje|cronica)\\b/.test(normalized)) return \"report_draft\";\n  if (/\\b(pauta|outline|estructura)\\b/.test(normalized)) return \"outline\";\n  if (/\\b(entrevista|preguntas)\\b/.test(normalized)) return \"interview_questions\";\n  if (/\\b(minuta|acta)\\b/.test(normalized)) return \"class_summary\";\n  if (/\\b(noticia|nota|borrador periodistico)\\b/.test(normalized)) return \"news_draft\";\n  return \"news_draft\";\n})();\nconst journalismStructure = (topic = \"tema por definir\") => [\n  `Titulo tentativo: ${titleCase(topic) || \"Tema por definir\"}`,\n  \"Bajada:\",\n  \"Lead:\",\n  \"Contexto:\",\n  \"Datos clave:\",\n  \"Fuentes disponibles:\",\n  \"Fuentes pendientes:\",\n  \"Preguntas para entrevista:\",\n  \"Proximos pasos:\"\n].join(\"\\n\");\n\nlet route = \"google_drive\";\nlet googleRouteIndex = 0;\nif (input.route === \"GOOGLE_DOCS\") {\n  route = \"google_docs\";\n  googleRouteIndex = 1;\n} else if (input.route === \"GMAIL\") {\n  route = \"gmail\";\n  googleRouteIndex = 2;\n} else if (input.route === \"JOURNALISM_WORKFLOW\") {\n  route = \"journalism\";\n  googleRouteIndex = 3;\n} else if (input.route === \"GOOGLE_CALENDAR\") {\n  route = \"google_calendar\";\n  googleRouteIndex = 4;\n}\n\nconst query = extractTopic(rawText) || rawText;\nconst recipientEmail = extractEmail(rawText);\nconst recipientName = extractRecipientName(rawText);\nconst subjectTopic = query.replace(recipientEmail, \"\").replace(recipientName, \"\").trim() || \"documentacion pendiente\";\n\nreturn [\n  {\n    json: {\n      ...input,\n      chatId: input.chatId ?? input.message?.chat?.id ?? 5938605126,\n      rawText,\n      source: input.source || \"telegram\",\n      user: input.user || \"Luciano\",\n      route,\n      googleRouteIndex,\n      intent: route === \"google_docs\" ? docsIntent : route,\n      query,\n      title: `${route === \"google_calendar\" ? \"Agenda\" : \"Documento Aester\"} - ${titleCase(query) || \"Tema Pendiente\"} - ${today}`,\n      body: journalismStructure(query),\n      recipientName,\n      recipientEmail,\n      subject: `Sobre ${titleCase(subjectTopic) || \"documentacion pendiente\"}`,\n      needsConfirmation: route === \"gmail\",\n      status: \"prepared\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -352,
+        544
+      ],
+      "id": "prepare-google-tool-intent-2c6f82e60b0e",
+      "name": "Prepare Google Tool Intent"
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 5,
+        "output": "={{ $json.googleRouteIndex }}"
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -96,
+        544
+      ],
+      "id": "google-tool-branch-switch-6ef85ef9ef61",
+      "name": "Google Tool Branch Switch"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:9999/api/google-workspace/handle",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        96,
+        448
+      ],
+      "id": "google-docs-local-bridge-85054ee35cf5",
+      "name": "GOOGLE DOCS CREATE - Local Bridge"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:9999/api/google-workspace/handle",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        96,
+        640
+      ],
+      "id": "gmail-local-bridge-ea7e0ea8e937",
+      "name": "GMAIL DRAFT - Local Bridge"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:9999/api/google-workspace/handle",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        96,
+        832
+      ],
+      "id": "journalism-local-bridge-a7b9d8d97144",
+      "name": "JOURNALISM WORKFLOW - Local Bridge"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:9999/api/google-workspace/handle",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        96,
+        1024
+      ],
+      "id": "google-calendar-local-bridge-7051b44c58fa",
+      "name": "GOOGLE CALENDAR - Local Bridge"
+    },
+    {
+      "parameters": {
+        "content": "## 12. ACTION API CANONICA\nWebhook seguro para clima, herramientas locales, Telegram y Google. Conserva el orquestador visual original.",
+        "height": 720,
+        "width": 2200
+      },
+      "name": "Action API - SECTION",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1504,
+        1280
+      ],
+      "id": "b2a5b67e-eb72-433e-aa0a-477835bd111c"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aester-action",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Action API - Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1408,
+        1488
+      ],
+      "id": "5ea9dbb7-ba99-4f36-9c74-381fca1d0eac",
+      "webhookId": "73b791bd-f77b-4b24-97d2-8129b17bfc92"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first()?.json || {};\nconst body = input.body && typeof input.body === 'object' ? input.body : input;\nconst startedAt = Date.now();\nconst requestId = String(body.request_id || '').trim();\nconst originalAction = String(body.action || '').trim();\nconst aliases = { spotify_action: 'open_spotify_search', youtube_action: 'open_youtube_search', word_document: 'create_word_document' };\nconst action = aliases[originalAction] || originalAction;\nconst localActions = new Set([\"create_folder\",\"create_word_document\",\"list_folder_preview\",\"move_file_confirmed\",\"move_file_dry_run\",\"move_item\",\"open_spotify_search\",\"open_word_document\",\"open_youtube_search\",\"play_spotify_search_safe\",\"play_youtube_search_safe\",\"spotify.open\",\"spotify.search\",\"spotify.status\",\"youtube.open\",\"youtube.open_result\",\"youtube.search\",\"youtube.status\"]);\nconst googleOperations = { gmail_draft: 'gmail_create_draft', gmail_list: 'gmail_list', google_docs_create: 'docs_create_live', google_docs_trash: 'docs_trash', google_calendar_create: 'calendar_create', google_calendar_list: 'calendar_list', google_calendar_delete: 'calendar_delete', google_drive_list: 'drive_list', google_drive_create_temp: 'drive_upload_text', google_drive_trash: 'drive_trash' };\nconst sensitive = new Set(['send_telegram_message', 'gmail_draft', 'google_docs_create', 'google_docs_trash', 'google_calendar_create', 'google_calendar_delete', 'google_drive_create_temp', 'google_drive_trash']);\nconst synthetic = (status, code, details, data = {}) => [{ json: { ...body, action, original_action: originalAction, request_id: requestId, parameters, startedAt, _routeIndex: 4, _synthetic: { ok: status === 200, http_status: status, request_id: requestId, success: status === 200, action: originalAction || action || 'missing', message: details, data: status === 200 ? data : null, error: code ? { code, details } : null, execution_time_ms: Date.now() - startedAt } } }];\n\nlet parameters = {};\nif (Object.prototype.hasOwnProperty.call(body, 'parameters')) parameters = body.parameters;\nelse if (Object.prototype.hasOwnProperty.call(body, 'params')) parameters = body.params;\nelse if (Object.prototype.hasOwnProperty.call(body, 'payload')) parameters = body.payload;\nif (parameters === null || typeof parameters !== 'object' || Array.isArray(parameters)) return synthetic(400, 'BAD_REQUEST', 'parameters debe ser un objeto JSON');\nif (!action) return synthetic(400, 'BAD_REQUEST', 'No se proveyo una accion');\n\nconst known = action === 'weather_request' || action === 'send_telegram_message' || Object.prototype.hasOwnProperty.call(googleOperations, action) || localActions.has(action);\nif (!known) return synthetic(404, 'UNKNOWN_ACTION', 'La accion no existe en el registro de herramientas de Aester');\nconst dryRun = body.dryRun === true || body.dry_run === true || parameters.dryRun === true || parameters.dry_run === true;\nif (dryRun && !localActions.has(action)) return synthetic(200, null, 'Simulacion validada sin efectos secundarios', { state: 'dry_run', opened: false, executed: false, parameters });\n\nif (sensitive.has(action) && body.confirmed !== true) {\n  return synthetic(409, 'CONFIRMATION_REQUIRED', 'Se requiere confirmed booleano true', { preview: { action: originalAction || action, parameters } });\n}\nif (action === 'send_telegram_message' && (!parameters.chatId || !(parameters.text || parameters.message))) return synthetic(400, 'BAD_REQUEST', 'Telegram requiere chatId y text');\nif (action === 'gmail_draft' && (!parameters.to || !parameters.subject || !(parameters.message || parameters.body))) return synthetic(400, 'BAD_REQUEST', 'gmail_draft requiere to, subject y message');\nif (action === 'google_docs_create' && !parameters.title) return synthetic(400, 'BAD_REQUEST', 'google_docs_create requiere title');\nif (action === 'google_docs_trash' && !parameters.fileId) return synthetic(400, 'BAD_REQUEST', 'google_docs_trash requiere fileId');\nif (action === 'google_calendar_create' && (!parameters.start || !parameters.end)) return synthetic(400, 'BAD_REQUEST', 'google_calendar_create requiere start y end');\nif (action === 'google_calendar_delete' && !parameters.eventId) return synthetic(400, 'BAD_REQUEST', 'google_calendar_delete requiere eventId');\nif (action === 'google_drive_create_temp' && (!parameters.parentId || !parameters.fileName || typeof parameters.content !== 'string')) return synthetic(400, 'BAD_REQUEST', 'google_drive_create_temp requiere parentId, fileName y content');\nif (action === 'google_drive_trash' && !parameters.fileId) return synthetic(400, 'BAD_REQUEST', 'google_drive_trash requiere fileId');\n\nconst stable = (value) => Array.isArray(value) ? value.map(stable) : (value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, stable(value[key])])) : value);\nconst fingerprint = JSON.stringify(stable({ action, parameters }));\nif (requestId && sensitive.has(action)) {\n  const state = $getWorkflowStaticData('global');\n  state.actionIdempotency = state.actionIdempotency || {};\n  const cached = state.actionIdempotency[requestId];\n  if (cached && Date.now() - cached.createdAt < 600000) {\n    if (cached.fingerprint !== fingerprint) return synthetic(409, 'IDEMPOTENCY_CONFLICT', 'request_id ya fue utilizado con otros parametros');\n    return synthetic(cached.response.http_status || 200, null, 'Resultado idempotente reutilizado', { ...cached.response.data, idempotent_replay: true });\n  }\n}\n\nlet routeIndex = 3;\nif (action === 'send_telegram_message') routeIndex = 0;\nelse if (action === 'weather_request') routeIndex = 1;\nelse if (googleOperations[action]) routeIndex = 2;\nreturn [{ json: { ...body, action, original_action: originalAction, request_id: requestId, parameters, confirmed: body.confirmed === true, startedAt, fingerprint, upstream_operation: googleOperations[action] || '', _routeIndex: routeIndex } }];"
+      },
+      "name": "Action API - Prepare Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1168,
+        1488
+      ],
+      "id": "35ef782b-e9a5-4ebe-a724-858f7fda7fb6"
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 5,
+        "output": "={{ $json._routeIndex }}"
+      },
+      "name": "Action API - Action Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -928,
+        1488
+      ],
+      "id": "35bb86b1-07ad-4d11-98c9-efce08b47126"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.parameters.chatId }}",
+        "text": "={{ $json.parameters.text || $json.parameters.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "name": "Action API - Telegram Send",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -640,
+        1280
+      ],
+      "id": "8f68bb63-2ab6-43a3-aaa4-0706d9791510",
+      "credentials": {
+        "telegramApi": {
+          "id": "stAnCKYK6smnFzZb",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node['Action API - Prepare Request'].json;\nconst res = $input.first()?.json || {};\nconst failed = Boolean(res.error);\nreturn [{ json: { http_status: failed ? 503 : 200, request_id: req.request_id, success: !failed, action: req.original_action || req.action, message: failed ? 'Telegram no esta configurado o no respondio' : 'Mensaje enviado a Telegram', data: failed ? {} : res, error: failed ? { code: 'INTEGRATION_NOT_CONFIGURED', details: String(res.error?.message || 'Telegram fallo') } : null, execution_time_ms: Date.now() - req.startedAt } }];"
+      },
+      "name": "Action API - Normalize Telegram",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -384,
+        1280
+      ],
+      "id": "3440063b-8c49-4180-a9ee-c4c5dc2e157d"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ \"https://geocoding-api.open-meteo.com/v1/search?name=\" + encodeURIComponent(String($json.parameters.location || \"Santiago\").split(\",\")[0].trim()) + \"&count=1&language=es&format=json\" }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Aester/1.0 local-integration"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 8000,
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Action API - Weather Geocode",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -672,
+        1408
+      ],
+      "id": "d0a99d21-ce6f-4186-9d40-c935a828672b",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 2,
+        "output": "={{ Array.isArray($json.results) && $json.results.length ? 0 : 1 }}"
+      },
+      "name": "Action API - Weather Location Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -432,
+        1408
+      ],
+      "id": "48622c3d-1e52-4178-a344-a616acd51fe1"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ \"https://api.open-meteo.com/v1/forecast?latitude=\" + $json.results[0].latitude + \"&longitude=\" + $json.results[0].longitude + \"&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&forecast_days=\" + Math.min(7, Math.max(1, Number($node['Action API - Prepare Request'].json.parameters.forecast_days || 1))) + \"&timezone=auto\" }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Aester/1.0 local-integration"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 8000,
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Action API - Weather API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -192,
+        1360
+      ],
+      "id": "a1b61005-40b1-4f28-921b-8dae3b7f5fa1",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node['Action API - Prepare Request'].json; const input = $input.first()?.json || {}; const text = String(input.error?.message || input.message || ''); const upstream = Boolean(input.error); const timeout = /timeout|ETIMEDOUT/i.test(text); return [{ json: { http_status: upstream ? (timeout ? 504 : 503) : 400, request_id: req.request_id, success: false, action: req.original_action || req.action, message: upstream ? 'El proveedor de clima no respondio correctamente' : 'No se encontro la ubicacion solicitada', data: {}, error: { code: upstream ? (timeout ? 'UPSTREAM_TIMEOUT' : 'INTEGRATION_NOT_CONFIGURED') : 'BAD_REQUEST', details: upstream ? text : 'location no produjo resultados' }, execution_time_ms: Date.now() - req.startedAt } }];"
+      },
+      "name": "Action API - Weather Location Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -192,
+        1456
+      ],
+      "id": "37c040ee-42ed-4af8-be7f-f630ab29159b"
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node['Action API - Prepare Request'].json;\nconst location = $node['Action API - Weather Geocode'].json?.results?.[0] || {};\nlet res = $input.first()?.json || {};\nconst errorText = String(res.error?.message || res.message || '');\nif (res.error || /timeout|timed out|ETIMEDOUT/i.test(errorText)) return [{ json: { http_status: /timeout|timed out|ETIMEDOUT/i.test(errorText) ? 504 : 503, request_id: req.request_id, success: false, action: req.original_action || req.action, message: 'No fue posible obtener el clima', data: {}, error: { code: /timeout|timed out|ETIMEDOUT/i.test(errorText) ? 'UPSTREAM_TIMEOUT' : 'INTEGRATION_NOT_CONFIGURED', details: errorText }, execution_time_ms: Date.now() - req.startedAt } }];\nif (res.data && typeof res.data === 'string') { try { res = JSON.parse(res.data); } catch {} }\nreturn [{ json: { http_status: 200, request_id: req.request_id, success: true, action: req.original_action || req.action, message: 'Clima obtenido', data: { location: { name: location.name || '', country: location.country || '', latitude: location.latitude, longitude: location.longitude }, weather: res }, error: null, execution_time_ms: Date.now() - req.startedAt } }];"
+      },
+      "name": "Action API - Normalize Weather",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        48,
+        1360
+      ],
+      "id": "30eb5d9b-8767-4049-baf6-e25c48a9e8e5"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5678/webhook/aester-google-workspace-cloud-bridge",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ ({ operation: $json.upstream_operation, ...$json.parameters }) }}",
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "name": "Action API - Google Bridge",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -640,
+        1536
+      ],
+      "id": "5c6c7f12-f725-414d-a738-000faedc2e66",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node['Action API - Prepare Request'].json;\nconst res = $input.first()?.json || {};\nconst errorText = String(res.error?.message || res.message || '');\nconst expectedResult = req.action === 'gmail_draft' ? Boolean(res.draftId) : req.action === 'gmail_list' ? Array.isArray(res.messages) : req.action === 'google_docs_create' ? Boolean(res.documentId) : req.action === 'google_docs_trash' ? res.trashed === true : req.action === 'google_calendar_create' ? Boolean(res.eventId) : req.action === 'google_calendar_list' ? Array.isArray(res.events) : req.action === 'google_calendar_delete' ? res.deleted === true : req.action === 'google_drive_list' ? Array.isArray(res.files) : req.action === 'google_drive_create_temp' ? Boolean(res.fileId) : req.action === 'google_drive_trash' ? res.trashed === true : false;\nif (res.error || res.ok === false || !expectedResult) return [{ json: { ok: false, http_status: /timeout|ETIMEDOUT/i.test(errorText) ? 504 : 503, request_id: req.request_id, success: false, action: req.original_action || req.action, message: 'La integracion de Google no esta disponible', data: null, error: { code: /timeout|ETIMEDOUT/i.test(errorText) ? 'UPSTREAM_TIMEOUT' : 'INTEGRATION_NOT_CONFIGURED', details: errorText || 'La credencial o el workflow no devolvieron un identificador verificable' }, execution_time_ms: Date.now() - req.startedAt } }];\nconst data = req.action === 'google_docs_create'\n  ? { documentId: res.documentId, fileId: res.documentId, url: res.url || (res.documentId ? `https://docs.google.com/document/d/${res.documentId}/edit` : '') }\n  : req.action === 'google_docs_trash'\n    ? { fileId: res.fileId, trashed: res.trashed === true }\n  : req.action === 'google_calendar_create'\n    ? { eventId: res.eventId, url: res.htmlLink || '' }\n    : req.action === 'gmail_draft'\n      ? { draftId: res.draftId }\n      : req.action === 'gmail_list'\n        ? { messages: res.messages, count: res.count ?? res.messages.length }\n        : req.action === 'google_calendar_list'\n          ? { events: res.events, count: res.count ?? res.events.length }\n          : req.action === 'google_drive_list'\n            ? { files: res.files, count: res.count ?? res.files.length }\n            : req.action === 'google_drive_create_temp'\n              ? { fileId: res.fileId, url: res.webViewLink || '' }\n              : req.action === 'google_drive_trash'\n                ? { fileId: res.fileId, trashed: res.trashed === true }\n                : { eventId: res.eventId, deleted: res.deleted === true };\nreturn [{ json: { ok: true, http_status: 200, request_id: req.request_id, success: true, action: req.original_action || req.action, message: 'Operacion de Google completada', data, error: null, execution_time_ms: Date.now() - req.startedAt } }];"
+      },
+      "name": "Action API - Normalize Google",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -384,
+        1536
+      ],
+      "id": "15d2850f-ce2a-4392-aafe-cd83bc85ecee"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:9999/api/actions",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ ({ request_id: $json.request_id, action: $json.action, parameters: $json.parameters, confirmed: $json.confirmed }) }}",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "name": "Action API - Backend Local Action",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -640,
+        1664
+      ],
+      "id": "b767ac87-8d45-4843-847c-ec58e0dff941",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node['Action API - Prepare Request'].json;\nlet res = $input.first()?.json || {};\nconst errorText = String(res.error?.message || res.message || '');\nif (res.error && /ECONNREFUSED|connect/i.test(errorText)) return [{ json: { http_status: 502, request_id: req.request_id, success: false, action: req.original_action || req.action, message: 'El ejecutor local de Aester no esta disponible', data: {}, error: { code: 'LOCAL_BACKEND_UNAVAILABLE', details: 'No fue posible conectar con localhost:9999' }, execution_time_ms: Date.now() - req.startedAt } }];\nif (res.error && /timeout|ETIMEDOUT/i.test(errorText)) return [{ json: { http_status: 504, request_id: req.request_id, success: false, action: req.original_action || req.action, message: 'El ejecutor local excedio el tiempo limite', data: {}, error: { code: 'UPSTREAM_TIMEOUT', details: errorText }, execution_time_ms: Date.now() - req.startedAt } }];\nlet status = Number(res.http_status) || (res.ok === false ? (res.state === 'unknown_action' ? 404 : res.state === 'confirmation_required' ? 409 : 400) : 200);\nconst errorCode = res.state === 'confirmation_required' ? 'CONFIRMATION_REQUIRED' : (res.error_code || 'LOCAL_ACTION_FAILED');\nreturn [{ json: { http_status: status, request_id: req.request_id, success: res.ok !== false, action: req.original_action || req.action, message: res.message || 'Accion local procesada', data: res.result || res.data || res, error: res.ok === false ? (res.error || { code: errorCode, details: res.message }) : null, execution_time_ms: Date.now() - req.startedAt } }];"
+      },
+      "name": "Action API - Normalize Local Action",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -384,
+        1664
+      ],
+      "id": "a7c17b8f-315d-4dde-8905-7db5bc8035f1"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: $json._synthetic }];"
+      },
+      "name": "Action API - Synthetic Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -640,
+        1792
+      ],
+      "id": "2e3c41c3-ad03-4c49-8db5-b0108d67eabc"
+    },
+    {
+      "parameters": {
+        "jsCode": "const response = $input.first()?.json || {};\nconst req = $node['Action API - Prepare Request'].json;\nif (response.success && req.request_id && req.fingerprint) {\n  const state = $getWorkflowStaticData('global');\n  state.actionIdempotency = state.actionIdempotency || {};\n  state.actionIdempotency[req.request_id] = { createdAt: Date.now(), fingerprint: req.fingerprint, response };\n  for (const [key, value] of Object.entries(state.actionIdempotency)) if (Date.now() - value.createdAt > 600000) delete state.actionIdempotency[key];\n}\nreturn [{ json: response }];"
+      },
+      "name": "Action API - Cache External Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -128,
+        1408
+      ],
+      "id": "76000784-5bae-4629-bf85-72e1c5eead72"
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 7,
+        "output": "={{ $json.http_status === 400 ? 1 : ($json.http_status === 404 ? 2 : ($json.http_status === 409 ? 3 : ($json.http_status === 502 ? 4 : ($json.http_status === 503 ? 5 : ($json.http_status === 504 ? 6 : 0))))) }}"
+      },
+      "name": "Action API - Response Status Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        128,
+        1536
+      ],
+      "id": "d52266ba-2081-433b-a94e-902738a0d8e6"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Action API - Respond 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        416,
+        1280
+      ],
+      "id": "7bf82a07-ed5b-4e30-b42e-f0239151004f"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 400,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Action API - Respond 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        416,
+        1376
+      ],
+      "id": "a7c23fe2-eee1-41f7-8e72-9df32039c4e2"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 404,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Action API - Respond 404",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        416,
+        1472
+      ],
+      "id": "8225b25a-794a-4751-98da-be6a3462106a"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 409,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Action API - Respond 409",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        416,
+        1568
+      ],
+      "id": "4e843977-edac-4504-b7e0-b0ed5a6ff566"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 502,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Action API - Respond 502",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        416,
+        1664
+      ],
+      "id": "0f80c0bb-b35b-403f-acec-af8ee7123634"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 503,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Action API - Respond 503",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        416,
+        1760
+      ],
+      "id": "9f3a8a56-db79-4bc1-a698-ba3ceea3397e"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 504,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Action API - Respond 504",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        416,
+        1856
+      ],
+      "id": "eee6fb54-8356-4f51-b881-2a2bf2558293"
+    }
+  ],
+  "connections": {
+    "Prepare Telegram Input": {
+      "main": [
+        [
+          {
+            "node": "Aester Intent Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aester Intent Router": {
+      "main": [
+        [
+          {
+            "node": "Visual Branch Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Visual Branch Switch": {
+      "main": [
+        [
+          {
+            "node": "CHAT NORMAL - HTTP Request to Aester",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "WEB SEARCH - Placeholder Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Google Tool Intent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Finance Intent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Google Tool Intent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Google Tool Intent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Google Tool Intent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "APPS / APPSHEET FUTURE - Placeholder Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Google Tool Intent": {
+      "main": [
+        [
+          {
+            "node": "Google Tool Branch Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Tool Branch Switch": {
+      "main": [
+        [
+          {
+            "node": "GOOGLE DRIVE SEARCH - Local Bridge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GOOGLE DOCS CREATE - Local Bridge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GMAIL DRAFT - Local Bridge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "JOURNALISM WORKFLOW - Local Bridge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GOOGLE CALENDAR - Local Bridge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CHAT NORMAL - HTTP Request to Aester": {
+      "main": [
+        [
+          {
+            "node": "Normalize Final Telegram Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WEB SEARCH - Placeholder Response": {
+      "main": [
+        [
+          {
+            "node": "Normalize Final Telegram Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GOOGLE DRIVE SEARCH - Local Bridge": {
+      "main": [
+        [
+          {
+            "node": "Normalize Final Telegram Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GOOGLE DOCS CREATE - Local Bridge": {
+      "main": [
+        [
+          {
+            "node": "Normalize Final Telegram Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GMAIL DRAFT - Local Bridge": {
+      "main": [
+        [
+          {
+            "node": "Normalize Final Telegram Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JOURNALISM WORKFLOW - Local Bridge": {
+      "main": [
+        [
+          {
+            "node": "Normalize Final Telegram Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "APPS / APPSHEET FUTURE - Placeholder Response": {
+      "main": [
+        [
+          {
+            "node": "Normalize Final Telegram Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Finance Intent": {
+      "main": [
+        [
+          {
+            "node": "Aester Finance App Bridge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aester Finance App Bridge": {
+      "main": [
+        [
+          {
+            "node": "Normalize Final Telegram Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Final Telegram Response": {
+      "main": [
+        [
+          {
+            "node": "Send Final Telegram Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GOOGLE CALENDAR - Local Bridge": {
+      "main": [
+        [
+          {
+            "node": "Normalize Final Telegram Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Webhook": {
+      "main": [
+        [
+          {
+            "node": "Action API - Prepare Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Prepare Request": {
+      "main": [
+        [
+          {
+            "node": "Action API - Action Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Action Switch": {
+      "main": [
+        [
+          {
+            "node": "Action API - Telegram Send",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action API - Weather Geocode",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action API - Google Bridge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action API - Backend Local Action",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action API - Synthetic Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Telegram Send": {
+      "main": [
+        [
+          {
+            "node": "Action API - Normalize Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Normalize Telegram": {
+      "main": [
+        [
+          {
+            "node": "Action API - Cache External Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Weather Geocode": {
+      "main": [
+        [
+          {
+            "node": "Action API - Weather Location Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Weather Location Switch": {
+      "main": [
+        [
+          {
+            "node": "Action API - Weather API",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action API - Weather Location Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Weather API": {
+      "main": [
+        [
+          {
+            "node": "Action API - Normalize Weather",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Weather Location Error": {
+      "main": [
+        [
+          {
+            "node": "Action API - Response Status Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Normalize Weather": {
+      "main": [
+        [
+          {
+            "node": "Action API - Response Status Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Google Bridge": {
+      "main": [
+        [
+          {
+            "node": "Action API - Normalize Google",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Normalize Google": {
+      "main": [
+        [
+          {
+            "node": "Action API - Cache External Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Backend Local Action": {
+      "main": [
+        [
+          {
+            "node": "Action API - Normalize Local Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Normalize Local Action": {
+      "main": [
+        [
+          {
+            "node": "Action API - Response Status Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Synthetic Response": {
+      "main": [
+        [
+          {
+            "node": "Action API - Response Status Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Cache External Result": {
+      "main": [
+        [
+          {
+            "node": "Action API - Response Status Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action API - Response Status Switch": {
+      "main": [
+        [
+          {
+            "node": "Action API - Respond 200",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action API - Respond 400",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action API - Respond 404",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action API - Respond 409",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action API - Respond 502",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action API - Respond 503",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action API - Respond 504",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "aesterCanonicalOrchestrator": true,
+    "localActionAllowlist": [
+      "create_folder",
+      "create_word_document",
+      "list_folder_preview",
+      "move_file_confirmed",
+      "move_file_dry_run",
+      "move_item",
+      "open_spotify_search",
+      "open_word_document",
+      "open_youtube_search",
+      "play_spotify_search_safe",
+      "play_youtube_search_safe",
+      "spotify.open",
+      "spotify.search",
+      "spotify.status",
+      "youtube.open",
+      "youtube.open_result",
+      "youtube.search",
+      "youtube.status"
+    ]
+  },
+  "pinData": {},
+  "versionCounter": 39,
+  "triggerCount": 1,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-07-02T04:04:55.759Z",
+      "createdAt": "2026-07-02T04:04:55.759Z",
+      "role": "workflow:owner",
+      "workflowId": "AesterMainOrchestrator_344674767d",
+      "projectId": "3w6GuRO4Zyv3C5nb",
+      "project": {
+        "updatedAt": "2026-05-24T01:52:01.430Z",
+        "createdAt": "2026-05-24T01:50:53.797Z",
+        "id": "3w6GuRO4Zyv3C5nb",
+        "name": "Luciano Salazar <salazar.lucianodavid@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "d6622a09-e194-477d-818a-af5d0b55b900"
+      }
+    }
+  ],
+  "versionMetadata": {
+    "name": "Aester Main Orchestrator",
+    "description": "AESTER CEREBRO"
+  }
+}

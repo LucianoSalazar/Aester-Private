@@ -1,0 +1,40 @@
+                pass
+            finally:
+                with self._partial_lock:
+                    self._partial_worker_running = False
+
+        threading.Thread(target=worker, name="aester-partial-stt", daemon=True).start()
+
+    def _send_to_chat(self, transcript: str) -> tuple[str, str]:
+        response = requests.post(
+            f"{self.backend_url}/api/chat",
+            json={"message": transcript, "source": "desktop-native-voice"},
+            timeout=35,
+        )
+        payload = response.json()
+        if not response.ok:
+            raise RuntimeError(str(payload.get("error") or "chat failed")[:140])
+        text = extract_aester_text(payload)
+        spoken = payload.get("spokenResponse") or text
+        return (text or "Listo.", spoken or "Listo.")
+
+    def _event(self, state: str, message: str, transcript: str = "", response: str = "") -> dict:
+        extra = {}
+        if transcript:
+            extra["last_transcript"] = transcript
+        if response:
+            extra["last_response"] = response
+        snapshot = self.state.set(state, message, **extra)
+        payload = {
+            "type": "state",
+            "state": state,
+            "message": message,
+            "transcript": transcript,
+            "response": response,
+            "snapshot": snapshot,
+        }
+        log_voice_debug(
+            "voice.state_sent",
+            state=state,
+            message=message,
+            transcript_preview=transcript[:120],

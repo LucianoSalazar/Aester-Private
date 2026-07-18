@@ -1,0 +1,23 @@
+{
+  "test": "phase5_complete_activation_phrase_local_e2e",
+  "completed_at_utc": "2026-07-15T23:13:18.623900+00:00",
+  "audio_local_only": true,
+  "audio_retained": false,
+  "generated_phrase": "Aester, te necesito",
+  "voice": "em_alex",
+  "duration_seconds": 1.625,
+  "model": "presence/models/aester.onnx",
+  "model_sha256": "db6522a7ec36d2b4993cc784d8cd5e6a1140559b027b800ff1a3c22d906d101e",
+  "threshold": 0.9,
+  "confirmation_frames": 4,
+  "max_openwakeword_score": 0.99970794,
+  "acoustic_detected": true,
+  "whisper_transcript": "Aester te necesito.",
+  "activation_phrase_verified": true,
+  "synthesis": {
+    "sample_rate": 24000,
+    "samples": 39000
+  },
+  "elapsed_ms": 76345.9,
+  "passed": true
+}

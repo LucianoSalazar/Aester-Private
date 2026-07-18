@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "expenses": [
+    {
+      "id": "b5591191-7d71-4cc8-924c-fbf77d3a500c",
+      "date": "2026-07-02",
+      "datetime": "2026-07-03T02:16:07.862Z",
+      "amount": 3500,
+      "currency": "CLP",
+      "category": "comida",
+      "description": ", gasté",
+      "source": "telegram",
+      "createdBy": "Luciano",
+      "sync": {
+        "appsScript": {
+          "ok": false,
+          "status": "requires_google_auth",
+          "message": "Apps Script requiere autenticacion Google; gasto guardado localmente."
+        }
+      }
+    },
+    {
+      "id": "c89745bd-1087-4fe8-8c4b-365d2565d3e8",
+      "date": "2026-07-02",
+      "datetime": "2026-07-03T02:16:07.992Z",
+      "amount": 12000,
+      "currency": "CLP",
+      "category": "transporte",
+      "description": ",",
+      "source": "telegram",
+      "createdBy": "Luciano",
+      "sync": {
+        "appsScript": {
+          "ok": false,
+          "status": "requires_google_auth",
+          "message": "Apps Script requiere autenticacion Google; gasto guardado localmente."
+        }
+      }
+    },
+    {
+      "id": "61ebbde1-f29d-4e03-b330-788d286d8751",
+      "date": "2026-07-02",
+      "datetime": "2026-07-03T02:19:25.131Z",
+      "amount": 3500,
+      "currency": "CLP",
+      "category": "comida",
+      "description": "gasté",
+      "source": "desktop",
+      "createdBy": "Luciano",
+      "sync": {
+        "appsScript": {
+          "ok": false,
+          "status": "requires_google_auth",
+          "message": "Apps Script requiere autenticacion Google; gasto guardado localmente."
+        }
+      }
+    },
+    {
+      "id": "89242484-5104-4fe7-9887-7711660514e3",
+      "date": "2026-07-02",
+      "datetime": "2026-07-03T02:19:25.235Z",
+      "amount": 12000,
+      "currency": "CLP",
+      "category": "transporte",
+      "description": "transporte",
+      "source": "desktop",
+      "createdBy": "Luciano",
+      "sync": {
+        "appsScript": {
+          "ok": false,
+          "status": "requires_google_auth",
+          "message": "Apps Script requiere autenticacion Google; gasto guardado localmente."
+        }
+      }
+    },
+    {
+      "id": "933ec4a4-c913-42ae-99f0-f7125ad72b28",
+      "date": "2026-07-02",
+      "datetime": "2026-07-03T02:24:46.957Z",
+      "amount": 3500,
+      "currency": "CLP",
+      "category": "comida",
+      "description": "comida",
+      "source": "telegram",
+      "createdBy": "Luciano",
+      "sync": {
+        "appsScript": {
+          "ok": false,
+          "status": "requires_google_auth",
+          "message": "Apps Script requiere autenticacion Google; gasto guardado localmente."
+        }
+      }
+    },
+    {
+      "id": "bee8c154-c8b0-408f-a249-9f70ee02d36a",
+      "date": "2026-07-02",
+      "datetime": "2026-07-03T03:27:56.428Z",
+      "amount": 3500,
+      "currency": "CLP",
+      "category": "comida hoy",
+      "description": "comida hoy",
+      "source": "telegram",
+      "createdBy": "Luciano",
+      "sync": {
+        "appsScript": {
+          "ok": false,
+          "status": "requires_google_auth",
+          "message": "Apps Script requiere autenticacion Google; gasto guardado localmente."
+        }
+      }
+    },
+    {
+      "id": "1dc438fc-2d1c-4c03-9b23-ad0d18bfc831",
+      "date": "2026-07-03",
+      "datetime": "2026-07-03T17:50:16.435Z",
+      "amount": 3500,
+      "currency": "CLP",
+      "category": "comida",
+      "description": "comida",
+      "source": "desktop",
+      "createdBy": "Luciano",
+      "sync": {
+        "appsScript": {
+          "ok": false,
+          "status": "requires_google_auth",
+          "message": "Apps Script requiere autenticacion Google; gasto guardado localmente."
+        }
+      }
+    },
+    {
+      "id": "8d9cf7a9-82d4-4a32-bd3c-086087e39cb0",
+      "date": "2026-07-04",
+      "datetime": "2026-07-05T02:23:30.507Z",
+      "amount": 5000,
+      "currency": "CLP",
+      "category": "asado guardalo aester",
+      "description": "gasté asado guardalo fiinance",
+      "source": "desktop",
+      "createdBy": "Luciano",
+      "sync": {
+        "appsScript": {
+          "ok": false,
+          "status": "requires_google_auth",
+          "message": "Apps Script requiere autenticacion Google; gasto guardado localmente."
+        }
+      }
+    }
+  ],
+  "updatedAt": "2026-07-05T03:19:46.843Z"
+}

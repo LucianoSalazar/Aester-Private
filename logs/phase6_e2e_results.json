@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "recorded_at_local": "2026-07-15T19:40:08-04:00",
+  "natural_commands": {
+    "tasks_list": 0,
+    "tasks_add": "preparar pauta TDI",
+    "rss_alerts": 1,
+    "page_changed": true,
+    "archive_status": "pending_user_choice",
+    "transcript": "Listo.",
+    "transcription_ms": 11516.5,
+    "repeat_transcription_ms": 8345.7
+  },
+  "workflows": [
+    {
+      "file": "google_tasks_pending_tracker.json",
+      "nodes": 4,
+      "active": false,
+      "required_type": "n8n-nodes-base.googleTasks"
+    },
+    {
+      "file": "rss_keyword_telegram_alerts.json",
+      "nodes": 5,
+      "active": false,
+      "required_type": "n8n-nodes-base.rssFeedRead"
+    },
+    {
+      "file": "page_change_telegram_alerts.json",
+      "nodes": 6,
+      "active": false,
+      "required_type": "n8n-nodes-base.httpRequest"
+    }
+  ],
+  "isolated_n8n_import": {
+    "exit_code": 0,
+    "imported": 3,
+    "active_after_import": 0,
+    "temporary_profile_removed": true
+  },
+  "live_n8n_after_validation": {
+    "health_status": 200,
+    "phase6_workflows_imported": 0,
+    "original_active_workflows": 3
+  },
+  "registry": [
+    { "action": "journalism.tasks.list", "risk_level": "reading", "autonomy_level": 1, "enabled": true },
+    { "action": "journalism.tasks.add", "risk_level": "writing", "autonomy_level": 3, "enabled": true },
+    { "action": "journalism.rss.filter", "risk_level": "reading", "autonomy_level": 1, "enabled": true },
+    { "action": "journalism.transcribe_interview", "risk_level": "reading", "autonomy_level": 1, "enabled": true },
+    { "action": "journalism.archive.preference_required", "risk_level": "reading", "autonomy_level": 1, "enabled": true },
+    { "action": "journalism.page_change.check", "risk_level": "reading", "autonomy_level": 1, "enabled": true }
+  ],
+  "paid_api_required": false
+}

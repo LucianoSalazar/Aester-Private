@@ -1,0 +1,301 @@
+﻿from __future__ import annotations
+
+import asyncio
+import importlib.util
+import os
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+from threading import Lock
+
+
+class TTSProviderError(RuntimeError):
+    def __init__(self, message: str, public_message: str | None = None):
+        super().__init__(message)
+        self.public_message = public_message or message
+
+
+class TTSProvider:
+    def __init__(self):
+        self.provider = os.environ.get(
+            "AESTER_TTS_PROVIDER",
+            "edge_tts",
+        ).strip().lower()
+
+        self.voice = os.environ.get(
+            "AESTER_EDGE_TTS_VOICE",
+            "es-UY-MateoNeural",
+        ).strip()
+
+        self.base_rate = os.environ.get(
+            "AESTER_EDGE_TTS_RATE",
+            "-5%",
+        ).strip()
+
+        self.pitch = os.environ.get(
+            "AESTER_EDGE_TTS_PITCH",
+            "-2Hz",
+        ).strip()
+
+        self.max_chars = int(
+            os.environ.get("AESTER_TTS_MAX_CHARS", "700") or "700"
+        )
+
+        self._lock = Lock()
+        self._engine = None
+        self._playback_process: subprocess.Popen | None = None
+        self.volume = 1.0
+        self.rate_multiplier = 1.0
+
+    def configure(
+        self,
+        *,
+        volume: float | None = None,
+        rate: float | None = None,
+    ) -> None:
+        if volume is not None:
+            self.volume = max(0.0, min(1.0, float(volume)))
+
+        if rate is not None:
+            self.rate_multiplier = max(0.6, min(1.5, float(rate)))
+
+    def is_available(self) -> bool:
+        if self.provider in {"edge", "edge_tts", "microsoft_edge"}:
+            return (
+                os.name == "nt"
+                and importlib.util.find_spec("edge_tts") is not None
+            )
+
+        return importlib.util.find_spec("pyttsx3") is not None
+
+    def get_status(self) -> dict:
+        if not self.is_available():
+            dependency = (
+                "edge-tts"
+                if self.provider in {"edge", "edge_tts", "microsoft_edge"}
+                else "pyttsx3"
+            )
+
+            return {
+                "provider": self.provider,
+                "available": False,
+                "reason": f"{dependency}_missing",
+                "message": f"TTS no disponible: falta {dependency}.",
+                "voice": self.voice,
+            }
+
+        return {
+            "provider": self.provider,
+            "available": True,
+            "reason": "ready",
+            "message": "Microsoft Edge TTS listo.",
+            "voice": self.voice,
+            "rate": self._effective_rate(),
+            "pitch": self.pitch,
+            "max_chars": self.max_chars,
+        }
+
+    def clean_text(self, text: str) -> str:
+        clean = re.sub(
+            r"```.*?```",
+            " ",
+            str(text or ""),
+            flags=re.S,
+        )
+        clean = re.sub(r"`([^`]+)`", r"\1", clean)
+        clean = re.sub(r"https?://\S+", " enlace ", clean)
+        clean = re.sub(r"[*_#>|~]", " ", clean)
+        clean = re.sub(r"\s+", " ", clean).strip()
+
+        return clean[: self.max_chars]
+
+    def _effective_rate(self) -> str:
+        match = re.fullmatch(r"([+-]?\d+)%", self.base_rate)
+        base = int(match.group(1)) if match else -5
+
+        adjustment = round((self.rate_multiplier - 1.0) * 100)
+        effective = max(-50, min(100, base + adjustment))
+
+        return f"{effective:+d}%"
+
+    def _effective_volume(self) -> str:
+        percentage = round((self.volume - 1.0) * 100)
+        percentage = max(-100, min(0, percentage))
+
+        return f"{percentage:+d}%"
+
+    async def _generate_edge_audio(
+        self,
+        text: str,
+        output_path: Path,
+    ) -> None:
+        import edge_tts
+
+        communication = edge_tts.Communicate(
+            text=text,
+            voice=self.voice,
+            rate=self._effective_rate(),
+            pitch=self.pitch,
+            volume=self._effective_volume(),
+        )
+
+        await communication.save(str(output_path))
+
+    def _play_mp3(self, audio_path: Path) -> None:
+        uri = audio_path.resolve().as_uri().replace("'", "''")
+
+        script = f"""
+Add-Type -AssemblyName PresentationCore
+$player = New-Object System.Windows.Media.MediaPlayer
+$player.Open([Uri]'{uri}')
+$player.Play()
+
+$attempts = 0
+while (-not $player.NaturalDuration.HasTimeSpan -and $attempts -lt 100) {{
+    Start-Sleep -Milliseconds 100
+    $attempts++
+}}
+
+if ($player.NaturalDuration.HasTimeSpan) {{
+    $duration = [int]$player.NaturalDuration.TimeSpan.TotalMilliseconds
+    Start-Sleep -Milliseconds ($duration + 250)
+}} else {{
+    Start-Sleep -Seconds 10
+}}
+
+$player.Close()
+"""
+
+        creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+        process = subprocess.Popen(
+            [
+                "powershell.exe",
+                "-NoProfile",
+                "-NonInteractive",
+                "-WindowStyle",
+                "Hidden",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                script,
+            ],
+            creationflags=creation_flags,
+        )
+
+        with self._lock:
+            self._playback_process = process
+
+        try:
+            process.wait(timeout=120)
+        except subprocess.TimeoutExpired:
+            process.terminate()
+            raise TTSProviderError(
+                "TTS playback timeout",
+                "La reproducción de la voz tardó demasiado.",
+            )
+        finally:
+            with self._lock:
+                if self._playback_process is process:
+                    self._playback_process = None
+
+    def speak(self, text: str) -> bool:
+        clean = self.clean_text(text)
+
+        if not clean:
+            return False
+
+        if not self.is_available():
+            raise TTSProviderError(
+                "TTS provider unavailable",
+                "No pude iniciar la voz de Aester.",
+            )
+
+        if self.provider in {"edge", "edge_tts", "microsoft_edge"}:
+            temporary_file = tempfile.NamedTemporaryFile(
+                suffix=".mp3",
+                delete=False,
+            )
+            audio_path = Path(temporary_file.name)
+            temporary_file.close()
+
+            try:
+                asyncio.run(
+                    self._generate_edge_audio(clean, audio_path)
+                )
+                self._play_mp3(audio_path)
+                return True
+
+            except TTSProviderError:
+                raise
+
+            except Exception as exc:
+                raise TTSProviderError(
+                    f"Edge TTS failed: {exc}",
+                    "No pude generar la voz de Aester, pero el texto sigue disponible.",
+                ) from exc
+
+            finally:
+                try:
+                    audio_path.unlink(missing_ok=True)
+                except Exception:
+                    pass
+
+        if importlib.util.find_spec("pyttsx3") is None:
+            raise TTSProviderError(
+                "pyttsx3 missing",
+                "No pude hablar la respuesta.",
+            )
+
+        import pyttsx3
+
+        try:
+            engine = pyttsx3.init()
+
+            with self._lock:
+                self._engine = engine
+
+            engine.setProperty(
+                "rate",
+                int(180 * self.rate_multiplier),
+            )
+            engine.setProperty("volume", self.volume)
+            engine.say(clean)
+            engine.runAndWait()
+
+            return True
+
+        except Exception as exc:
+            raise TTSProviderError(
+                f"TTS failed: {exc}",
+                "No pude hablar la respuesta, pero el texto sigue disponible.",
+            ) from exc
+
+        finally:
+            with self._lock:
+                engine = self._engine
+                self._engine = None
+
+            if engine is not None:
+                try:
+                    engine.stop()
+                except Exception:
+                    pass
+
+    def stop(self) -> None:
+        with self._lock:
+            playback_process = self._playback_process
+            engine = self._engine
+
+        if playback_process is not None:
+            try:
+                playback_process.terminate()
+            except Exception:
+                pass
+
+        if engine is not None:
+            try:
+                engine.stop()
+            except Exception:
+                pass

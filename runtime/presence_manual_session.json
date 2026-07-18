@@ -1,0 +1,32 @@
+{
+  "started_at_utc": "2026-07-15T01:34:04.6840711+00:00",
+  "started_at_epoch_ms": 1784079244694,
+  "baseline_latency_lines": 283,
+  "baseline_last_turn_id": "f42a0583-aa3f-42e9-868d-4cda2aef3a6e",
+  "presence_pid": 19196,
+  "backend_pid": 32016,
+  "audio_persisted": false,
+  "expected_turns": [
+    {"index": 1, "trigger": "hotword", "phrase": "Aester dime la hora", "expected_action": "get_local_time"},
+    {"index": 2, "trigger": "hotword_after_tts", "phrase": "Aester cual es el estado de n8n", "expected_action": "get_n8n_status"},
+    {"index": 3, "trigger": "hotword", "phrase": "Aester abre Spotify", "expected_action": "open_spotify_search"},
+    {"index": 4, "trigger": "hotword_no_pause", "phrase": "Aesterabre YouTube", "expected_action": "open_youtube_search"},
+    {"index": 5, "trigger": "hotword", "phrase": "Aester abre Chrome", "expected_action": "open_chrome"},
+    {"index": 6, "trigger": "hotword", "phrase": "Aester abre Gmail", "expected_action": "open_gmail"},
+    {"index": 7, "trigger": "hotword", "phrase": "Aester abre Google Calendar", "expected_action": "open_calendar"},
+    {"index": 8, "trigger": "hotword", "phrase": "Aester abre la interfaz de Aester", "expected_action": "open_aester_interface"},
+    {"index": 9, "trigger": "hotword", "phrase": "Aester sube el volumen", "expected_action": "adjust_volume"},
+    {"index": 10, "trigger": "hotword", "phrase": "Aester baja el volumen", "expected_action": "adjust_volume"},
+    {"index": 11, "trigger": "hotword", "phrase": "Aester que clima hay en Santiago", "expected_action": "weather_request"},
+    {"index": 12, "trigger": "hotword", "phrase": "Aester pon jazz en Spotify", "expected_action": "play_spotify_search_safe"},
+    {"index": 13, "trigger": "hotword", "phrase": "Aester como te llamas", "expected_action": null},
+    {"index": 14, "trigger": "hotword", "phrase": "Aester explicame que es una cronica periodistica", "expected_action": null},
+    {"index": 15, "trigger": "hotword", "phrase": "Aester abre una aplicacion que no existe llamada Nebulosa", "expected_action": null},
+    {"index": 16, "trigger": "hotword", "phrase": "Aester silencio", "expected_action": "silence"},
+    {"index": 17, "trigger": "click", "phrase": "dime la hora", "expected_action": "get_local_time"},
+    {"index": 18, "trigger": "click", "phrase": "abre YouTube", "expected_action": "open_youtube_search"},
+    {"index": 19, "trigger": "hotkey", "phrase": "abre Chrome", "expected_action": "open_chrome"},
+    {"index": 20, "trigger": "hotkey", "phrase": "cual es el estado de n8n", "expected_action": "get_n8n_status"},
+    {"index": 21, "trigger": "hotword", "phrase": "Aester retirate", "expected_action": "retire"}
+  ]
+}

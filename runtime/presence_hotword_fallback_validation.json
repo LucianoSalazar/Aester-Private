@@ -1,0 +1,56 @@
+{
+  "test": "presence_hotword_forced_faster_whisper_fallback",
+  "completed_at_utc": "2026-07-15T20:41:38.602870+00:00",
+  "audio_local_only": true,
+  "audio_persisted_by_test": false,
+  "initial_provider": "openwakeword",
+  "fallback_provider": "faster-whisper-local",
+  "fallback_reason": "forced_local_validation",
+  "cases": [
+    {
+      "file": "kokoro_a_af_sky_0001.wav",
+      "transcript": "Listo.",
+      "detected": false,
+      "actual_stt_provider": "faster_whisper",
+      "language": "es",
+      "language_probability": 1.0
+    },
+    {
+      "file": "kokoro_a_af_sky_0002.wav",
+      "transcript": "El beister.",
+      "detected": false,
+      "actual_stt_provider": "faster_whisper",
+      "language": "es",
+      "language_probability": 1.0
+    },
+    {
+      "file": "kokoro_a_af_sky_0003.wav",
+      "transcript": "Bester.",
+      "detected": false,
+      "actual_stt_provider": "faster_whisper",
+      "language": "es",
+      "language_probability": 1.0
+    },
+    {
+      "file": "kokoro_a_af_sky_0004.wav",
+      "transcript": "Bester.",
+      "detected": false,
+      "actual_stt_provider": "faster_whisper",
+      "language": "es",
+      "language_probability": 1.0
+    },
+    {
+      "file": "kokoro_a_af_sky_0005.wav",
+      "transcript": "El bíster.",
+      "detected": false,
+      "actual_stt_provider": "faster_whisper",
+      "language": "es",
+      "language_probability": 1.0
+    }
+  ],
+  "faster_whisper_processed": 5,
+  "attempts": 5,
+  "detected": 0,
+  "recall": 0.0,
+  "passed": true
+}

@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-07-14T00:45:31-0400",
+  "phase": "after",
+  "privacy": {
+    "audio_persisted": false,
+    "transcripts_persisted": false,
+    "credentials_logged": false
+  },
+  "record_count": 17,
+  "summary": {
+    "continuous_configuration": {
+      "count": 1,
+      "successes": 1,
+      "latency_ms": {
+        "average": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "conversation": {
+      "count": 5,
+      "successes": 3,
+      "latency_ms": {
+        "average": 6671.279,
+        "median": 142.509,
+        "p95": 24475.202,
+        "min": 25.187,
+        "max": 24475.202
+      }
+    },
+    "hotword_cycle": {
+      "count": 3,
+      "successes": 2,
+      "latency_ms": {
+        "average": 5171.147,
+        "median": 1297.563,
+        "p95": 12980.981,
+        "min": 1234.898,
+        "max": 12980.981
+      }
+    },
+    "local_action": {
+      "count": 3,
+      "successes": 2,
+      "latency_ms": {
+        "average": 70.192,
+        "median": 69.408,
+        "p95": 75.058,
+        "min": 66.111,
+        "max": 75.058
+      }
+    },
+    "n8n_action": {
+      "count": 3,
+      "successes": 3,
+      "latency_ms": {
+        "average": 336.777,
+        "median": 329.876,
+        "p95": 385.267,
+        "min": 295.189,
+        "max": 385.267
+      }
+    },
+    "silence": {
+      "count": 1,
+      "successes": 1,
+      "latency_ms": {
+        "average": 3343.87,
+        "median": 3343.87,
+        "p95": 3343.87,
+        "min": 3343.87,
+        "max": 3343.87
+      }
+    },
+    "tts": {
+      "count": 1,
+      "successes": 1,
+      "latency_ms": {
+        "average": 2597.925,
+        "median": 2597.925,
+        "p95": 2597.925,
+        "min": 2597.925,
+        "max": 2597.925
+      }
+    }
+  },
+  "records": [
+    {
+      "kind": "conversation",
+      "label": "conversation_1",
+      "request_id": "79807242-e2ef-4707-a529-afe281d8308d",
+      "status": 200,
+      "duration_ms": 25.187,
+      "route_kind": "ultra_fast_local",
+      "action": null,
+      "provider": "LOCAL",
+      "model": "aester-ultra-fast-local",
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "conversation",
+      "label": "conversation_2",
+      "request_id": "402a36b5-629a-4370-bfe7-14c10cf3617d",
+      "status": 200,
+      "duration_ms": 8648.963,
+      "route_kind": "chat",
+      "action": null,
+      "provider": "OLLAMA",
+      "model": "qwen2.5:1.5b",
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "conversation",
+      "label": "conversation_3",
+      "request_id": "3ad7ccec-37e8-41b6-8a88-c9b8052a1e71",
+      "status": 200,
+      "duration_ms": 24475.202,
+      "route_kind": "chat",
+      "action": null,
+      "provider": "LOCAL",
+      "model": "aester-memory-fallback",
+      "success": false,
+      "error": ""
+    },
+    {
+      "kind": "conversation",
+      "label": "conversation_4",
+      "request_id": "656bb018-b4a8-48f2-a760-30e65737e80e",
+      "status": 200,
+      "duration_ms": 142.509,
+      "route_kind": "chat",
+      "action": null,
+      "provider": "LOCAL",
+      "model": "aester-local-only",
+      "success": false,
+      "error": ""
+    },
+    {
+      "kind": "conversation",
+      "label": "conversation_5",
+      "request_id": "02834ec4-9f79-4a7d-acd7-3c066b3f091f",
+      "status": 200,
+      "duration_ms": 64.532,
+      "route_kind": "strict_local_reply",
+      "action": null,
+      "provider": "LOCAL",
+      "model": "aester-strict-local",
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "local_action",
+      "label": "local_1_open_spotify_search",
+      "request_id": "presence-baseline-local-1-62a4298c-6e45-4a26-a51b-10e480e24d60",
+      "status": 200,
+      "duration_ms": 66.111,
+      "route_kind": null,
+      "action": "open_spotify_search",
+      "provider": null,
+      "model": null,
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "local_action",
+      "label": "local_2_open_youtube_search",
+      "request_id": "presence-baseline-local-2-65d5b114-36d4-4415-beab-0329c4c36c0d",
+      "status": 200,
+      "duration_ms": 69.408,
+      "route_kind": null,
+      "action": "open_youtube_search",
+      "provider": null,
+      "model": null,
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "local_action",
+      "label": "local_3_create_folder",
+      "request_id": "presence-baseline-local-3-a6f77a51-fef8-4120-94b6-185e780aa721",
+      "status": 400,
+      "duration_ms": 75.058,
+      "route_kind": null,
+      "action": "create_folder",
+      "provider": null,
+      "model": null,
+      "success": false,
+      "error": "Por seguridad, solo puedo usar carpetas autorizadas de Aester."
+    },
+    {
+      "kind": "n8n_action",
+      "label": "n8n_1_weather_request",
+      "request_id": "presence-baseline-n8n-1-ba467854-1be8-433a-a1e2-dc98b69d3d01",
+      "status": 200,
+      "duration_ms": 385.267,
+      "route_kind": null,
+      "action": "weather_request",
+      "provider": null,
+      "model": null,
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "n8n_action",
+      "label": "n8n_2_google_docs_create",
+      "request_id": "presence-baseline-n8n-2-2e546164-195d-41c5-a6e1-1ffd3c21e9b0",
+      "status": 200,
+      "duration_ms": 329.876,
+      "route_kind": null,
+      "action": "google_docs_create",
+      "provider": null,
+      "model": null,
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "n8n_action",
+      "label": "n8n_3_gmail_draft",
+      "request_id": "presence-baseline-n8n-3-a7a58f0f-b7bf-48cd-8bb6-d7dc67b64c5e",
+      "status": 200,
+      "duration_ms": 295.189,
+      "route_kind": null,
+      "action": "gmail_draft",
+      "provider": null,
+      "model": null,
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "hotword_cycle",
+      "label": "hotword_1",
+      "status": 200,
+      "duration_ms": 12980.981,
+      "hotword_detected": true,
+      "stt_duration_ms": 12949.229,
+      "transcript_char_len": 7,
+      "backend_duration_ms": 31.752,
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "hotword_cycle",
+      "label": "hotword_2",
+      "status": 200,
+      "duration_ms": 1234.898,
+      "hotword_detected": true,
+      "stt_duration_ms": 1202.245,
+      "transcript_char_len": 12,
+      "backend_duration_ms": 32.653,
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "hotword_cycle",
+      "label": "hotword_3",
+      "status": 200,
+      "duration_ms": 1297.563,
+      "hotword_detected": true,
+      "stt_duration_ms": 1235.168,
+      "transcript_char_len": 21,
+      "backend_duration_ms": 62.395,
+      "success": false,
+      "error": ""
+    },
+    {
+      "kind": "silence",
+      "label": "ambient_silence",
+      "success": true,
+      "duration_ms": 3343.87,
+      "voice_detected": false,
+      "error": ""
+    },
+    {
+      "kind": "tts",
+      "label": "configured_tts",
+      "success": true,
+      "duration_ms": 2597.925,
+      "provider": "pyttsx3",
+      "error": ""
+    },
+    {
+      "kind": "continuous_configuration",
+      "label": "continuous_default",
+      "enabled_by_default": false,
+      "followup_timeout_ms": 9000,
+      "inactivity_timeout_ms": 25000,
+      "success": true,
+      "error": ""
+    }
+  ]
+}

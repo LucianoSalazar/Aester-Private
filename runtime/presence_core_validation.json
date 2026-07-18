@@ -1,0 +1,41 @@
+{
+  "test": "presence_core_parity_and_idempotency",
+  "parity": {
+    "same_endpoint": true,
+    "same_route": true,
+    "same_action": true,
+    "same_functional_response": true,
+    "web_http_status": 200,
+    "web_route": "music_platform_choice",
+    "presence_route": "music_platform_choice",
+    "web_action": "",
+    "presence_action": "",
+    "new_central_memory_turns": 2,
+    "presence_turn_id_sent": true
+  },
+  "idempotency": {
+    "request_id_present": true,
+    "first_http_status": 200,
+    "second_http_status": 200,
+    "first_ok": true,
+    "second_is_replay": true,
+    "same_path": true,
+    "conflict_http_status": 409,
+    "conflict_state": "idempotency_conflict",
+    "conflict_not_created": true
+  },
+  "temporary_folder_cleaned": true,
+  "source_checks": {
+    "ui_posts_api_chat": true,
+    "presence_posts_api_chat": true,
+    "api_invokes_handle_aester_chat": true,
+    "presence_has_no_tool_registry": true,
+    "presence_has_no_memory_file": true
+  },
+  "privacy": {
+    "message_content_logged": false,
+    "response_content_logged": false
+  },
+  "known_limit": "POST /api/chat no consume request_id; la idempotencia efectiva está demostrada en /api/actions.",
+  "passed": true
+}

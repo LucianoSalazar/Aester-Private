@@ -1,0 +1,47 @@
+{
+  "last_model": "aester-fast",
+  "voice_enabled": true,
+  "memory_enabled": true,
+  "visual_mode": "BALANCED",
+  "last_user_goal": "Dime directo qué sigue ahora con Aester.",
+  "current_focus": "conversacion real y continuidad",
+  "last_updated": "2026-06-14T04:41:04.760900+00:00",
+  "last_memory_used": [
+    {
+      "category": "active_context",
+      "score": 8
+    },
+    {
+      "category": "conversation_recent",
+      "score": 6
+    },
+    {
+      "category": "preferences",
+      "score": 5
+    },
+    {
+      "category": "conversation_recent",
+      "score": 5
+    },
+    {
+      "category": "conversation_recent",
+      "score": 5
+    },
+    {
+      "category": "profile",
+      "score": 4
+    },
+    {
+      "category": "conversation_recent",
+      "score": 3
+    }
+  ],
+  "current_project": "Aester",
+  "current_work_split": {
+    "Antigravity": "interfaz visual",
+    "Codex": "memoria y cerebro"
+  },
+  "current_user_problem": "Aester responde frio, repetitivo y sin continuidad",
+  "current_goal": "hacer que Aester converse como alguien inteligente y cercano",
+  "current_issue": "respuestas repetitivas y falta de continuidad"
+}

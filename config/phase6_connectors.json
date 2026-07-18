@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "tasks": {
+    "preferred_provider": "google_tasks",
+    "runtime_provider": "local_mirror",
+    "cloud_sync": "pending_google_tasks_oauth"
+  },
+  "rss": {
+    "urls": [],
+    "keywords": ["TDI", "universidad", "Chile"],
+    "telegram_delivery": "n8n_workflow"
+  },
+  "journalism_archive": {
+    "provider": null,
+    "status": "pending_user_choice",
+    "allowed_choices": ["notion", "obsidian"]
+  },
+  "page_watch": {
+    "urls": [],
+    "comparison": "normalized_html_hash",
+    "telegram_delivery": "n8n_workflow"
+  }
+}

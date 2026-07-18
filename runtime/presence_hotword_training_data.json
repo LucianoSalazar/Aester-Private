@@ -1,0 +1,58 @@
+{
+  "validated_at_utc": "2026-07-15T19:50:36.404942+00:00",
+  "audio_local_only": true,
+  "synthetic_generator": "Kokoro-82M local CPU",
+  "synthetic_dataset_sha256": "c180bded8743d4bc7329a23f527c60a37e34b7886a300be5b6e2a0a30bc722ea",
+  "synthetic_total": 2800,
+  "splits": {
+    "positive_train": {
+      "count": 1300,
+      "rms_min": 740.939,
+      "rms_median": 1298.08,
+      "rms_max": 2571.95,
+      "peak_min": 7505,
+      "peak_max": 24924
+    },
+    "negative_train": {
+      "count": 1300,
+      "rms_min": 739.937,
+      "rms_median": 1452.069,
+      "rms_max": 3197.247,
+      "peak_min": 7604,
+      "peak_max": 27935
+    },
+    "positive_test": {
+      "count": 100,
+      "rms_min": 952.545,
+      "rms_median": 1334.891,
+      "rms_max": 2026.094,
+      "peak_min": 7848,
+      "peak_max": 23061
+    },
+    "negative_test": {
+      "count": 100,
+      "rms_min": 898.899,
+      "rms_median": 1497.487,
+      "rms_max": 2418.57,
+      "peak_min": 9366,
+      "peak_max": 27542
+    }
+  },
+  "train_voice_count": 13,
+  "test_voice_count": 5,
+  "train_test_voice_overlap": [],
+  "negative_policy": "clearly different words and phrases; no Ester/Aster/Hester-like negatives",
+  "real_voice": {
+    "authorized_samples": 40,
+    "feature_shape": [
+      40,
+      16,
+      96
+    ],
+    "feature_sha256": "3c96bf3966799fbcff06d1960314704143c6b22af4dde9661885db96985574af",
+    "weight": 3,
+    "feature_extraction_verified": true,
+    "raw_wav_deleted": 40,
+    "raw_wav_remaining": 0
+  }
+}

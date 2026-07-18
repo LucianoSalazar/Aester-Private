@@ -1,0 +1,224 @@
+{
+  "version": 2,
+  "updated_at": "2026-07-11T17:30:00-04:00",
+  "default_mode": "auto",
+  "council": {
+    "enabled": false,
+    "max_models": 2,
+    "note": "Future mode only. Aester does not run multiple models per normal response."
+  },
+  "ollama": {
+    "host": "http://127.0.0.1:11434",
+    "manage": true,
+    "start_on_launch": true,
+    "keep_after_close": true,
+    "max_active_generations": 1
+  },
+  "brains": {
+    "local": {
+      "enabled": true,
+      "provider": "LOCAL",
+      "type": "local_fallback",
+      "model": "",
+      "timeout_ms": 1000,
+      "fallback": "",
+      "purpose": "Ultra fast local replies and no-Ollama fallback."
+    },
+    "fast": {
+      "enabled": true,
+      "provider": "OLLAMA",
+      "type": "fast_chat",
+      "model": "qwen2.5:1.5b",
+      "fallback_model": "aester-fast:latest",
+      "fallback": "balanced",
+      "timeout_ms": 12000,
+      "first_token_timeout_ms": 5000,
+      "keep_alive": "30m",
+      "num_ctx": 2048,
+      "num_predict": 160,
+      "temperature": 0.1,
+      "top_p": 0.8,
+      "top_k": 20,
+      "repeat_penalty": 1.05,
+      "seed": 42,
+      "num_thread": 10,
+      "purpose": "Fast low-complexity responses behind deterministic JSON routing and validation."
+    },
+    "balanced": {
+      "enabled": true,
+      "provider": "OLLAMA",
+      "type": "normal_chat",
+      "model": "qwen2.5:1.5b",
+      "fallback": "fast",
+      "timeout_ms": 20000,
+      "first_token_timeout_ms": 14000,
+      "num_ctx": 512,
+      "num_predict": 90,
+      "temperature": 0.65,
+      "purpose": "Default normal conversation brain."
+    },
+    "technical": {
+      "enabled": false,
+      "provider": "OLLAMA",
+      "type": "technical_chat",
+      "model": "qwen2.5-coder:3b",
+      "fallback": "balanced",
+      "timeout_ms": 30000,
+      "first_token_timeout_ms": 18000,
+      "num_ctx": 1024,
+      "num_predict": 120,
+      "temperature": 0.45,
+      "purpose": "Code and technical tasks. Disabled by default because benchmark timed out."
+    },
+    "research": {
+      "enabled": true,
+      "provider": "OLLAMA",
+      "type": "research_chat",
+      "model": "qwen2.5:1.5b",
+      "fallback": "balanced",
+      "timeout_ms": 30000,
+      "first_token_timeout_ms": 18000,
+      "num_ctx": 1024,
+      "num_predict": 120,
+      "temperature": 0.6,
+      "purpose": "Research-style synthesis without switching to heavy models by default."
+    },
+    "deep": {
+      "enabled": false,
+      "provider": "OLLAMA",
+      "type": "deep_chat",
+      "model": "qwen2.5:3b",
+      "fallback": "balanced",
+      "timeout_ms": 45000,
+      "first_token_timeout_ms": 22000,
+      "num_ctx": 1024,
+      "num_predict": 160,
+      "temperature": 0.6,
+      "purpose": "Deep mode only. Disabled by default because benchmark was slow."
+    },
+    "smart": {
+      "enabled": true,
+      "provider": "OLLAMA",
+      "type": "smart_chat",
+      "model": "qwen2.5:3b",
+      "fallback_model": "qwen2.5:1.5b",
+      "fallback": "balanced",
+      "timeout_ms": 30000,
+      "first_token_timeout_ms": 5000,
+      "keep_alive": "8m",
+      "num_ctx": 2048,
+      "num_predict": 160,
+      "temperature": 0.55,
+      "top_p": 0.9,
+      "top_k": 40,
+      "repeat_penalty": 1.1,
+      "seed": 42,
+      "num_thread": 10,
+      "purpose": "Primary conversational brain with bounded recent history and no visible thinking."
+    }
+  },
+  "recommendations": {
+    "installed_fastest": "qwen2.5:1.5b",
+    "default_normal": "qwen2.5:3b",
+    "optional_light_model": "qwen2.5:0.5b",
+    "do_not_install_without_confirmation": [
+      "models larger than 2B"
+    ]
+  },
+  "benchmarks": [
+    {
+      "model": "qwen2.5:1.5b",
+      "size_mb": 940,
+      "status": "ok",
+      "first_token_ms": 7726,
+      "total_ms": 7980,
+      "text": "listo"
+    },
+    {
+      "model": "qwen2.5:3b",
+      "size_mb": 1841,
+      "status": "first_token_timeout",
+      "first_token_ms": 12046,
+      "total_ms": null
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "size_mb": 1841,
+      "status": "first_token_timeout",
+      "first_token_ms": 12004,
+      "total_ms": null
+    },
+    {
+      "model": "aester-normal:latest",
+      "size_mb": 1841,
+      "status": "ok",
+      "first_token_ms": 11741,
+      "total_ms": 12409,
+      "text": "Listo"
+    },
+    {
+      "model": "aester-fast:latest",
+      "size_mb": 1841,
+      "status": "ok",
+      "first_token_ms": 1058,
+      "total_ms": 1472,
+      "text": "Listo"
+    },
+    {
+      "model": "phi3:mini",
+      "size_mb": 2075,
+      "status": "ok",
+      "first_token_ms": 11632,
+      "total_ms": 12249
+    },
+    {
+      "model": "mistral:latest",
+      "size_mb": 4170,
+      "status": "timeout",
+      "first_token_ms": null,
+      "total_ms": null
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "size_mb": 4466,
+      "status": "timeout",
+      "first_token_ms": null,
+      "total_ms": null
+    },
+    {
+      "model": "aester-code:latest",
+      "size_mb": 4466,
+      "status": "timeout",
+      "first_token_ms": null,
+      "total_ms": null
+    },
+    {
+      "model": "llama3.1:8b",
+      "size_mb": 4693,
+      "status": "timeout",
+      "first_token_ms": null,
+      "total_ms": null
+    },
+    {
+      "model": "aester-creative:latest",
+      "size_mb": 4693,
+      "status": "timeout",
+      "first_token_ms": null,
+      "total_ms": null
+    },
+    {
+      "model": "granite3.3:8b",
+      "size_mb": 4714,
+      "status": "timeout",
+      "first_token_ms": null,
+      "total_ms": null
+    },
+    {
+      "model": "qwen2.5vl:latest",
+      "size_mb": 5693,
+      "status": "timeout",
+      "first_token_ms": null,
+      "total_ms": null
+    }
+  ]
+}

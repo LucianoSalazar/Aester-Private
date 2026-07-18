@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="author" content="Aester" />
+  <link rel="author" href="/humans.txt" />
+  <title>Aester</title>
+
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#00d9ff" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Aester" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+
+  <style id="aester-critical-startup">
+    html, body { margin: 0; background: #05070d; }
+    body.aester-dashboard-mode > :not(#aester-dashboard-home):not(script) { visibility: hidden; }
+    #aester-dashboard-home { visibility: visible; }
+  </style>
+
+  <script>
+    (() => {
+      const readJson = (key) => {
+        try { return JSON.parse(localStorage.getItem(key) || 'null'); }
+        catch { return null; }
+      };
+      const stored = readJson('aester-ui-settings-v1') || {};
+      const legacyHue = localStorage.getItem('aester-theme-hue') || localStorage.getItem('jarvis-theme-hue');
+      const hue = Number.isFinite(Number(stored.themeHue))
+        ? Number(stored.themeHue)
+        : (Number.isFinite(Number(legacyHue)) ? Number(legacyHue) : 195);
+      const hslToRgb = (h, s, l) => {
+        s /= 100;
+        l /= 100;
+        const k = (n) => (n + h / 30) % 12;
+        const a = s * Math.min(l, 1 - l);
+        const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+        return [Math.round(255 * f(0)), Math.round(255 * f(8)), Math.round(255 * f(4))];
+      };
+      const root = document.documentElement;
+      const primary = hslToRgb(hue, 100, 63);
+      const secondary = hslToRgb(hue, 62, 47);
+      const tertiary = hslToRgb(hue, 100, 84);
+      root.style.setProperty('--hue', hue);
+      root.style.setProperty('--accent-r', primary[0]);
+      root.style.setProperty('--accent-g', primary[1]);
+      root.style.setProperty('--accent-b', primary[2]);
+      root.style.setProperty('--accent-rgb', primary.join(', '));
+      root.style.setProperty('--accent-secondary-rgb', secondary.join(', '));
+      root.style.setProperty('--accent-tertiary-rgb', tertiary.join(', '));
+      root.style.setProperty('--accent-primary', `hsl(${hue}, 100%, 63%)`);
+      root.style.setProperty('--accent-secondary', `hsl(${hue}, 62%, 47%)`);
+      root.style.setProperty('--accent-tertiary', `hsl(${hue}, 100%, 84%)`);
+      root.style.setProperty('--text-highlight', `hsl(${hue}, 100%, 84%)`);
+    })();
+  </script>
+  <!-- FASE 5: Tipografías jarvis-ai-mod -->
+  <link rel="stylesheet" href="./assets/fonts/aester-dashboard-fonts.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./src/ui/theme/theme.css" />
+  <link rel="stylesheet" href="./src/ui/avatar/avatar.css" />
+  <link rel="stylesheet" href="./src/ui/theme/hud-skin.css" />
+  <link rel="stylesheet" href="./src/ui/theme/desktop-refinement.css" />
+  <link rel="stylesheet" href="./src/dashboard/aester-dashboard.css" />
+</head>
+<body class="aester-skin-final aester-dashboard-mode">
+  <div class="space-background"></div>
+  <section id="aester-dashboard-home" class="aester-dashboard-home" aria-label="AESTER Home Dashboard" aria-hidden="true"></section>
+
+  <!-- ════════════════════════════════════════════════════
+       AESTER HUD TOPBAR — Barra superior premium
+  ═══════════════════════════════════════════════════════ -->
+  <header class="aester-topbar" id="aester-topbar" role="banner">
+
+    <!-- Brand -->
+    <div class="aester-topbar-brand">
+      <div class="aester-topbar-mark" aria-hidden="true">♥</div>
+      <div>
+        <div class="aester-topbar-name">Aester</div>
+        <div class="aester-topbar-tagline">Siempre contigo</div>
+      </div>
+    </div>
+
+    <!-- Status pill -->
+    <div class="aester-topbar-status" id="aester-topbar-status" aria-live="polite" aria-label="Estado de Aester">
+      <span class="aester-topbar-dot" aria-hidden="true"></span>
+      <span class="aester-topbar-status-text" id="hud-status-text">Aester Online</span>
+    </div>
+
+    <div class="aester-topbar-spacer"></div>
+
+    <!-- Meta: Modo actual -->
+    <div class="aester-topbar-meta">
+      <div class="aester-topbar-meta-item">
+        <span class="aester-topbar-meta-label">Modo</span>
+        <span class="aester-topbar-meta-value" id="hud-topbar-mode">Balanceado</span>
+      </div>
+      <div class="aester-topbar-sep" aria-hidden="true"></div>
+      <div class="aester-topbar-meta-item">
+        <span class="aester-topbar-meta-label">Memoria</span>
+        <span class="aester-topbar-meta-value">Local</span>
+      </div>
+    </div>
+
+    <!-- Reloj digital -->
+    <div class="aester-topbar-clock" aria-label="Reloj">
+      <span class="aester-topbar-clock-time" id="hud-clock-time" aria-live="off">00:00:00</span>
+      <span class="aester-topbar-clock-date" id="hud-clock-date">Cargando...</span>
+    </div>
+
+    <!-- Botón personalización visual -->
+    <button
+      class="aester-customize-btn"
+      id="aester-customize-btn"
+      type="button"
+      title="Personalizar interfaz visual"
+      aria-label="Abrir panel de personalización"
+      aria-haspopup="dialog"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.06.06a2.2 2.2 0 0 1-3.12 3.12l-.06-.06A1.8 1.8 0 0 0 15 19.4a1.8 1.8 0 0 0-1 .6V20a2.2 2.2 0 0 1-4.4 0v-.08a1.8 1.8 0 0 0-1-.56 1.8 1.8 0 0 0-1.98.36l-.06.06a2.2 2.2 0 0 1-3.12-3.12l.06-.06A1.8 1.8 0 0 0 4.6 15a1.8 1.8 0 0 0-.6-1H4a2.2 2.2 0 0 1 0-4.4h.08a1.8 1.8 0 0 0 .56-1 1.8 1.8 0 0 0-.36-1.98l-.06-.06a2.2 2.2 0 0 1 3.12-3.12l.06.06A1.8 1.8 0 0 0 9 4.6a1.8 1.8 0 0 0 1-.6V4a2.2 2.2 0 0 1 4.4 0v.08a1.8 1.8 0 0 0 1 .56 1.8 1.8 0 0 0 1.98-.36l.06-.06a2.2 2.2 0 0 1 3.12 3.12l-.06.06A1.8 1.8 0 0 0 19.4 9c.2.34.4.67.6 1H20a2.2 2.2 0 0 1 0 4.4h-.08a1.8 1.8 0 0 0-.56 1Z"/>
+      </svg>
+      <span class="aester-customize-label">Visual</span>
+    </button>
+
+  </header>
+
+  <!-- ════════════════════════════════════════════════════
+       AESTER HUD BENTO GRID — Cards laterales derechas
+  ═══════════════════════════════════════════════════════ -->
+  <div class="aester-bento-grid" id="aester-bento-grid" aria-label="Paneles de estado">
+
+    <!-- Card 1: Sistema CPU/RAM -->
+    <div class="aester-bento-card aester-bento-card--sistema" id="hud-card-sistema">
+      <div class="aester-bento-header">
+        <div class="aester-bento-title">
+          <svg class="aester-bento-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>
+          </svg>
+          Sistema
+        </div>
+        <span class="aester-bento-badge aester-bento-badge--ok">OK</span>
+      </div>
+      <div class="aester-bento-metrics">
+        <div class="aester-bento-metric">
+          <div class="aester-bento-metric-row">
+            <span class="aester-bento-metric-label">CPU</span>
+            <span class="aester-bento-metric-val" id="hud-bento-cpu-val">—</span>
+          </div>
+          <div class="aester-bento-bar"><div class="aester-bento-bar-fill" id="hud-bento-cpu-fill" style="width: 28%"></div></div>
+        </div>
+        <div class="aester-bento-metric">
+          <div class="aester-bento-metric-row">
+            <span class="aester-bento-metric-label">RAM</span>
+            <span class="aester-bento-metric-val" id="hud-bento-ram-val">—</span>
+          </div>
+          <div class="aester-bento-bar"><div class="aester-bento-bar-fill aester-bento-bar-fill--ram" id="hud-bento-ram-fill" style="width: 54%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Modo de Aester -->
+    <div class="aester-bento-card aester-bento-card--modo" id="hud-card-modo">
+      <div class="aester-bento-header">
+        <div class="aester-bento-title">
+          <svg class="aester-bento-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          Modo Activo
+        </div>
+      </div>
+      <div class="aester-bento-mode-display">
+        <div class="aester-bento-mode-orb" aria-hidden="true"></div>
+        <div class="aester-bento-mode-info">
+          <div class="aester-bento-mode-name" id="hud-bento-mode-name">Balanceado</div>
+          <div class="aester-bento-mode-sub">Aester activo</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Clima -->
+    <div class="aester-bento-card aester-bento-card--clima" id="hud-card-clima">
+      <div class="aester-bento-header">
+        <div class="aester-bento-title">
+          <svg class="aester-bento-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </svg>
+          Clima
+        </div>
+        <span class="aester-bento-badge aester-bento-badge--muted">Local</span>
+      </div>
+      <div class="aester-bento-weather">
+        <div class="aester-bento-weather-icon" aria-hidden="true" id="hud-bento-weather-icon">☁</div>
+        <div class="aester-bento-weather-info">
+          <div class="aester-bento-weather-temp" id="hud-bento-weather-temp">--°C</div>
+          <div class="aester-bento-weather-desc" id="hud-bento-weather-desc">Clima no conectado</div>
+          <div class="aester-bento-weather-desc" id="hud-bento-weather-city" style="margin-top: 2px; font-size: 0.70rem;">Sin ubicación</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: Música -->
+    <div class="aester-bento-card aester-bento-card--musica" id="hud-card-musica">
+      <div class="aester-bento-header">
+        <div class="aester-bento-title">
+          <svg class="aester-bento-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+          </svg>
+          Música
+        </div>
+        <span class="aester-bento-badge aester-bento-badge--pending">Sync</span>
+      </div>
+      <div class="aester-bento-music">
+        <div class="aester-bento-music-status">
+          <div class="aester-bento-music-icon" aria-hidden="true">♫</div>
+          <div class="aester-bento-music-info">
+            <div class="aester-bento-music-track" id="hud-bento-music-track">Sin conexión</div>
+            <div class="aester-bento-music-sub">Spotify no conectado</div>
+          </div>
+        </div>
+        <div class="aester-bento-eq" aria-hidden="true">
+          <div class="aester-bento-eq-bar"></div>
+          <div class="aester-bento-eq-bar"></div>
+          <div class="aester-bento-eq-bar"></div>
+          <div class="aester-bento-eq-bar"></div>
+          <div class="aester-bento-eq-bar"></div>
+          <div class="aester-bento-eq-bar"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ════════════════════════════════════════════════════
+       AESTER ORB RING WRAP — Decorativo, no interactivo
+  ═══════════════════════════════════════════════════════ -->
+  <div class="aester-orb-ring-wrap" aria-hidden="true" id="aester-orb-ring">
+    <div class="aester-orb-ring"></div>
+    <div class="aester-orb-ring-outer"></div>
+    <div class="aester-orb-ring-data"></div>
+  </div>
+
+  <div class="notification" id="notification">Aester está atento</div>
+
+  <aside class="aester-sidebar-shell aester-sidebar-legacy" aria-label="Navegacion principal de Aester">
+    <div class="aester-sidebar-logo" aria-label="Aester">A</div>
+    <nav class="aester-sidebar-nav" aria-label="Secciones">
+      <button class="aester-sidebar-button is-active" type="button" title="Chat" aria-label="Chat" data-aester-panel="chat" aria-expanded="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-7a8 8 0 1 1 18-4Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg>
+        <span class="aester-sr-only">Chat</span>
+      </button>
+      <button class="aester-sidebar-button" type="button" title="Nucleo" aria-label="Nucleo" data-aester-panel="core" aria-expanded="false" style="display: none !important;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4v10a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4Z"/><path d="M8 8H5a3 3 0 0 0 0 6h3"/><path d="M16 8h3a3 3 0 0 1 0 6h-3"/><path d="M12 7v10"/></svg>
+        <span class="aester-sr-only">Nucleo</span>
+      </button>
+      <button class="aester-sidebar-button" type="button" title="Estado" aria-label="Estado" data-aester-panel="status" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M4 10V8"/><path d="M4 16v-2"/><path d="M20 10V8"/><path d="M20 16v-2"/><path d="M10 4H8"/><path d="M16 4h-2"/><path d="M10 20H8"/><path d="M16 20h-2"/></svg>
+        <span class="aester-sr-only">Estado</span>
+      </button>
+      <button class="aester-sidebar-button" type="button" title="Memoria" aria-label="Memoria" data-aester-panel="memory" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+        <span class="aester-sr-only">Memoria</span>
+      </button>
+      <button class="aester-sidebar-button" type="button" title="Sistema" aria-label="Sistema" data-aester-panel="system" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/><circle cx="8" cy="7" r="1.5"/><circle cx="16" cy="12" r="1.5"/><circle cx="11" cy="17" r="1.5"/></svg>
+        <span class="aester-sr-only">Sistema</span>
+      </button>
+      <button class="aester-sidebar-button" type="button" title="Música" aria-label="Música" data-aester-panel="music" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span class="aester-sr-only">Música</span>
+      </button>
+      <button class="aester-sidebar-button" type="button" title="Ajustes" aria-label="Ajustes" data-aester-panel="settings" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.04.04a2 2 0 0 1-2.82 2.82l-.04-.04A1.8 1.8 0 0 0 15 19.4a1.8 1.8 0 0 0-1 .6V20a2 2 0 0 1-4 0v-.04a1.8 1.8 0 0 0-1-.56 1.8 1.8 0 0 0-1.98.36l-.04.04a2 2 0 1 1-2.82-2.82l.04-.04A1.8 1.8 0 0 0 4.6 15a1.8 1.8 0 0 0-.6-1H4a2 2 0 0 1 0-4h.04a1.8 1.8 0 0 0 .56-1 1.8 1.8 0 0 0-.36-1.98l-.04-.04a2 2 0 1 1 2.82-2.82l.04.04A1.8 1.8 0 0 0 9 4.6a1.8 1.8 0 0 0 1-.6V4a2 2 0 0 1 4 0v.04a1.8 1.8 0 0 0 1 .56 1.8 1.8 0 0 0 1.98-.36l.04-.04a2 2 0 1 1 2.82 2.82l-.04.04A1.8 1.8 0 0 0 19.4 9c.2.34.4.67.6 1H20a2 2 0 0 1 0 4h-.04a1.8 1.8 0 0 0-.56 1Z"/></svg>
+        <span class="aester-sr-only">Ajustes</span>
+      </button>
+    </nav>
+    <div class="aester-sidebar-spacer"></div>
+    <div class="aester-sidebar-footer">
+      <button class="aester-sidebar-button" type="button" title="Tema" aria-label="Tema">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v2"/><path d="M12 19v2"/><path d="M3 12h2"/><path d="M19 12h2"/><circle cx="12" cy="12" r="4"/></svg>
+        <span class="aester-sr-only">Tema</span>
+      </button>
+      <button class="aester-sidebar-button" type="button" title="Perfil" aria-label="Perfil">
+        <span class="aester-profile-dot" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21a8 8 0 1 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+        </span>
+        <span class="aester-sr-only">Perfil</span>
+      </button>
+    </div>
+  </aside>
+
+  <aside class="aester-sidebar-shell aester-sidebar-primary" aria-label="Navegacion principal de Aester">
+    <div class="aester-brand" aria-label="Aester">
+      <span class="aester-brand-mark" aria-hidden="true">♥</span>
+      <span class="aester-brand-name">Aester</span>
+    </div>
+
+    <nav class="aester-sidebar-nav" aria-label="Secciones">
+      <button class="aester-sidebar-button is-active" type="button" title="Chat" aria-label="Chat" data-aester-panel="chat" aria-expanded="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-7a8 8 0 1 1 18-4Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg>
+        <span class="aester-sidebar-label">Chat</span>
+      </button>
+      <button class="aester-sidebar-button" type="button" title="Memoria" aria-label="Memoria" data-aester-panel="memory" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 0 0-4 4v7a3 3 0 0 0 3 3"/><path d="M12 4a4 4 0 0 1 4 4v7a3 3 0 0 1-3 3"/><path d="M8 10H6a3 3 0 0 0 0 6h2"/><path d="M16 10h2a3 3 0 0 1 0 6h-2"/><path d="M12 4v16"/></svg>
+        <span class="aester-sidebar-label">Memoria</span>
+      </button>
+      <button class="aester-sidebar-button" type="button" title="Núcleo" aria-label="Núcleo" data-aester-panel="core" aria-expanded="false" style="display: none !important;">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
+        <span class="aester-sidebar-label">Núcleo</span>
+      </button>
+      <button class="aester-sidebar-button" type="button" title="Sistema" aria-label="Sistema" data-aester-panel="system" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <span class="aester-sidebar-label">Sistema</span>
+      </button>
+      <button class="aester-sidebar-button" type="button" title="Música" aria-label="Música" data-aester-panel="music" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span class="aester-sidebar-label">Música</span>
+      </button>
+      <button class="aester-sidebar-button" type="button" title="Ajustes" aria-label="Ajustes" data-aester-panel="settings" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.04.04a2 2 0 0 1-2.82 2.82l-.04-.04A1.8 1.8 0 0 0 15 19.4a1.8 1.8 0 0 0-1 .6V20a2 2 0 0 1-4 0v-.04a1.8 1.8 0 0 0-1-.56 1.8 1.8 0 0 0-1.98.36l-.04.04a2 2 0 1 1-2.82-2.82l.04-.04A1.8 1.8 0 0 0 4.6 15a1.8 1.8 0 0 0-.6-1H4a2 2 0 0 1 0-4h.04a1.8 1.8 0 0 0 .56-1 1.8 1.8 0 0 0-.36-1.98l-.04-.04a2 2 0 1 1 2.82-2.82l.04.04A1.8 1.8 0 0 0 9 4.6a1.8 1.8 0 0 0 1-.6V4a2 2 0 0 1 4 0v.04a1.8 1.8 0 0 0 1 .56 1.8 1.8 0 0 0 1.98-.36l.04-.04a2 2 0 1 1 2.82 2.82l-.04.04A1.8 1.8 0 0 0 19.4 9c.2.34.4.67.6 1H20a2 2 0 0 1 0 4h-.04a1.8 1.8 0 0 0-.56 1Z"/></svg>
+        <span class="aester-sidebar-label">Ajustes</span>
+      </button>
+    </nav>
+
+    <div class="aester-sidebar-spacer"></div>
+
+    <div class="aester-sidebar-footer">
+      <button class="aester-sidebar-button aester-theme-toggle" type="button" title="Tema" aria-label="Tema oscuro activo" aria-pressed="false">
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 1 0 9 9 5 5 0 0 1-9-9Z"/></svg>
+        <svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <span class="aester-sidebar-label" data-theme-label>Oscuro</span>
+      </button>
+
+      <div class="aester-user-card" aria-label="Perfil de usuario">
+        <span class="aester-user-avatar" data-aester-user-avatar aria-hidden="true">U</span>
+        <span class="aester-user-copy">
+          <strong data-aester-user-name>Usuario</strong>
+          <span>Modo Balanceado</span>
+        </span>
+      </div>
+
+      <div class="aester-online-card" aria-label="Estado de Aester">
+        <span class="aester-online-dot" aria-hidden="true"></span>
+        <span>
+          <strong>Aester Online</strong>
+          <small>Siempre contigo</small>
+        </span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="grid-overlay"></div>
+  <div class="circular-visualizer"><canvas id="circular-canvas"></canvas></div>
+  <div class="audio-wave" id="audio-wave"></div>
+  <div class="floating-particles" id="floating-particles"></div>
+
+  <main class="interface-container" aria-label="Interfaz de Aester">
+    <!-- Identidad AESTER premium sobre el orbe -->
+    <div class="aester-identity-plate" aria-label="Identidad del sistema">
+      <div class="aester-identity-wordmark">
+        <span class="aester-identity-A">A</span>ESTER
+      </div>
+      <div class="aester-identity-sub">Sistema Cognitivo Personal</div>
+      <div class="aester-identity-divider" aria-hidden="true"></div>
+    </div>
+    <h1 class="aester-title aester-sr-only">Aester — Sistema Cognitivo Personal</h1>
+
+    <div class="aester-presence-row" aria-label="Estado de presencia">
+      <span class="aester-presence-dot" aria-hidden="true"></span>
+      <span>presencia viva</span>
+      <span>memoria local</span>
+      <span>voz preparada</span>
+    </div>
+
+    <section class="avatar-presence is-avatar-pending" id="aester-avatar-presence" data-avatar-state="normal" data-avatar-activity="idle" aria-label="Presencia visual de Aester">
+      <!-- ═══ AESTER NEURAL ORB — jarvis-ai-mod WebGL Orb ═══ -->
+      <iframe
+        id="aester-neural-orb"
+        src="/sphere.html"
+        class="aester-orb-iframe"
+        title="AESTER Neural Core"
+        aria-label="Orbe neural de Aester"
+        scrolling="no"
+        frameborder="0"
+        allowtransparency="true"
+        loading="eager"
+      ></iframe>
+      <!-- ═══ Sistema avatar original (fallback / compatibilidad) ═══ -->
+      <div class="avatar-halo" data-avatar-halo aria-hidden="true" style="display:none">
+        <div class="avatar-halo-layer avatar-halo-breathe"></div>
+        <div class="avatar-halo-layer avatar-halo-emotion"></div>
+        <div class="avatar-halo-layer avatar-halo-audio-mic"></div>
+        <div class="avatar-halo-layer avatar-halo-audio-stream"></div>
+      </div>
+      <div class="avatar-glass" aria-hidden="true" style="display:none"></div>
+      <img class="avatar-sprite is-active" data-avatar-layer="0" alt="Avatar de Aester" decoding="async" style="display:none" />
+      <img class="avatar-sprite" data-avatar-layer="1" alt="" decoding="async" aria-hidden="true" style="display:none" />
+      <div class="avatar-status-chips" aria-label="Estado de Aester">
+        <span class="scanner-id" id="orb-status">En calma</span>
+        <span class="scanner-id-right" id="orb-meta"></span>
+      </div>
+      <blockquote class="avatar-quote">La mejor versión de ti comienza con pequeñas decisiones diarias.</blockquote>
+    </section>
+  </main>
+
+  <section class="data-panel system-status aester-panel" aria-label="Estado de Aester" style="position: absolute; top: 56px; left: 40px;">
+    <div class="data-panel-title">
+      <span class="panel-icon">⌁</span>
+      <span>Estado de Aester</span>
+      <span id="model-indicator" class="model-dot">●</span>
+      <span id="timestamp">00:00:00</span>
+    </div>
+
+    <div class="waveform aester-hidden-waveform">
+      <canvas id="cpu-canvas" class="waveform-canvas"></canvas>
+    </div>
+
+    <div class="aester-status-card aester-premium-status">
+      <div class="data-row"><span class="data-label">Estado global</span><span class="data-value status-ok">Operativo</span></div>
+      <div class="data-row"><span class="data-label">Memoria Inteligente</span><span class="data-value">Activa</span></div>
+      <div class="data-row"><span class="data-label">Voz y Síntesis</span><span class="data-value">Conectada</span></div>
+      <div class="data-row"><span class="data-label">Web Search & Finance</span><span class="data-value">Operativos</span></div>
+      <div class="data-row"><span class="data-label">Google Workspace</span><span class="data-value status-partial">Parcial</span></div>
+      <div class="data-row"><span class="data-label">Gmail OAuth</span><span class="data-value status-pending">Pendiente</span></div>
+      <div class="data-row"><span class="data-label">Telegram Bridge</span><span class="data-value">Conectado</span></div>
+    </div>
+
+    <div class="data-bar aester-context-bar">
+      <div class="data-bar-fill" id="context-bar" style="width: 0%;"></div>
+      <span class="data-bar-label" id="context-bar-label">0%</span>
+    </div>
+
+    <div class="aester-hidden-metrics" aria-hidden="true">
+      <span id="tokens-in">0</span>
+      <span id="tokens-out">0</span>
+      <span id="uptime-value">00:00:00</span>
+      <span id="proc-value">0</span>
+    </div>
+  </section>
+
+  <aside class="aester-right-panel" aria-label="Panel derecho de Aester">
+  <div class="aester-listening-badge aester-hidden" id="aester-listening-badge" aria-label="Estado de escucha">
+    <span class="aester-online-dot" aria-hidden="true"></span>
+    <span>Escuchando...</span>
+  </div>
+
+  <!-- Accesos rápidos removidos visualmente por upgrade premium -->
+
+  <button class="nucleus-restore-btn" id="nucleus-restore-btn" type="button" aria-label="Mostrar Memoria de Aester" style="display: none !important;">Memoria</button>
+  <section class="data-panel info-center aester-panel aester-legacy-panel" aria-label="Memoria Inteligente" style="display: none !important;">
+    <div class="panel-header">
+      <div class="data-panel-title"><span class="panel-icon">◇</span><span>Memoria Inteligente</span></div>
+      <span class="drag-handle" id="info-center-handle" title="Mover panel">⋮⋮</span>
+    </div>
+
+    <div class="tab-bar aester-tab-bar">
+      <button class="tab-btn-r active" data-rtab="controls">Personalizar</button>
+      <button class="tab-btn-r" data-rtab="tasks">Tareas</button>
+      <button class="tab-btn-r" data-rtab="skills">Herramientas</button>
+      <button class="tab-btn-r" data-rtab="memory">Memoria</button>
+    </div>
+
+    <div class="rtab-content active" id="rtab-controls">
+      <div class="control-group compact-control">
+        <div class="control-row"><span class="control-label">Respiración visual</span><span class="control-value" id="rotation-value">1.0</span></div>
+        <div class="slider-container"><input type="range" min="0" max="5" value="1" step="0.1" class="slider" id="rotation-slider"></div>
+      </div>
+      <div class="control-group compact-control">
+        <div class="control-row"><span class="control-label">Suavidad</span><span class="control-value" id="resolution-value">32</span></div>
+        <div class="slider-container"><input type="range" min="12" max="64" value="32" step="4" class="slider" id="resolution-slider"></div>
+      </div>
+      <div class="control-group compact-control">
+        <div class="control-row"><span class="control-label">Profundidad</span><span class="control-value" id="distortion-value">1.0</span></div>
+        <div class="slider-container"><input type="range" min="0" max="3" value="1" step="0.1" class="slider" id="distortion-slider"></div>
+      </div>
+      <div class="control-group compact-control">
+        <div class="control-row"><span class="control-label">Reactividad</span><span class="control-value" id="reactivity-value">1.0</span></div>
+        <div class="slider-container"><input type="range" min="0" max="2" value="1" step="0.1" class="slider" id="reactivity-slider"></div>
+      </div>
+      <div class="control-group compact-control aester-palette-row">
+        <div class="control-row"><span class="control-label">Paleta</span></div>
+        <div id="theme-palette" class="aester-theme-palette"></div>
+      </div>
+      <div class="control-group compact-control">
+        <div class="control-row"><span class="control-label">Voz</span><span class="control-value" id="tts-engine-label">—</span></div>
+        <div id="tts-engine-btns" class="aester-tts-btns"></div>
+      </div>
+      <div class="buttons aester-control-actions">
+        <button class="btn" id="powersave-btn" title="Modo ahorro">Eco</button>
+        <button class="btn" id="reset-btn">Restaurar</button>
+        <button class="btn" id="save-btn">Guardar</button>
+      </div>
+      <div class="history-limit-group" title="Mensajes del historial">
+        <label for="history-limit">Historial</label>
+        <select id="history-limit"><option value="20">20</option><option value="50" selected>50</option><option value="100">100</option><option value="200">200</option></select>
+      </div>
+    </div>
+    <div class="rtab-content" id="rtab-tasks"></div>
+    <div class="rtab-content" id="rtab-skills"></div>
+    <div class="rtab-content" id="rtab-memory"></div>
+    <div class="rtab-content" id="rtab-schedule"></div>
+  </section>
+
+  <section class="spectrum-analyzer aester-panel aester-legacy-panel" aria-label="Audio y clima">
+    <div class="spectrum-header">
+      <span class="spectrum-title">Audio y clima</span>
+      <canvas id="waveform-canvas" class="waveform-canvas spectrum-waveform"></canvas>
+      <div class="spectrum-header-controls"><span class="drag-handle" id="spectrum-handle">⋮⋮</span><button class="collapse-btn" id="spectrum-collapse">▼</button></div>
+    </div>
+    <div class="spectrum-body">
+      <div class="spectrum-content"><canvas id="spectrum-canvas" class="spectrum-canvas"></canvas></div>
+      <div class="audio-controls aester-audio-compact">
+        <div class="audio-row-compact">
+          <span>Audio</span>
+          <input type="range" min="1" max="10" value="5" step="0.1" class="slider" id="sensitivity-slider">
+          <span class="audio-sensitivity-value" id="sensitivity-value">5.0</span>
+        </div>
+        <div class="weather-card compact-weather-card">
+          <div class="weather-icon">☁</div>
+          <div>
+            <div class="weather-city" id="aester-weather-city">Buscando ubicación...</div>
+            <div class="weather-temp" id="aester-weather-temp">--°C</div>
+            <div class="weather-desc status-pending" id="aester-weather-desc">Clima pendiente de sync</div>
+          </div>
+        </div>
+        <div class="demo-tracks aester-music-mini">
+          <span class="demo-tracks-label">Spotify Connect</span>
+          <div class="spotify-status-badge status-pending" id="spotify-connect-status">
+             Desconectado (Esperando API)
+          </div>
+        </div>
+        <input type="file" id="audio-file-input" class="audio-file-input" accept="audio/*">
+        <button class="audio-file-btn" id="file-btn">Subir audio</button>
+        <div class="audio-file-label" id="file-label">Sin audio cargado</div>
+        <audio id="audio-player" class="audio-player" crossorigin="anonymous"></audio>
+      </div>
+    </div>
+  </section>
+  </aside>
+
+  <section class="aester-bottom-status" aria-label="Estado rápido de Aester" style="display: none !important;">
+    <div class="aester-bottom-section">
+      <span class="aester-bottom-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg>
+      </span>
+      <span class="aester-bottom-copy">
+        <span class="aester-bottom-label">Micrófono</span>
+        <span class="aester-bottom-sub">Activo</span>
+      </span>
+      <span class="aester-level-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="aester-bottom-section">
+      <span class="aester-bottom-icon aester-mode-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+      </span>
+      <span class="aester-bottom-copy">
+        <span class="aester-bottom-label">Modo actual</span>
+        <span class="aester-bottom-sub" id="aester-current-mode">Balanceado</span>
+      </span>
+    </div>
+    <div class="aester-bottom-section">
+      <span class="aester-bottom-icon aester-memory-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 0-4 4v7a3 3 0 0 0 3 3"/><path d="M12 4a4 4 0 0 1 4 4v7a3 3 0 0 1-3 3"/><path d="M8 10H6a3 3 0 0 0 0 6h2"/><path d="M16 10h2a3 3 0 0 1 0 6h-2"/><path d="M12 4v16"/></svg>
+      </span>
+      <span class="aester-bottom-copy">
+        <span class="aester-bottom-label">Memoria</span>
+        <span class="aester-bottom-sub">Activa</span>
+      </span>
+    </div>
+  </section>
+
+  <div class="mobile-toolbar" id="mobile-toolbar">
+    <button class="mobile-toolbar-btn" data-panel="spectrum" title="Audio y clima">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    </button>
+    <button class="mobile-toolbar-btn" data-panel="info-center" title="Núcleo de Aester">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+    </button>
+  </div>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+
+  <section class="terminal-panel chat-panel aester-panel" aria-label="Chat con Aester">
+    <div class="terminal-header"><span>Chat con Aester</span><span id="terminal-status">Activo</span></div>
+    <div class="terminal-content" id="terminal-content"><div class="terminal-line system-line">Aester está listo para escucharte.</div></div>
+    <div class="aester-chat-actions" aria-label="Accesos rápidos del chat" style="display: none !important;">
+      <button type="button" data-aester-panel="status"><span>▣</span>Resumen del día</button>
+      <button type="button" data-aester-panel="core"><span>☁</span>Clima actual</button>
+      <button type="button" data-aester-panel="music"><span>♪</span>Reproducir música</button>
+      <button type="button" data-aester-panel="settings"><span>N</span>Abrir Notion</button>
+    </div>
+    <div class="chat-input-bar">
+      <input type="text" id="chat-input" class="chat-input" placeholder="Escribe tu mensaje..." />
+      <button class="btn chat-attach-btn" id="chat-attach" title="Adjuntar archivo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg></button>
+      <button class="btn chat-mic-btn" id="chat-mic" title="Hablar con Aester" aria-label="Hablar con Aester"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg></button>
+      <button class="btn chat-send-btn" id="chat-send" aria-label="Enviar mensaje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span class="aester-sr-only">Enviar</span></button>
+      <input type="file" id="chat-file-input" style="display:none" accept="image/*,.pdf,.txt,.js,.ts,.py,.json,.md,.csv,.html,.css,.xml,.yaml,.yml,.log,.sh,.sql" multiple />
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PANEL DE PERSONALIZACIÓN VISUAL — AESTER Desktop
+  ═══════════════════════════════════════════════════════════ -->
+  <div
+    id="aester-visual-panel"
+    class="aester-visual-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Personalización visual de Aester"
+    aria-hidden="true"
+  >
+    <div class="avp-overlay" id="avp-overlay"></div>
+    <div class="avp-drawer">
+      <!-- Header del panel -->
+      <div class="avp-header">
+        <div class="avp-header-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.04.04a2 2 0 0 1-2.82 2.82l-.04-.04A1.8 1.8 0 0 0 15 19.4a1.8 1.8 0 0 0-1 .6V20a2 2 0 0 1-4 0v-.04a1.8 1.8 0 0 0-1-.56 1.8 1.8 0 0 0-1.98.36l-.04.04a2 2 1 1 1-2.82-2.82l.04-.04A1.8 1.8 0 0 0 4.6 15a1.8 1.8 0 0 0-.6-1H4a2 2 0 0 1 0-4h.04a1.8 1.8 0 0 0 .56-1 1.8 1.8 0 0 0-.36-1.98l-.04-.04a2 2 0 1 1 2.82-2.82l.04.04A1.8 1.8 0 0 0 9 4.6a1.8 1.8 0 0 0 1-.6V4a2 2 0 0 1 4 0v.04a1.8 1.8 0 0 0 1 .56 1.8 1.8 0 0 0 1.98-.36l.04-.04a2 2 0 1 1 2.82 2.82l-.04.04A1.8 1.8 0 0 0 19.4 9c.2.34.4.67.6 1H20a2 2 0 0 1 0 4h-.04a1.8 1.8 0 0 0-.56 1Z"/>
+          </svg>
+          <span>Personalización Visual</span>
+        </div>
+        <button class="avp-close" id="avp-close" type="button" aria-label="Cerrar panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Sección: Color del orbe -->
+      <div class="avp-section">
+        <div class="avp-section-label">Color del orbe</div>
+        <div class="avp-color-grid" id="avp-color-grid">
+          <button class="avp-color-swatch avp-swatch-gold is-selected" data-orb-color="gold" title="Dorado" aria-label="Dorado" aria-pressed="true">
+            <span class="avp-swatch-dot" style="background:linear-gradient(135deg,#f59e0b,#78350f)"></span>
+            <span class="avp-swatch-name">Dorado</span>
+          </button>
+          <button class="avp-color-swatch" data-orb-color="cyan" title="Cian" aria-label="Cian" aria-pressed="false">
+            <span class="avp-swatch-dot" style="background:linear-gradient(135deg,#00d4ff,#005f77)"></span>
+            <span class="avp-swatch-name">Cian</span>
+          </button>
+          <button class="avp-color-swatch" data-orb-color="violet" title="Violeta" aria-label="Violeta" aria-pressed="false">
+            <span class="avp-swatch-dot" style="background:linear-gradient(135deg,#a855f7,#5b21b6)"></span>
+            <span class="avp-swatch-name">Violeta</span>
+          </button>
+          <button class="avp-color-swatch" data-orb-color="green" title="Verde" aria-label="Verde" aria-pressed="false">
+            <span class="avp-swatch-dot" style="background:linear-gradient(135deg,#00ff88,#006633)"></span>
+            <span class="avp-swatch-name">Verde</span>
+          </button>
+          <button class="avp-color-swatch" data-orb-color="red" title="Rojo" aria-label="Rojo" aria-pressed="false">
+            <span class="avp-swatch-dot" style="background:linear-gradient(135deg,#ff3b30,#7a1a15)"></span>
+            <span class="avp-swatch-name">Rojo</span>
+          </button>
+          <button class="avp-color-swatch" data-orb-color="white" title="Blanco" aria-label="Blanco" aria-pressed="false">
+            <span class="avp-swatch-dot" style="background:linear-gradient(135deg,#e2e8f0,#64748b)"></span>
+            <span class="avp-swatch-name">Blanco</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sección: Tamaño del orbe -->
+      <div class="avp-section">
+        <div class="avp-section-label">Tamaño del orbe</div>
+        <div class="avp-btn-group" id="avp-size-group">
+          <button class="avp-opt-btn" data-orb-size="compact" aria-pressed="false">Compacto</button>
+          <button class="avp-opt-btn is-selected" data-orb-size="normal" aria-pressed="true">Normal</button>
+          <button class="avp-opt-btn" data-orb-size="large" aria-pressed="false">Grande</button>
+        </div>
+      </div>
+
+      <!-- Sección: Intensidad del glow -->
+      <div class="avp-section">
+        <div class="avp-section-label">Intensidad visual</div>
+        <div class="avp-btn-group" id="avp-glow-group">
+          <button class="avp-opt-btn" data-orb-glow="soft" aria-pressed="false">Suave</button>
+          <button class="avp-opt-btn is-selected" data-orb-glow="normal" aria-pressed="true">Normal</button>
+          <button class="avp-opt-btn" data-orb-glow="high" aria-pressed="false">Intenso</button>
+        </div>
+      </div>
+
+      <!-- Sección: Estilo de fondo -->
+      <div class="avp-section">
+        <div class="avp-section-label">Estilo de fondo</div>
+        <div class="avp-btn-group" id="avp-bg-group">
+          <button class="avp-opt-btn is-selected" data-orb-bg="dark" aria-pressed="true">Oscuro</button>
+          <button class="avp-opt-btn" data-orb-bg="holo" aria-pressed="false">Holográfico</button>
+          <button class="avp-opt-btn" data-orb-bg="minimal" aria-pressed="false">Minimal</button>
+        </div>
+      </div>
+
+      <!-- Sección: Efectos visuales -->
+      <div class="avp-section">
+        <div class="avp-section-label">Efectos visuales</div>
+        <div class="avp-toggles">
+          <label class="avp-toggle">
+            <span class="avp-toggle-label">Partículas</span>
+            <input type="checkbox" id="avp-fx-particles" checked />
+            <span class="avp-toggle-track"><span class="avp-toggle-thumb"></span></span>
+          </label>
+          <label class="avp-toggle">
+            <span class="avp-toggle-label">Glow</span>
+            <input type="checkbox" id="avp-fx-glow" checked />
+            <span class="avp-toggle-track"><span class="avp-toggle-thumb"></span></span>
+          </label>
+          <label class="avp-toggle">
+            <span class="avp-toggle-label">Animación intensa</span>
+            <input type="checkbox" id="avp-fx-anim" />
+            <span class="avp-toggle-track"><span class="avp-toggle-thumb"></span></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Botón restablecer -->
+      <div class="avp-footer">
+        <button class="avp-reset-btn" id="avp-reset" type="button">Restaurar por defecto</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./vendor/gsap/gsap.min.js"></script>
+  <script src="./vendor/gsap/Draggable.min.js"></script>
+  <script src="./vendor/gsap/InertiaPlugin.min.js"></script>
+  <script src="./vendor/gsap/Physics2DPlugin.min.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-07-14T00:38:04-0400",
+  "phase": "after",
+  "privacy": {
+    "audio_persisted": false,
+    "transcripts_persisted": false,
+    "credentials_logged": false
+  },
+  "record_count": 17,
+  "summary": {
+    "continuous_configuration": {
+      "count": 1,
+      "successes": 1,
+      "latency_ms": {
+        "average": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "conversation": {
+      "count": 5,
+      "successes": 2,
+      "latency_ms": {
+        "average": 9079.895,
+        "median": 72.297,
+        "p95": 45012.978,
+        "min": 44.239,
+        "max": 45012.978
+      }
+    },
+    "hotword_cycle": {
+      "count": 3,
+      "successes": 2,
+      "latency_ms": {
+        "average": 12511.203,
+        "median": 8889.803,
+        "p95": 27048.551,
+        "min": 1595.256,
+        "max": 27048.551
+      }
+    },
+    "local_action": {
+      "count": 3,
+      "successes": 2,
+      "latency_ms": {
+        "average": 83.346,
+        "median": 82.865,
+        "p95": 106.803,
+        "min": 60.371,
+        "max": 106.803
+      }
+    },
+    "n8n_action": {
+      "count": 3,
+      "successes": 3,
+      "latency_ms": {
+        "average": 558.234,
+        "median": 614.646,
+        "p95": 684.412,
+        "min": 375.645,
+        "max": 684.412
+      }
+    },
+    "silence": {
+      "count": 1,
+      "successes": 1,
+      "latency_ms": {
+        "average": 5248.347,
+        "median": 5248.347,
+        "p95": 5248.347,
+        "min": 5248.347,
+        "max": 5248.347
+      }
+    },
+    "tts": {
+      "count": 1,
+      "successes": 1,
+      "latency_ms": {
+        "average": 8250.492,
+        "median": 8250.492,
+        "p95": 8250.492,
+        "min": 8250.492,
+        "max": 8250.492
+      }
+    }
+  },
+  "records": [
+    {
+      "kind": "conversation",
+      "label": "conversation_1",
+      "request_id": "ebe2f620-e6b8-4685-a61a-437e2713fa29",
+      "status": 200,
+      "duration_ms": 44.239,
+      "route_kind": "ultra_fast_local",
+      "action": null,
+      "provider": "LOCAL",
+      "model": "aester-ultra-fast-local",
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "conversation",
+      "label": "conversation_2",
+      "request_id": "d8e03d58-7288-4462-91d3-323985aab431",
+      "status": 0,
+      "duration_ms": 45012.978,
+      "route_kind": null,
+      "action": null,
+      "provider": null,
+      "model": null,
+      "success": false,
+      "error": "HTTPConnectionPool(host='127.0.0.1', port=9999): Read timed out. (read timeout=45)"
+    },
+    {
+      "kind": "conversation",
+      "label": "conversation_3",
+      "request_id": "f91bc919-ab56-4369-b739-78dfb4105115",
+      "status": 200,
+      "duration_ms": 199.325,
+      "route_kind": "chat",
+      "action": null,
+      "provider": "LOCAL",
+      "model": "aester-local-only",
+      "success": false,
+      "error": ""
+    },
+    {
+      "kind": "conversation",
+      "label": "conversation_4",
+      "request_id": "48ff3033-ae1a-4816-82c8-5c416057783d",
+      "status": 200,
+      "duration_ms": 70.636,
+      "route_kind": "chat",
+      "action": null,
+      "provider": "LOCAL",
+      "model": "aester-local-only",
+      "success": false,
+      "error": ""
+    },
+    {
+      "kind": "conversation",
+      "label": "conversation_5",
+      "request_id": "7a0a7caa-6578-46ab-95ba-69c96db9ad12",
+      "status": 200,
+      "duration_ms": 72.297,
+      "route_kind": "strict_local_reply",
+      "action": null,
+      "provider": "LOCAL",
+      "model": "aester-strict-local",
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "local_action",
+      "label": "local_1_open_spotify_search",
+      "request_id": "presence-baseline-local-1-b43a95c8-8596-4ac7-b083-d4a2ae1d38ca",
+      "status": 200,
+      "duration_ms": 82.865,
+      "route_kind": null,
+      "action": "open_spotify_search",
+      "provider": null,
+      "model": null,
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "local_action",
+      "label": "local_2_open_youtube_search",
+      "request_id": "presence-baseline-local-2-f8e11fb0-47cb-4f67-aa44-98fb28d1e70f",
+      "status": 200,
+      "duration_ms": 106.803,
+      "route_kind": null,
+      "action": "open_youtube_search",
+      "provider": null,
+      "model": null,
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "local_action",
+      "label": "local_3_create_folder",
+      "request_id": "presence-baseline-local-3-79b4e008-c4d6-4d2d-9e5a-af8834d5794c",
+      "status": 400,
+      "duration_ms": 60.371,
+      "route_kind": null,
+      "action": "create_folder",
+      "provider": null,
+      "model": null,
+      "success": false,
+      "error": "Por seguridad, solo puedo usar carpetas autorizadas de Aester."
+    },
+    {
+      "kind": "n8n_action",
+      "label": "n8n_1_weather_request",
+      "request_id": "presence-baseline-n8n-1-703bd315-e316-4701-a065-cde3d0da03b5",
+      "status": 200,
+      "duration_ms": 684.412,
+      "route_kind": null,
+      "action": "weather_request",
+      "provider": null,
+      "model": null,
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "n8n_action",
+      "label": "n8n_2_google_docs_create",
+      "request_id": "presence-baseline-n8n-2-4dfd754d-7c7d-4eae-b72e-3f207ff9b7e7",
+      "status": 200,
+      "duration_ms": 375.645,
+      "route_kind": null,
+      "action": "google_docs_create",
+      "provider": null,
+      "model": null,
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "n8n_action",
+      "label": "n8n_3_gmail_draft",
+      "request_id": "presence-baseline-n8n-3-f050a045-877a-4b63-9640-7d4323ab1420",
+      "status": 200,
+      "duration_ms": 614.646,
+      "route_kind": null,
+      "action": "gmail_draft",
+      "provider": null,
+      "model": null,
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "hotword_cycle",
+      "label": "hotword_1",
+      "status": 200,
+      "duration_ms": 8889.803,
+      "hotword_detected": true,
+      "stt_duration_ms": 8862.536,
+      "transcript_char_len": 7,
+      "backend_duration_ms": 27.267,
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "hotword_cycle",
+      "label": "hotword_2",
+      "status": 200,
+      "duration_ms": 1595.256,
+      "hotword_detected": true,
+      "stt_duration_ms": 1563.948,
+      "transcript_char_len": 12,
+      "backend_duration_ms": 31.308,
+      "success": true,
+      "error": ""
+    },
+    {
+      "kind": "hotword_cycle",
+      "label": "hotword_3",
+      "status": 200,
+      "duration_ms": 27048.551,
+      "hotword_detected": true,
+      "stt_duration_ms": 1416.66,
+      "transcript_char_len": 21,
+      "backend_duration_ms": 25631.891,
+      "success": false,
+      "error": ""
+    },
+    {
+      "kind": "silence",
+      "label": "ambient_silence",
+      "success": true,
+      "duration_ms": 5248.347,
+      "voice_detected": false,
+      "error": ""
+    },
+    {
+      "kind": "tts",
+      "label": "configured_tts",
+      "success": true,
+      "duration_ms": 8250.492,
+      "provider": "pyttsx3",
+      "error": ""
+    },
+    {
+      "kind": "continuous_configuration",
+      "label": "continuous_default",
+      "enabled_by_default": false,
+      "followup_timeout_ms": 9000,
+      "inactivity_timeout_ms": 25000,
+      "success": true,
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+node_modules/
+dist/
+.env
+config.local.json
+tasks.json
+*.log
+data/aester/logs/
+data/aester/brain/
+data/aester/security/
+data/aester/pending_actions/
+data/aester/ollama_process.json
+_backup_*/
+migration_review/
+.venv-memory/
+data/aester/memory/chroma/
+data/aester/memory/executive_memory.sqlite*
+
+# Runtime endpoints and sensitive n8n exports/backups never belong in Git.
+runtime/cloudflare_url.txt
+docs/n8n-backups/*.sqlite
+docs/n8n-backups/*.sqlite-*
+docs/n8n-backups/__inspection_all_workflows_tmp.json
+docs/n8n-backups/Aester Web Search*.json
+integrations/n8n_all.json
+integrations/n8n_backup.json
+integrations/n8n_backups/
+.n8n/
+
+# Orion runtime state and generated diagnostics stay local.
+orion/reports/
+orion/snapshots/
+orion/tests/tmp/
+orion/__pycache__/
+orion/tests/__pycache__/
+
+# Modelos locales descargables: no subir a GitHub
+desktop_app/models/faster-whisper-base/
+desktop_app/models/vosk-es/
+data/aester/models/vosk/
+
+# Entornos y temporales
+tmp/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Copias locales de variables y secretos
+.env.*
+!.env.example
+!.env.*.example
+
+# Bases de datos y credenciales locales
+*.sqlite
+*.sqlite-*
+*.db
+*.pem
+*.key
+*.pfx

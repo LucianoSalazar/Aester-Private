@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "threshold": 0.998,
+  "synthetic_positive_recall": 0.9175,
+  "synthetic_negative_false_positive_rate": 0.0,
+  "background_false_positive_rate": 0.0,
+  "real_voice_all_recall": 0.75,
+  "real_voice_holdout_last10_recall": 0.6,
+  "positive_score_max": 0.9998181462287903,
+  "negative_score_max": 0.4265998601913452,
+  "background_score_max": 0.00077095627784729
+}

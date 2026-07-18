@@ -1,0 +1,109 @@
+{
+  "test": "presence_phase6_capability_validation",
+  "service_status": {
+    "backend": {
+      "reachable": true,
+      "http_status": 200
+    },
+    "frontend": {
+      "reachable": false,
+      "http_status": 0
+    },
+    "n8n": {
+      "reachable": true,
+      "http_status": 200
+    },
+    "ollama": {
+      "reachable": true,
+      "http_status": 200
+    }
+  },
+  "status_endpoints": {
+    "backend": 200,
+    "actions": 200,
+    "voice": 200,
+    "tts": 200,
+    "brain": 200,
+    "modules": 200
+  },
+  "central_tools": [
+    "create_folder",
+    "create_word_document",
+    "list_folder_preview",
+    "move_file_confirmed",
+    "move_file_dry_run",
+    "move_item",
+    "open_spotify_search",
+    "open_word_document",
+    "open_youtube_search",
+    "play_spotify_search_safe",
+    "play_youtube_search_safe"
+  ],
+  "module_states": {
+    "spotify": "ready",
+    "weather": "ready",
+    "mail": "requires_config",
+    "documents": "ready",
+    "notes": "ready",
+    "calendar": "ready"
+  },
+  "note_lifecycle": {
+    "created": true,
+    "found_by_search": true,
+    "deleted": true,
+    "absent_after_delete": true,
+    "content_logged": false
+  },
+  "local_calendar_lifecycle": {
+    "created": true,
+    "found": true,
+    "deleted": true,
+    "absent_after_delete": true,
+    "event_content_logged": false
+  },
+  "folder_preview": {
+    "http_status": 200,
+    "success": true,
+    "returned_item_count": 5,
+    "file_names_logged": false
+  },
+  "move_dry_run": {
+    "http_status": 200,
+    "success": true,
+    "state": "dry_run",
+    "file_moved": false
+  },
+  "browser_open": {
+    "http_status": 200,
+    "success": true,
+    "browser": "chrome",
+    "opened_local_status_only": true
+  },
+  "windows_read_only_probe": {
+    "battery_available": true,
+    "storage_total_gb": 458.6,
+    "storage_free_gb": 141.05,
+    "network_interfaces_up": 2,
+    "process_count": 302,
+    "exposed_as_central_actions": false
+  },
+  "voice_status": {
+    "ok": true,
+    "stt_configured": true
+  },
+  "tts_status": {
+    "ok": true,
+    "engine_count": 5
+  },
+  "brain_status": {
+    "ok": true,
+    "provider_reachable": true
+  },
+  "privacy": {
+    "note_content_logged": false,
+    "event_content_logged": false,
+    "file_names_logged": false,
+    "secrets_logged": false
+  },
+  "passed": true
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "active_user_id": "luciano-local",
+  "channel_identities": [
+    {
+      "channel": "telegram",
+      "user_id": "luciano-local",
+      "external_user_ids_env": "AESTER_TELEGRAM_ALLOWED_USER_IDS"
+    }
+  ],
+  "users": [
+    {
+      "user_id": "luciano-local",
+      "verified": true,
+      "display_name": "Luciano",
+      "nickname": "Lucho",
+      "language": "es-CL"
+    }
+  ]
+}

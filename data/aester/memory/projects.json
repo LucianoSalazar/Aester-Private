@@ -1,0 +1,9 @@
+{
+  "0": {
+    "id": "aester",
+    "name": "Aester",
+    "status": "active",
+    "notes": "Asistente local de escritorio con orbe, memoria ejecutiva, voz local y Ollama."
+  },
+  "projects": []
+}

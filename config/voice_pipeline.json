@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hotword_threshold": 0.9,
+  "hotword_confirmation_frames": 4,
+  "hotword_mode": "verified",
+  "activation_phrase": "Aester, te necesito",
+  "tts_primary": "kokoro",
+  "kokoro_voice": "em_alex",
+  "tts_fallbacks": ["edge_tts", "pyttsx3"],
+  "stt_primary": "faster_whisper",
+  "stt_model": "base",
+  "vad_primary": "silero"
+}

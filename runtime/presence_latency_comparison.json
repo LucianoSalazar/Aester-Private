@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "before": "runtime/presence_latency_baseline.json",
+  "after": "runtime/presence_latency_after.json",
+  "same_models": true,
+  "presence_voice_policy": {
+    "voiceMode": true,
+    "brainMode": "fast"
+  },
+  "device_inventory_ms": {
+    "first": 78.614,
+    "cached": 0.026,
+    "improvement_percent": 99.967
+  },
+  "comparison": {
+    "vad_and_initial_silence": {
+      "before_ms": {
+        "average": 9816.427,
+        "median": 9816.427,
+        "p95": 9816.427,
+        "min": 9816.427,
+        "max": 9816.427
+      },
+      "after_ms": {
+        "average": 3343.87,
+        "median": 3343.87,
+        "p95": 3343.87,
+        "min": 3343.87,
+        "max": 3343.87
+      },
+      "improvement_percent": {
+        "average": 65.936,
+        "median": 65.936,
+        "p95": 65.936
+      }
+    },
+    "stt_all": {
+      "before_ms": {
+        "average": 7804.087,
+        "median": 2129.89,
+        "p95": 19773.57,
+        "min": 1508.801,
+        "max": 19773.57
+      },
+      "after_ms": {
+        "average": 5128.881,
+        "median": 1235.168,
+        "p95": 12949.229,
+        "min": 1202.245,
+        "max": 12949.229
+      },
+      "improvement_percent": {
+        "average": 34.28,
+        "median": 42.008,
+        "p95": 34.512
+      }
+    },
+    "stt_cold": {
+      "before_ms": {
+        "average": 19773.57,
+        "median": 19773.57,
+        "p95": 19773.57,
+        "min": 19773.57,
+        "max": 19773.57
+      },
+      "after_ms": {
+        "average": 12949.229,
+        "median": 12949.229,
+        "p95": 12949.229,
+        "min": 12949.229,
+        "max": 12949.229
+      },
+      "improvement_percent": {
+        "average": 34.512,
+        "median": 34.512,
+        "p95": 34.512
+      }
+    },
+    "stt_warm": {
+      "before_ms": {
+        "average": 1819.345,
+        "median": 1819.345,
+        "p95": 2129.89,
+        "min": 1508.801,
+        "max": 2129.89
+      },
+      "after_ms": {
+        "average": 1218.706,
+        "median": 1218.706,
+        "p95": 1235.168,
+        "min": 1202.245,
+        "max": 1235.168
+      },
+      "improvement_percent": {
+        "average": 33.014,
+        "median": 33.014,
+        "p95": 42.008
+      }
+    },
+    "backend_hotword": {
+      "before_ms": {
+        "average": 8684.745,
+        "median": 33.364,
+        "p95": 25989.262,
+        "min": 31.61,
+        "max": 25989.262
+      },
+      "after_ms": {
+        "average": 42.267,
+        "median": 32.653,
+        "p95": 62.395,
+        "min": 31.752,
+        "max": 62.395
+      },
+      "improvement_percent": {
+        "average": 99.513,
+        "median": 2.131,
+        "p95": 99.76
+      }
+    },
+    "conversation_backend": {
+      "before_ms": {
+        "average": 9082.771,
+        "median": 7545.975,
+        "p95": 26859.412,
+        "min": 24.291,
+        "max": 26859.412
+      },
+      "after_ms": {
+        "average": 6671.279,
+        "median": 142.509,
+        "p95": 24475.202,
+        "min": 25.187,
+        "max": 24475.202
+      },
+      "improvement_percent": {
+        "average": 26.55,
+        "median": 98.111,
+        "p95": 8.877
+      }
+    },
+    "local_action": {
+      "before_ms": {
+        "average": 35.338,
+        "median": 28.277,
+        "p95": 49.79,
+        "min": 27.947,
+        "max": 49.79
+      },
+      "after_ms": {
+        "average": 70.192,
+        "median": 69.408,
+        "p95": 75.058,
+        "min": 66.111,
+        "max": 75.058
+      },
+      "improvement_percent": {
+        "average": -98.63,
+        "median": -145.457,
+        "p95": -50.749
+      }
+    },
+    "n8n_action": {
+      "before_ms": {
+        "average": 150.764,
+        "median": 155.04,
+        "p95": 157.349,
+        "min": 139.904,
+        "max": 157.349
+      },
+      "after_ms": {
+        "average": 336.777,
+        "median": 329.876,
+        "p95": 385.267,
+        "min": 295.189,
+        "max": 385.267
+      },
+      "improvement_percent": {
+        "average": -123.38,
+        "median": -112.768,
+        "p95": -144.849
+      }
+    },
+    "tts_total": {
+      "before_ms": {
+        "average": 15944.316,
+        "median": 15944.316,
+        "p95": 15944.316,
+        "min": 15944.316,
+        "max": 15944.316
+      },
+      "after_ms": {
+        "average": 3507.247,
+        "median": 3546.842,
+        "p95": 3576.206,
+        "min": 3398.694,
+        "max": 3576.206
+      },
+      "improvement_percent": {
+        "average": 78.003,
+        "median": 77.755,
+        "p95": 77.571
+      }
+    },
+    "hotword_stt_backend_total": {
+      "before_ms": {
+        "average": 16488.832,
+        "median": 19805.18,
+        "p95": 27498.063,
+        "min": 2163.254,
+        "max": 27498.063
+      },
+      "after_ms": {
+        "average": 5171.147,
+        "median": 1297.563,
+        "p95": 12980.981,
+        "min": 1234.898,
+        "max": 12980.981
+      },
+      "improvement_percent": {
+        "average": 68.638,
+        "median": 93.448,
+        "p95": 52.793
+      }
+    }
+  },
+  "tts_first_audio": {
+    "provider": "pyttsx3",
+    "samples": 3,
+    "first_audio_ms": {
+      "average": 524.47,
+      "median": 510.023,
+      "p95": 590.335,
+      "min": 473.052,
+      "max": 590.335
+    },
+    "total_ms": {
+      "average": 3507.247,
+      "median": 3546.842,
+      "p95": 3576.206,
+      "min": 3398.694,
+      "max": 3576.206
+    },
+    "first_audio_samples_ms": [
+      473.052,
+      590.335,
+      510.023
+    ],
+    "total_samples_ms": [
+      3546.842,
+      3576.206,
+      3398.694
+    ],
+    "first_audio_observed": true,
+    "success": true
+  },
+  "known_limits": [
+    "Ollama tuvo dos fallbacks/timeout en la batería final; se conservan en los promedios.",
+    "La línea base Edge TTS no produjo primer audio, por lo que no existe percentil antes para ese campo."
+  ]
+}

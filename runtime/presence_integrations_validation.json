@@ -1,0 +1,119 @@
+{
+  "test": "presence_phase5_real_integrations",
+  "workflow": {
+    "main_active": true,
+    "main_nodes": 55,
+    "main_disabled_nodes": 1,
+    "main_webhook_method": "POST",
+    "main_webhook_path": "aester-action",
+    "main_webhook_authentication": "none",
+    "bridge_active": true,
+    "bridge_nodes": 26,
+    "bridge_disabled_nodes": 0,
+    "credential_types_referenced": [
+      "gmailOAuth2",
+      "googleCalendarOAuth2Api",
+      "googleDocsOAuth2Api",
+      "googleDriveOAuth2Api"
+    ],
+    "provider_nodes_continue_on_error": 11,
+    "provider_nodes_total": 11,
+    "duplicate_active_webhook_paths": [],
+    "archived_duplicate_inactive": true,
+    "capability_nodes": {
+      "gmail_limited_read": false,
+      "calendar_list": true,
+      "calendar_create": true,
+      "calendar_delete": true,
+      "docs_create": true,
+      "docs_delete_or_trash": false,
+      "drive_search": true,
+      "drive_delete_or_trash": false
+    }
+  },
+  "live_probes": {
+    "weather": {
+      "http_status": 200,
+      "success": true,
+      "provider": "open-meteo",
+      "provider_payload_present": true,
+      "synthetic_data_used": false
+    },
+    "calendar_today": {
+      "http_status": 200,
+      "success": false,
+      "event_count": 0,
+      "content_logged": false,
+      "error_code": "UPSTREAM_AUTH_OR_PROVIDER_ERROR"
+    },
+    "calendar_tomorrow": {
+      "http_status": 200,
+      "success": false,
+      "event_count": 0,
+      "content_logged": false,
+      "error_code": "UPSTREAM_AUTH_OR_PROVIDER_ERROR"
+    },
+    "drive_safe_search": {
+      "http_status": 200,
+      "success": false,
+      "match_count": 0,
+      "names_logged": false,
+      "error_code": "UPSTREAM_AUTH_OR_PROVIDER_ERROR"
+    },
+    "calendar_create_verify_delete": {
+      "create_http_status": 503,
+      "created": false,
+      "appeared_in_readback": false,
+      "delete_http_status": 0,
+      "deleted_and_absent": false,
+      "cleanup_path": "not_needed",
+      "event_content_logged": false,
+      "create_error_code": "INTEGRATION_NOT_CONFIGURED"
+    },
+    "spotify": {
+      "http_status": 200,
+      "success": true,
+      "opened": true,
+      "action_type": "music_control",
+      "platform": "spotify",
+      "search_performed": true,
+      "api_playback_control": false,
+      "local_media_control": false,
+      "reused_from_previous_live_run": true
+    },
+    "youtube": {
+      "http_status": 200,
+      "success": true,
+      "opened": true,
+      "action_type": "music_control",
+      "platform": "youtube",
+      "search_performed": true,
+      "api_playback_control": false,
+      "local_media_control": false,
+      "reused_from_previous_live_run": true
+    },
+    "gmail_safe_read": {
+      "executed": false,
+      "success": false,
+      "reason": "El workflow activo sólo contiene crear borrador y enviar; no existe nodo de lectura limitada.",
+      "email_sent": false,
+      "content_logged": false
+    },
+    "docs_safe_lifecycle": {
+      "executed": false,
+      "success": false,
+      "reason": "Hay creación real, pero no nodo de eliminar o papelera; no se creó un documento sin limpieza garantizada.",
+      "document_created": false
+    }
+  },
+  "privacy": {
+    "secrets_logged": false,
+    "email_bodies_logged": false,
+    "calendar_event_content_logged": false,
+    "real_email_sent": false
+  },
+  "safe_live_checks_passed": false,
+  "structured_oauth_failure_confirmed": true,
+  "validation_completed_safely": true,
+  "phase_complete": false
+}

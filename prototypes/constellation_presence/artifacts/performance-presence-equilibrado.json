@@ -1,0 +1,52 @@
+{
+  "scope": "compañera Presence completa (render, 15 estados, interacción y movimiento)",
+  "mode": "equilibrado",
+  "states_covered": [
+    "reposo",
+    "atencion",
+    "activacion",
+    "escuchando",
+    "comprendiendo",
+    "pensando",
+    "hablando",
+    "ejecutando",
+    "exito",
+    "error",
+    "confusion",
+    "silenciada",
+    "dormida",
+    "retirada",
+    "emergencia"
+  ],
+  "isolation": "sin backend, frontend, audio, hotword, watchdog ni system tray",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.9",
+  "pyside": "6.11.0",
+  "qt_platform": "offscreen",
+  "duration_seconds": 20.002,
+  "samples": 39,
+  "state_changes": 22,
+  "logical_cpus": 12,
+  "cpu_percent_note": "psutil de proceso: 100% equivale a un CPU lógico completo",
+  "cpu_percent": {
+    "average": 21.231,
+    "p95": 34.4,
+    "maximum": 37.5
+  },
+  "cpu_percent_total_capacity_estimate": {
+    "average": 1.769,
+    "p95": 2.867,
+    "maximum": 3.125
+  },
+  "rss_mib": {
+    "baseline": 47.367,
+    "average": 48.595,
+    "peak": 48.633,
+    "delta_peak": 1.266
+  },
+  "frames_rendered": {
+    "companion": 621
+  },
+  "combined_fps": 31.05,
+  "threads_end": 10
+}

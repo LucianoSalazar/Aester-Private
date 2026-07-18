@@ -1,0 +1,588 @@
+{
+  "metric": "resident_set_size_of_aester_presence_process_only",
+  "method": "psutil.Process(pid).memory_info().rss; excludes child processes, virtual memory, and system usage; every PID is validated by exact aester_presence.py command",
+  "completed": true,
+  "follow_restarts": false,
+  "target_instances": [
+    {
+      "pid": 848,
+      "name": "pythonw.exe",
+      "executable": "C:\\Python311\\pythonw.exe",
+      "command_line": [
+        "C:\\Python311\\pythonw.exe",
+        "D:\\Aester\\Aester_Activo\\aester_presence.py",
+        "--skip-services",
+        "--retire-after",
+        "930"
+      ],
+      "create_time_utc": "2026-07-15T01:04:47.529974+00:00"
+    }
+  ],
+  "restart_count_observed": 0,
+  "host": {
+    "physical_ram_bytes": 16845287424,
+    "physical_ram_mib": 16064.918
+  },
+  "started_at_utc": "2026-07-15T01:04:57.500758+00:00",
+  "finished_at_utc": "2026-07-15T01:19:57.542999+00:00",
+  "duration_requested_seconds": 900.0,
+  "duration_observed_seconds": 900.0,
+  "sample_interval_seconds": 10.0,
+  "sample_count": 91,
+  "rss_mib": {
+    "min": 512.539,
+    "max": 588.953,
+    "average": 555.142,
+    "median": 561.641,
+    "first": 512.539,
+    "last": 568.348
+  },
+  "samples": [
+    {
+      "elapsed_seconds": 0.0,
+      "pid": 848,
+      "rss_mib": 512.539,
+      "rss_percent_of_physical_ram": 3.1904
+    },
+    {
+      "elapsed_seconds": 10.0,
+      "pid": 848,
+      "rss_mib": 513.211,
+      "rss_percent_of_physical_ram": 3.1946
+    },
+    {
+      "elapsed_seconds": 20.0,
+      "pid": 848,
+      "rss_mib": 514.066,
+      "rss_percent_of_physical_ram": 3.1999
+    },
+    {
+      "elapsed_seconds": 30.0,
+      "pid": 848,
+      "rss_mib": 515.125,
+      "rss_percent_of_physical_ram": 3.2065
+    },
+    {
+      "elapsed_seconds": 40.0,
+      "pid": 848,
+      "rss_mib": 516.008,
+      "rss_percent_of_physical_ram": 3.212
+    },
+    {
+      "elapsed_seconds": 50.0,
+      "pid": 848,
+      "rss_mib": 516.816,
+      "rss_percent_of_physical_ram": 3.217
+    },
+    {
+      "elapsed_seconds": 60.0,
+      "pid": 848,
+      "rss_mib": 517.266,
+      "rss_percent_of_physical_ram": 3.2198
+    },
+    {
+      "elapsed_seconds": 70.0,
+      "pid": 848,
+      "rss_mib": 518.059,
+      "rss_percent_of_physical_ram": 3.2248
+    },
+    {
+      "elapsed_seconds": 80.0,
+      "pid": 848,
+      "rss_mib": 519.148,
+      "rss_percent_of_physical_ram": 3.2316
+    },
+    {
+      "elapsed_seconds": 90.0,
+      "pid": 848,
+      "rss_mib": 520.02,
+      "rss_percent_of_physical_ram": 3.237
+    },
+    {
+      "elapsed_seconds": 100.0,
+      "pid": 848,
+      "rss_mib": 520.547,
+      "rss_percent_of_physical_ram": 3.2403
+    },
+    {
+      "elapsed_seconds": 110.0,
+      "pid": 848,
+      "rss_mib": 521.348,
+      "rss_percent_of_physical_ram": 3.2453
+    },
+    {
+      "elapsed_seconds": 120.0,
+      "pid": 848,
+      "rss_mib": 522.059,
+      "rss_percent_of_physical_ram": 3.2497
+    },
+    {
+      "elapsed_seconds": 130.0,
+      "pid": 848,
+      "rss_mib": 522.582,
+      "rss_percent_of_physical_ram": 3.2529
+    },
+    {
+      "elapsed_seconds": 140.0,
+      "pid": 848,
+      "rss_mib": 523.539,
+      "rss_percent_of_physical_ram": 3.2589
+    },
+    {
+      "elapsed_seconds": 150.0,
+      "pid": 848,
+      "rss_mib": 524.234,
+      "rss_percent_of_physical_ram": 3.2632
+    },
+    {
+      "elapsed_seconds": 160.0,
+      "pid": 848,
+      "rss_mib": 524.969,
+      "rss_percent_of_physical_ram": 3.2678
+    },
+    {
+      "elapsed_seconds": 170.0,
+      "pid": 848,
+      "rss_mib": 588.953,
+      "rss_percent_of_physical_ram": 3.6661
+    },
+    {
+      "elapsed_seconds": 180.0,
+      "pid": 848,
+      "rss_mib": 555.68,
+      "rss_percent_of_physical_ram": 3.459
+    },
+    {
+      "elapsed_seconds": 190.0,
+      "pid": 848,
+      "rss_mib": 555.98,
+      "rss_percent_of_physical_ram": 3.4608
+    },
+    {
+      "elapsed_seconds": 200.0,
+      "pid": 848,
+      "rss_mib": 556.23,
+      "rss_percent_of_physical_ram": 3.4624
+    },
+    {
+      "elapsed_seconds": 210.0,
+      "pid": 848,
+      "rss_mib": 556.922,
+      "rss_percent_of_physical_ram": 3.4667
+    },
+    {
+      "elapsed_seconds": 220.0,
+      "pid": 848,
+      "rss_mib": 557.457,
+      "rss_percent_of_physical_ram": 3.47
+    },
+    {
+      "elapsed_seconds": 230.0,
+      "pid": 848,
+      "rss_mib": 557.516,
+      "rss_percent_of_physical_ram": 3.4704
+    },
+    {
+      "elapsed_seconds": 240.0,
+      "pid": 848,
+      "rss_mib": 557.766,
+      "rss_percent_of_physical_ram": 3.4719
+    },
+    {
+      "elapsed_seconds": 250.0,
+      "pid": 848,
+      "rss_mib": 558.691,
+      "rss_percent_of_physical_ram": 3.4777
+    },
+    {
+      "elapsed_seconds": 260.0,
+      "pid": 848,
+      "rss_mib": 559.387,
+      "rss_percent_of_physical_ram": 3.482
+    },
+    {
+      "elapsed_seconds": 270.0,
+      "pid": 848,
+      "rss_mib": 559.965,
+      "rss_percent_of_physical_ram": 3.4856
+    },
+    {
+      "elapsed_seconds": 280.0,
+      "pid": 848,
+      "rss_mib": 560.941,
+      "rss_percent_of_physical_ram": 3.4917
+    },
+    {
+      "elapsed_seconds": 290.0,
+      "pid": 848,
+      "rss_mib": 561.43,
+      "rss_percent_of_physical_ram": 3.4948
+    },
+    {
+      "elapsed_seconds": 300.0,
+      "pid": 848,
+      "rss_mib": 562.367,
+      "rss_percent_of_physical_ram": 3.5006
+    },
+    {
+      "elapsed_seconds": 310.0,
+      "pid": 848,
+      "rss_mib": 563.133,
+      "rss_percent_of_physical_ram": 3.5054
+    },
+    {
+      "elapsed_seconds": 320.0,
+      "pid": 848,
+      "rss_mib": 563.793,
+      "rss_percent_of_physical_ram": 3.5095
+    },
+    {
+      "elapsed_seconds": 330.0,
+      "pid": 848,
+      "rss_mib": 564.809,
+      "rss_percent_of_physical_ram": 3.5158
+    },
+    {
+      "elapsed_seconds": 340.0,
+      "pid": 848,
+      "rss_mib": 565.695,
+      "rss_percent_of_physical_ram": 3.5213
+    },
+    {
+      "elapsed_seconds": 350.016,
+      "pid": 848,
+      "rss_mib": 566.297,
+      "rss_percent_of_physical_ram": 3.5251
+    },
+    {
+      "elapsed_seconds": 360.0,
+      "pid": 848,
+      "rss_mib": 559.121,
+      "rss_percent_of_physical_ram": 3.4804
+    },
+    {
+      "elapsed_seconds": 370.0,
+      "pid": 848,
+      "rss_mib": 559.773,
+      "rss_percent_of_physical_ram": 3.4844
+    },
+    {
+      "elapsed_seconds": 380.0,
+      "pid": 848,
+      "rss_mib": 560.152,
+      "rss_percent_of_physical_ram": 3.4868
+    },
+    {
+      "elapsed_seconds": 390.0,
+      "pid": 848,
+      "rss_mib": 560.387,
+      "rss_percent_of_physical_ram": 3.4883
+    },
+    {
+      "elapsed_seconds": 400.0,
+      "pid": 848,
+      "rss_mib": 560.902,
+      "rss_percent_of_physical_ram": 3.4915
+    },
+    {
+      "elapsed_seconds": 410.0,
+      "pid": 848,
+      "rss_mib": 561.641,
+      "rss_percent_of_physical_ram": 3.4961
+    },
+    {
+      "elapsed_seconds": 420.0,
+      "pid": 848,
+      "rss_mib": 562.469,
+      "rss_percent_of_physical_ram": 3.5012
+    },
+    {
+      "elapsed_seconds": 430.0,
+      "pid": 848,
+      "rss_mib": 563.086,
+      "rss_percent_of_physical_ram": 3.5051
+    },
+    {
+      "elapsed_seconds": 440.0,
+      "pid": 848,
+      "rss_mib": 563.863,
+      "rss_percent_of_physical_ram": 3.5099
+    },
+    {
+      "elapsed_seconds": 450.0,
+      "pid": 848,
+      "rss_mib": 564.469,
+      "rss_percent_of_physical_ram": 3.5137
+    },
+    {
+      "elapsed_seconds": 460.0,
+      "pid": 848,
+      "rss_mib": 564.73,
+      "rss_percent_of_physical_ram": 3.5153
+    },
+    {
+      "elapsed_seconds": 470.0,
+      "pid": 848,
+      "rss_mib": 564.957,
+      "rss_percent_of_physical_ram": 3.5167
+    },
+    {
+      "elapsed_seconds": 480.0,
+      "pid": 848,
+      "rss_mib": 565.73,
+      "rss_percent_of_physical_ram": 3.5215
+    },
+    {
+      "elapsed_seconds": 490.0,
+      "pid": 848,
+      "rss_mib": 566.199,
+      "rss_percent_of_physical_ram": 3.5244
+    },
+    {
+      "elapsed_seconds": 500.0,
+      "pid": 848,
+      "rss_mib": 566.434,
+      "rss_percent_of_physical_ram": 3.5259
+    },
+    {
+      "elapsed_seconds": 510.0,
+      "pid": 848,
+      "rss_mib": 566.812,
+      "rss_percent_of_physical_ram": 3.5283
+    },
+    {
+      "elapsed_seconds": 520.0,
+      "pid": 848,
+      "rss_mib": 559.238,
+      "rss_percent_of_physical_ram": 3.4811
+    },
+    {
+      "elapsed_seconds": 530.0,
+      "pid": 848,
+      "rss_mib": 559.914,
+      "rss_percent_of_physical_ram": 3.4853
+    },
+    {
+      "elapsed_seconds": 540.0,
+      "pid": 848,
+      "rss_mib": 560.445,
+      "rss_percent_of_physical_ram": 3.4886
+    },
+    {
+      "elapsed_seconds": 550.0,
+      "pid": 848,
+      "rss_mib": 560.887,
+      "rss_percent_of_physical_ram": 3.4914
+    },
+    {
+      "elapsed_seconds": 560.0,
+      "pid": 848,
+      "rss_mib": 561.836,
+      "rss_percent_of_physical_ram": 3.4973
+    },
+    {
+      "elapsed_seconds": 570.0,
+      "pid": 848,
+      "rss_mib": 562.535,
+      "rss_percent_of_physical_ram": 3.5016
+    },
+    {
+      "elapsed_seconds": 580.0,
+      "pid": 848,
+      "rss_mib": 563.223,
+      "rss_percent_of_physical_ram": 3.5059
+    },
+    {
+      "elapsed_seconds": 590.0,
+      "pid": 848,
+      "rss_mib": 563.676,
+      "rss_percent_of_physical_ram": 3.5087
+    },
+    {
+      "elapsed_seconds": 600.047,
+      "pid": 848,
+      "rss_mib": 564.465,
+      "rss_percent_of_physical_ram": 3.5136
+    },
+    {
+      "elapsed_seconds": 610.016,
+      "pid": 848,
+      "rss_mib": 565.082,
+      "rss_percent_of_physical_ram": 3.5175
+    },
+    {
+      "elapsed_seconds": 620.0,
+      "pid": 848,
+      "rss_mib": 565.496,
+      "rss_percent_of_physical_ram": 3.5201
+    },
+    {
+      "elapsed_seconds": 630.0,
+      "pid": 848,
+      "rss_mib": 565.863,
+      "rss_percent_of_physical_ram": 3.5224
+    },
+    {
+      "elapsed_seconds": 640.0,
+      "pid": 848,
+      "rss_mib": 566.461,
+      "rss_percent_of_physical_ram": 3.5261
+    },
+    {
+      "elapsed_seconds": 650.0,
+      "pid": 848,
+      "rss_mib": 567.07,
+      "rss_percent_of_physical_ram": 3.5299
+    },
+    {
+      "elapsed_seconds": 660.0,
+      "pid": 848,
+      "rss_mib": 568.125,
+      "rss_percent_of_physical_ram": 3.5364
+    },
+    {
+      "elapsed_seconds": 670.0,
+      "pid": 848,
+      "rss_mib": 568.645,
+      "rss_percent_of_physical_ram": 3.5397
+    },
+    {
+      "elapsed_seconds": 680.047,
+      "pid": 848,
+      "rss_mib": 569.305,
+      "rss_percent_of_physical_ram": 3.5438
+    },
+    {
+      "elapsed_seconds": 690.0,
+      "pid": 848,
+      "rss_mib": 570.316,
+      "rss_percent_of_physical_ram": 3.5501
+    },
+    {
+      "elapsed_seconds": 700.0,
+      "pid": 848,
+      "rss_mib": 571.23,
+      "rss_percent_of_physical_ram": 3.5558
+    },
+    {
+      "elapsed_seconds": 768.969,
+      "pid": 848,
+      "rss_mib": 561.328,
+      "rss_percent_of_physical_ram": 3.4941
+    },
+    {
+      "elapsed_seconds": 769.031,
+      "pid": 848,
+      "rss_mib": 561.328,
+      "rss_percent_of_physical_ram": 3.4941
+    },
+    {
+      "elapsed_seconds": 769.063,
+      "pid": 848,
+      "rss_mib": 561.328,
+      "rss_percent_of_physical_ram": 3.4941
+    },
+    {
+      "elapsed_seconds": 769.094,
+      "pid": 848,
+      "rss_mib": 561.328,
+      "rss_percent_of_physical_ram": 3.4941
+    },
+    {
+      "elapsed_seconds": 769.109,
+      "pid": 848,
+      "rss_mib": 561.328,
+      "rss_percent_of_physical_ram": 3.4941
+    },
+    {
+      "elapsed_seconds": 769.141,
+      "pid": 848,
+      "rss_mib": 561.328,
+      "rss_percent_of_physical_ram": 3.4941
+    },
+    {
+      "elapsed_seconds": 770.0,
+      "pid": 848,
+      "rss_mib": 561.348,
+      "rss_percent_of_physical_ram": 3.4942
+    },
+    {
+      "elapsed_seconds": 780.0,
+      "pid": 848,
+      "rss_mib": 561.742,
+      "rss_percent_of_physical_ram": 3.4967
+    },
+    {
+      "elapsed_seconds": 790.0,
+      "pid": 848,
+      "rss_mib": 562.281,
+      "rss_percent_of_physical_ram": 3.5001
+    },
+    {
+      "elapsed_seconds": 800.0,
+      "pid": 848,
+      "rss_mib": 562.641,
+      "rss_percent_of_physical_ram": 3.5023
+    },
+    {
+      "elapsed_seconds": 810.0,
+      "pid": 848,
+      "rss_mib": 563.621,
+      "rss_percent_of_physical_ram": 3.5084
+    },
+    {
+      "elapsed_seconds": 820.0,
+      "pid": 848,
+      "rss_mib": 564.402,
+      "rss_percent_of_physical_ram": 3.5133
+    },
+    {
+      "elapsed_seconds": 830.0,
+      "pid": 848,
+      "rss_mib": 565.039,
+      "rss_percent_of_physical_ram": 3.5172
+    },
+    {
+      "elapsed_seconds": 840.0,
+      "pid": 848,
+      "rss_mib": 565.613,
+      "rss_percent_of_physical_ram": 3.5208
+    },
+    {
+      "elapsed_seconds": 850.0,
+      "pid": 848,
+      "rss_mib": 566.074,
+      "rss_percent_of_physical_ram": 3.5237
+    },
+    {
+      "elapsed_seconds": 860.0,
+      "pid": 848,
+      "rss_mib": 566.578,
+      "rss_percent_of_physical_ram": 3.5268
+    },
+    {
+      "elapsed_seconds": 870.0,
+      "pid": 848,
+      "rss_mib": 567.297,
+      "rss_percent_of_physical_ram": 3.5313
+    },
+    {
+      "elapsed_seconds": 880.0,
+      "pid": 848,
+      "rss_mib": 567.691,
+      "rss_percent_of_physical_ram": 3.5337
+    },
+    {
+      "elapsed_seconds": 890.0,
+      "pid": 848,
+      "rss_mib": 568.215,
+      "rss_percent_of_physical_ram": 3.537
+    },
+    {
+      "elapsed_seconds": 900.0,
+      "pid": 848,
+      "rss_mib": 568.348,
+      "rss_percent_of_physical_ram": 3.5378
+    }
+  ]
+}

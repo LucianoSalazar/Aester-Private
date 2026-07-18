@@ -1,0 +1,8 @@
+﻿AESTER Telegram Runtime + Web Search Fix backup
+Timestamp: 20260703-212051
+SQLite backup: D:\Aester\Aester_Activo\docs\n8n-backups\database-before-telegram-websearch-fix-20260703-212051.sqlite
+Integrity: ok
+Exports:
+- Aester Main Orchestrator - BEFORE TELEGRAM WEBSEARCH FIX - 20260703-212051.json
+- Aester Web Search - BEFORE TELEGRAM WEBSEARCH FIX - 20260703-212051.json
+Scope: n8n runtime/workflows and docs only unless backend diagnosis requires surgical fix.

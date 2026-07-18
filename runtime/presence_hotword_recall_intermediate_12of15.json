@@ -1,0 +1,163 @@
+{
+  "test": "presence_hotword_live_recall",
+  "completed_at_utc": "2026-07-15T21:17:05.194769+00:00",
+  "audio_local_only": true,
+  "audio_persisted": false,
+  "provider_at_start": "openwakeword",
+  "provider_at_end": "openwakeword",
+  "threshold": 0.9,
+  "baseline_documented": {
+    "detected": 3,
+    "attempts": 5,
+    "recall": 0.6
+  },
+  "method": {
+    "legacy_corpus_repeat_attempts": 5,
+    "additional_normal_use_attempts": 10,
+    "window_seconds_per_attempt": 5
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "group": "legacy_corpus_repeat",
+      "condition": "Corpus histórico 1/5: reproduce la misma condición del intento original 1",
+      "detected": false,
+      "latency_ms": null,
+      "score": null,
+      "provider": "openwakeword"
+    },
+    {
+      "attempt": 2,
+      "group": "legacy_corpus_repeat",
+      "condition": "Corpus histórico 2/5: reproduce la misma condición del intento original 2",
+      "detected": false,
+      "latency_ms": null,
+      "score": null,
+      "provider": "openwakeword"
+    },
+    {
+      "attempt": 3,
+      "group": "legacy_corpus_repeat",
+      "condition": "Corpus histórico 3/5: reproduce la misma condición del intento original 3",
+      "detected": true,
+      "latency_ms": 2031.0,
+      "score": 0.9119976162910461,
+      "provider": "openwakeword"
+    },
+    {
+      "attempt": 4,
+      "group": "legacy_corpus_repeat",
+      "condition": "Corpus histórico 4/5: reproduce la misma condición del intento original 4",
+      "detected": true,
+      "latency_ms": 266.0,
+      "score": 0.9978806376457214,
+      "provider": "openwakeword"
+    },
+    {
+      "attempt": 5,
+      "group": "legacy_corpus_repeat",
+      "condition": "Corpus histórico 5/5: reproduce la misma condición del intento original 5",
+      "detected": true,
+      "latency_ms": 1531.0,
+      "score": 0.9998006820678711,
+      "provider": "openwakeword"
+    },
+    {
+      "attempt": 6,
+      "group": "additional_normal_use",
+      "condition": "Uso normal: sentado, voz natural, ~60 cm del micrófono",
+      "detected": true,
+      "latency_ms": 1562.0,
+      "score": 0.9987019896507263,
+      "provider": "openwakeword"
+    },
+    {
+      "attempt": 7,
+      "group": "additional_normal_use",
+      "condition": "Uso normal: pronunciación algo más rápida",
+      "detected": true,
+      "latency_ms": 1344.0,
+      "score": 0.9140552878379822,
+      "provider": "openwakeword"
+    },
+    {
+      "attempt": 8,
+      "group": "additional_normal_use",
+      "condition": "Uso normal: pronunciación algo más lenta",
+      "detected": true,
+      "latency_ms": 1422.0,
+      "score": 0.9647750854492188,
+      "provider": "openwakeword"
+    },
+    {
+      "attempt": 9,
+      "group": "additional_normal_use",
+      "condition": "Uso normal: tono más bajo",
+      "detected": true,
+      "latency_ms": 1921.0,
+      "score": 0.9393934011459351,
+      "provider": "openwakeword"
+    },
+    {
+      "attempt": 10,
+      "group": "additional_normal_use",
+      "condition": "Uso normal: tono más alto",
+      "detected": true,
+      "latency_ms": 312.0,
+      "score": 0.9987574815750122,
+      "provider": "openwakeword"
+    },
+    {
+      "attempt": 11,
+      "group": "additional_normal_use",
+      "condition": "Uso normal: ~1,2 m del micrófono",
+      "detected": true,
+      "latency_ms": 1265.0,
+      "score": 0.9997074604034424,
+      "provider": "openwakeword"
+    },
+    {
+      "attempt": 12,
+      "group": "additional_normal_use",
+      "condition": "Uso normal: mirando levemente hacia un lado",
+      "detected": true,
+      "latency_ms": 625.0,
+      "score": 0.9987561702728271,
+      "provider": "openwakeword"
+    },
+    {
+      "attempt": 13,
+      "group": "additional_normal_use",
+      "condition": "Uso normal: después de una pausa breve",
+      "detected": true,
+      "latency_ms": 1406.0,
+      "score": 0.9922330379486084,
+      "provider": "openwakeword"
+    },
+    {
+      "attempt": 14,
+      "group": "additional_normal_use",
+      "condition": "Uso normal: con el ruido habitual de la habitación",
+      "detected": true,
+      "latency_ms": 297.0,
+      "score": 0.9998327493667603,
+      "provider": "openwakeword"
+    },
+    {
+      "attempt": 15,
+      "group": "additional_normal_use",
+      "condition": "Uso normal: pronunciación espontánea, no ensayada",
+      "detected": false,
+      "latency_ms": null,
+      "score": null,
+      "provider": "openwakeword"
+    }
+  ],
+  "after": {
+    "detected": 12,
+    "attempts": 15,
+    "recall": 0.8,
+    "legacy_repeat_recall": 0.6,
+    "additional_recall": 0.9
+  }
+}

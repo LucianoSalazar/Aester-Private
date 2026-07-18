@@ -1,0 +1,53 @@
+{
+  "scope": "laboratorio completo + compañera",
+  "mode": "completo",
+  "states_covered": [
+    "reposo",
+    "atencion",
+    "activacion",
+    "escuchando",
+    "comprendiendo",
+    "pensando",
+    "hablando",
+    "ejecutando",
+    "exito",
+    "error",
+    "confusion",
+    "silenciada",
+    "dormida",
+    "retirada",
+    "emergencia"
+  ],
+  "isolation": "sin backend, frontend, audio, hotword, watchdog ni system tray",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.9",
+  "pyside": "6.11.0",
+  "qt_platform": "offscreen",
+  "duration_seconds": 20.021,
+  "samples": 40,
+  "state_changes": 22,
+  "logical_cpus": 12,
+  "cpu_percent_note": "psutil de proceso: 100% equivale a un CPU lógico completo",
+  "cpu_percent": {
+    "average": 92.907,
+    "p95": 106.5,
+    "maximum": 130.2
+  },
+  "cpu_percent_total_capacity_estimate": {
+    "average": 7.742,
+    "p95": 8.875,
+    "maximum": 10.85
+  },
+  "rss_mib": {
+    "baseline": 55.418,
+    "average": 56.621,
+    "peak": 56.672,
+    "delta_peak": 1.254
+  },
+  "frames_rendered": {
+    "central": 509,
+    "companion": 486
+  },
+  "combined_fps": 49.7,
+  "threads_end": 11
+}

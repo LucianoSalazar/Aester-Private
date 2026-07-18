@@ -1,0 +1,19 @@
+{
+  "tools": {
+    "calculate": {
+      "count": 3,
+      "success": 3,
+      "last_used": "2026-06-14T03:56:44.735532+00:00"
+    },
+    "open_youtube": {
+      "count": 1,
+      "success": 1,
+      "last_used": "2026-06-13T22:31:47.629383+00:00"
+    },
+    "play_spotify": {
+      "count": 1,
+      "success": 1,
+      "last_used": "2026-06-13T22:32:26.969205+00:00"
+    }
+  }
+}

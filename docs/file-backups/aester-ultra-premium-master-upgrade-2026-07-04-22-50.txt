@@ -1,0 +1,55 @@
+# AESTER ULTRA PREMIUM MASTER UPGRADE MANIFEST
+
+Fecha y Hora: 2026-07-04T22:50:00-04:00
+
+## Archivos que se planea tocar
+- index.html
+- style.css
+- src/main.js
+- src/config/theme.js
+- src/components/chat.js
+- src/components/ui-settings.js (Configuración)
+- src/components/nucleus-toggle.js (Para eliminar o fusionar Núcleo)
+- src/components/controls.js (Si maneja atajos, botones rápidos)
+- server/routes/chat.js / server/aester/core.js (Verificar estados del sistema y música/clima)
+- Otras rutas y scripts según el diagnóstico.
+
+## Archivos prohibidos
+- Credenciales (.env, config con tokens, supabase)
+- Finance y Web Search internals.
+- flujos de n8n o triggers.
+- Archivos fuera de los requisitos visuales, de configuración y de memoria (A menos que se deba hacer un puente).
+
+## Estado Inicial
+- Interfaz actual basada en index.html y Vanilla JS (Vite).
+- Backend node (localhost:9999).
+- Hay un panel de Núcleo.
+- Hay un panel de Sistema.
+- El panel de configuración no es completamente funcional.
+- Hay un bloque de "Acceso directo" y barra de micrófono que molestan visualmente.
+- Modo oscuro parpadea.
+
+## Hipótesis de Cambios
+- UI: El CSS (`style.css` / `index.html`) requiere refactor visual, simplificación de layout. Mover "Escuchando" a un badge pequeño.
+- Sistema y Núcleo: Los paneles en `index.html` deben ser actualizados a componentes más discretos y estéticos. "Núcleo" se renombrará a "Memoria" y se ocultará de ser una sección prominente en favor de una vista más integrada.
+- Configuración: Crear o expandir `ui-settings.js` para persistir configuración en `localStorage` o en backend.
+- Clima y Spotify: Integrar widgets o paneles ligeros. Spotify se puede manejar como un estado pasivo si no hay endpoint activo, y clima se puede consultar vía `fetch` a API abierta o endpoint de Aester.
+- Animaciones: Reducir box-shadow, backdrops excesivos en modo oscuro y claro.
+
+## Plan por fases
+1. Diagnóstico global (Análisis de index.html, style.css, y componentes).
+2. Refinamiento visual modo claro (Ultra Premium).
+3. Eliminación de ruido visual ("Núcleo", "Acceso directo", micrófono).
+4. Rediseño del Chat (Burbujas, input delgado).
+5. Funcionalidad de Panel "Sistema".
+6. Funcionalidad de Panel "Configuración" con persistencia.
+7. Widgets de Clima y Spotify.
+8. Pruebas y validación.
+
+## Riesgos
+- Parpadeo introducido al mover clases.
+- Rotura de event listeners si se borran IDs del DOM usados por scripts.
+- Problemas de sincronización con backend al alterar el panel "Sistema" o "Config".
+
+## Rollback
+- Backups individuales de todos los archivos .js y .html/.css antes de sobreescribir.

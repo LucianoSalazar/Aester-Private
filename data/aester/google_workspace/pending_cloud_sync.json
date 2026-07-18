@@ -1,0 +1,112 @@
+{
+  "items": [
+    {
+      "id": "fa88e008-411c-4168-a6d7-8f85b2caf551",
+      "type": "structure",
+      "localPath": "",
+      "target": "drive",
+      "status": "pending",
+      "createdAt": "2026-07-03T18:16:02.137Z",
+      "updatedAt": "2026-07-03T18:16:02.137Z",
+      "lastError": "fetch failed",
+      "payload": {
+        "operation": "ensure_structure"
+      }
+    },
+    {
+      "id": "8b5c2eb5-2d79-4209-b6fc-547d2ce138f0",
+      "type": "memory",
+      "localPath": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\01_Memory\\2026-07-03-Drive-mi-prioridad-es-arreglar-la-interfaz-Desktop-6b90b258.md",
+      "target": "drive",
+      "status": "pending",
+      "createdAt": "2026-07-03T18:16:02.141Z",
+      "updatedAt": "2026-07-03T18:16:02.141Z",
+      "lastError": "fetch failed",
+      "payload": {
+        "entry": {
+          "id": "6b90b258-a044-419a-891d-e3e97f49f178",
+          "title": "Drive: mi prioridad es arreglar la interfaz Desktop",
+          "type": "memory",
+          "driveFileId": "",
+          "url": "",
+          "path": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\01_Memory\\2026-07-03-Drive-mi-prioridad-es-arreglar-la-interfaz-Desktop-6b90b258.md",
+          "tags": [
+            "prioridad",
+            "arreglar",
+            "interfaz",
+            "desktop"
+          ],
+          "summary": "mi prioridad es arreglar la interfaz Desktop",
+          "createdAt": "2026-07-03T18:16:02.068Z",
+          "updatedAt": "2026-07-03T18:16:02.068Z",
+          "source": "telegram",
+          "owner": "Luciano",
+          "sync": {
+            "provider": "google_drive",
+            "state": "local_mirror_pending_n8n_sync"
+          }
+        },
+        "folder": "01_Memory"
+      }
+    },
+    {
+      "id": "28b42a17-54d8-4408-bcd4-072140d33fcf",
+      "type": "gmail",
+      "localPath": "",
+      "target": "gmail",
+      "status": "pending",
+      "createdAt": "2026-07-03T18:48:39.447Z",
+      "updatedAt": "2026-07-03T18:48:39.447Z",
+      "lastError": "Gmail no devolvio draftId desde n8n",
+      "payload": {
+        "to": "salazar.lucianodavid@gmail.com",
+        "subject": "Sobre Correo Salazar.lucianodavid@ .com Asunto Prueba Credencial Y Mensaje",
+        "message": "correo salazar.lucianodavid@ .com asunto Prueba Credencial y mensaje Verificar fallback pendiente",
+        "pendingId": ""
+      }
+    },
+    {
+      "id": "cee57ff4-0035-4bd9-82f0-5bc808fe4ec0",
+      "type": "gmail",
+      "localPath": "",
+      "target": "gmail",
+      "status": "pending",
+      "createdAt": "2026-07-04T01:09:45.780Z",
+      "updatedAt": "2026-07-04T01:09:45.780Z",
+      "lastError": "Gmail no devolvio draftId desde n8n",
+      "payload": {
+        "to": "prueba@correo.com",
+        "subject": "Sobre Prueba Segura De",
+        "message": "prueba segura de",
+        "pendingId": ""
+      }
+    },
+    {
+      "id": "0ad0c198-c299-4641-a992-ee23f7799095",
+      "type": "structure",
+      "localPath": "",
+      "target": "drive",
+      "status": "pending",
+      "createdAt": "2026-07-11T21:55:38.485Z",
+      "updatedAt": "2026-07-11T21:55:38.485Z",
+      "lastError": "No se pudo crear carpeta Drive: Aester Knowledge Center",
+      "payload": {
+        "operation": "ensure_structure"
+      }
+    },
+    {
+      "id": "9f7e070b-df25-468d-994f-9ee0f6fa71ec",
+      "type": "doc",
+      "localPath": "D:\\Aester\\Aester_Activo\\data\\aester\\google_workspace\\Aester Knowledge Center\\05_Generated_Docs\\2026-07-11-Documento-Aester---Documento-De-Google-Llamado-Prueba-Final-Y---2026-07-11-dc7025d8.md",
+      "target": "docs",
+      "status": "pending",
+      "createdAt": "2026-07-11T21:55:38.492Z",
+      "updatedAt": "2026-07-11T21:55:38.492Z",
+      "lastError": "No se pudo crear carpeta Drive: Aester Knowledge Center",
+      "payload": {
+        "title": "Documento Aester - Documento De Google Llamado Prueba Final Y : - 2026-07-11",
+        "folder": "05_Generated_Docs"
+      }
+    }
+  ]
+}

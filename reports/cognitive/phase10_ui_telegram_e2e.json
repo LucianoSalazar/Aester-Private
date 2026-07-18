@@ -1,0 +1,62 @@
+{
+  "phase": 10,
+  "timestamp": "2026-07-16T22:37:30.995Z",
+  "passed": true,
+  "credentials_redacted": true,
+  "ui": {
+    "real_url": "http://127.0.0.1:8001/",
+    "backend_url": "http://127.0.0.1:9999/",
+    "identity_advice_no_maximo": true,
+    "temporary_sequence": {
+      "project": "Proyecto Luna",
+      "initial_source": "Valentina",
+      "updated_source": "Fernanda",
+      "deadline": "martes 12:00",
+      "immediate_recall": true,
+      "recall_after_unrelated_turn": true,
+      "old_value_retired": true,
+      "new_conversation_absent": true
+    },
+    "isolation": {
+      "session_a_project": "Proyecto Mar",
+      "session_b_project": "Proyecto Bosque",
+      "a_could_not_read_b": true,
+      "b_could_not_read_a": true,
+      "a_rendered_b_events": false,
+      "b_rendered_a_events": false
+    },
+    "persistent_lifecycle": {
+      "project": "Proyecto Cedro",
+      "source": "Daniela",
+      "deadline": "viernes 17:00",
+      "survived_backend_restart": true,
+      "forget_confirmed": true,
+      "absent_after_second_restart": true
+    }
+  },
+  "sse_repair": {
+    "defect_observed_before_fix": "A global SSE reply from one tab was rendered in the other tab.",
+    "server_events_include_exact_context": true,
+    "frontend_rejects_context_mismatch": true,
+    "real_two_tab_retest_passed": true
+  },
+  "telegram": {
+    "transport": "authenticated local Telegram webhook -> secure gateway -> backend -> n8n Telegram delivery",
+    "project": "Proyecto Telegram MRO39ZNA",
+    "deliveries_attempted": 7,
+    "deliveries_succeeded": 7,
+    "identity_verified": true,
+    "identity_has_no_maximo": true,
+    "advice_has_no_maximo": true,
+    "write_recalled_all_facts": true,
+    "updated_source": "Teresa",
+    "old_source_retired": true,
+    "stable_session_and_conversation_from_chat_id": true,
+    "forget_verified_absent": true
+  },
+  "operational_notes": [
+    "A first Telegram attempt returned BACKEND_UNAVAILABLE while Presence had no listener on 9999; it was not reported as delivered.",
+    "A free-form UI query triggered a model timeout and Presence recovery; deterministic memory routes remained correct.",
+    "No secret, Telegram user id, chat id or token is stored in this report."
+  ]
+}

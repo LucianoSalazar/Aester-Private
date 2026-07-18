@@ -1,0 +1,28 @@
+{
+  "test": "presence_controls_and_retire_real_process",
+  "completed_at": "2026-07-14T04:28:50.812464+00:00",
+  "task_name": "Aester Presence",
+  "checks": {
+    "ctrl_alt_a_registered": true,
+    "ctrl_alt_m_registered": true,
+    "shutting_down_observed": true,
+    "exit_observed": true,
+    "scheduled_task_enabled": true,
+    "scheduled_task_xml_unchanged": true,
+    "first_retire": true,
+    "manual_reopen_then_retire": true
+  },
+  "first_run": {
+    "exit_code": 0,
+    "remaining_presence_pids": [],
+    "stderr": "",
+    "passed": true
+  },
+  "second_run": {
+    "exit_code": 0,
+    "remaining_presence_pids": [],
+    "stderr": "",
+    "passed": true
+  },
+  "passed": true
+}

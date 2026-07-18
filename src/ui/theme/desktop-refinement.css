@@ -1,0 +1,826 @@
+
+/* ╔═══════════════════════════════════════════════════════════════════╗
+   ║  FASE 2 — DESKTOP REFINEMENT: identidad, panel custom, responsive ║
+   ║  Puramente aditivo. No sobreescribe bloques anteriores.           ║
+   ╚═══════════════════════════════════════════════════════════════════╝ */
+
+/* ═══════════════════════════════════════════════════════════
+   1. VARIABLES DESKTOP + LAYOUT TOKENS
+═══════════════════════════════════════════════════════════ */
+:root {
+  --dt-topbar-h:    56px;
+  --dt-sidebar-w:   220px;
+  --dt-chat-w:      clamp(280px, 26vw, 380px);
+  --dt-bento-w:     clamp(220px, 22vw, 300px);
+  --dt-orb-normal:  clamp(300px, 38vh, 480px);
+  --dt-orb-compact: clamp(200px, 28vh, 340px);
+  --dt-orb-large:   clamp(380px, 50vh, 560px);
+  --dt-gap:         clamp(10px, 1.2vw, 20px);
+  --dt-radius:      20px;
+  --dt-radius-sm:   12px;
+  --dt-panel-pad:   clamp(12px, 1.5vw, 24px);
+  /* Sombras premium mejoradas */
+  --dt-shadow-panel:
+    0 24px 64px rgba(0,0,0,0.52),
+    0 0 0 1px rgba(255,255,255,0.035),
+    inset 0 1px 0 rgba(255,255,255,0.055);
+  --dt-shadow-float:
+    0 8px 32px rgba(0,0,0,0.45),
+    0 0 0 1px rgba(245,158,11,0.12),
+    inset 0 1px 0 rgba(253,230,138,0.06);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   2. LAYOUT DESKTOP RESPONSIVO — clamp() en todo
+═══════════════════════════════════════════════════════════ */
+
+/* Body: no scroll, altura fija, layout de escritorio */
+body {
+  overflow: hidden !important;
+  height: 100dvh !important;
+  min-height: 600px;
+}
+
+/* Canvas circular y audio-wave bien posicionados */
+.circular-visualizer {
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+/* Interface container: centrado verticalmente, respeta topbar */
+.interface-container {
+  position: fixed !important;
+  top: var(--dt-topbar-h) !important;
+  left: clamp(0px, var(--dt-sidebar-w), 220px) !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding: clamp(8px, 2vh, 24px) clamp(8px, 2vw, 24px) clamp(60px, 8vh, 100px) !important;
+  overflow: hidden !important;
+  gap: 0 !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+}
+
+/* Avatar presence (orbe) — responsive y proporcional */
+.avatar-presence {
+  position: relative !important;
+  width: var(--dt-orb-normal) !important;
+  height: var(--dt-orb-normal) !important;
+  max-width: min(90vw, 90vh - var(--dt-topbar-h) - 120px) !important;
+  max-height: min(90vw, 90vh - var(--dt-topbar-h) - 120px) !important;
+  margin: 0 auto !important;
+  flex-shrink: 0 !important;
+  pointer-events: auto !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+/* Orb size variants */
+body.orb-compact .avatar-presence {
+  width: var(--dt-orb-compact) !important;
+  height: var(--dt-orb-compact) !important;
+}
+body.orb-large .avatar-presence {
+  width: var(--dt-orb-large) !important;
+  height: var(--dt-orb-large) !important;
+}
+
+/* Data panels: posición y tamaño adaptativo */
+.data-panel.system-status {
+  top: clamp(62px, var(--dt-topbar-h) + 8px, 72px) !important;
+  left: clamp(12px, 1.5vw, 32px) !important;
+  width: clamp(160px, 14vw, 230px) !important;
+  max-height: calc(100dvh - var(--dt-topbar-h) - 120px) !important;
+  overflow: hidden !important;
+  border-radius: var(--dt-radius-sm) !important;
+  box-shadow: var(--dt-shadow-panel) !important;
+}
+
+/* Bento grid: esquina derecha, adaptativo */
+.aester-bento-grid {
+  position: fixed !important;
+  top: clamp(62px, var(--dt-topbar-h) + 8px, 72px) !important;
+  right: clamp(8px, 1.2vw, 20px) !important;
+  width: var(--dt-bento-w) !important;
+  max-height: calc(100dvh - var(--dt-topbar-h) - 20px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  gap: clamp(6px, 0.8vw, 12px) !important;
+  scrollbar-width: none !important;
+  z-index: 20 !important;
+}
+.aester-bento-grid::-webkit-scrollbar { display: none; }
+
+.aester-bento-card {
+  border-radius: var(--dt-radius-sm) !important;
+  padding: clamp(10px, 1.2vw, 16px) !important;
+  box-shadow: var(--dt-shadow-panel) !important;
+}
+
+/* Chat panel: ancho adaptativo, posición */
+.terminal-panel.chat-panel {
+  width: var(--dt-chat-w) !important;
+  min-width: 240px !important;
+  max-height: clamp(300px, 55vh, 600px) !important;
+  border-radius: var(--dt-radius) !important;
+  box-shadow: var(--dt-shadow-panel) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   3. IDENTIDAD AESTER PREMIUM — Wordmark sobre el orbe
+═══════════════════════════════════════════════════════════ */
+
+.aester-identity-plate {
+  text-align: center;
+  margin-bottom: clamp(4px, 1vh, 12px);
+  pointer-events: none;
+  user-select: none;
+  z-index: 6;
+  position: relative;
+}
+
+.aester-identity-wordmark {
+  font-family: 'Sora', 'Segoe UI', sans-serif;
+  font-size: clamp(1.2rem, 2.6vw, 2.0rem);
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--gold-text, #fde68a);
+  text-shadow:
+    0 0 30px rgba(245, 158, 11, 0.55),
+    0 0 60px rgba(245, 158, 11, 0.20),
+    0 2px 4px rgba(0,0,0,0.60);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.aester-identity-A {
+  color: var(--gold-pri, #f59e0b);
+  font-size: 1.2em;
+  display: inline-block;
+  animation: identityPulse 4s ease-in-out infinite;
+}
+
+@keyframes identityPulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(245,158,11,0.60); }
+  50%       { text-shadow: 0 0 40px rgba(245,158,11,1.0), 0 0 80px rgba(245,158,11,0.40); }
+}
+
+.aester-identity-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(0.55rem, 0.8vw, 0.70rem);
+  color: rgba(245, 158, 11, 0.45);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.aester-identity-divider {
+  width: clamp(40px, 6vw, 80px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245,158,11,0.50), transparent);
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   4. TOPBAR PREMIUM — Botón de personalización
+═══════════════════════════════════════════════════════════ */
+
+.aester-topbar {
+  height: var(--dt-topbar-h) !important;
+  padding: 0 clamp(12px, 1.5vw, 24px) !important;
+}
+
+/* Nombre del sistema en topbar más premium */
+.aester-topbar-name {
+  font-size: clamp(0.95rem, 1.4vw, 1.22rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 60%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.aester-topbar-tagline {
+  font-size: clamp(0.60rem, 0.75vw, 0.76rem) !important;
+  letter-spacing: 0.15em !important;
+  color: rgba(245, 158, 11, 0.45) !important;
+  text-transform: uppercase !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Botón de personalización visual en topbar */
+.aester-customize-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  background: rgba(35, 24, 4, 0.60);
+  color: rgba(245, 158, 11, 0.80);
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.70rem;
+  letter-spacing: 0.10em;
+  transition: all 220ms ease;
+  backdrop-filter: blur(8px);
+  flex-shrink: 0;
+  margin-left: clamp(6px, 1vw, 16px);
+}
+.aester-customize-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.aester-customize-btn:hover {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #f59e0b;
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.22);
+  transform: translateY(-1px);
+}
+.aester-customize-btn:active { transform: translateY(0); }
+.aester-customize-btn.is-open {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(245, 158, 11, 0.60);
+  color: #f59e0b;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.28);
+}
+.aester-customize-label {
+  display: inline;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   5. PANEL DE PERSONALIZACIÓN VISUAL (AVP)
+═══════════════════════════════════════════════════════════ */
+
+.aester-visual-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  visibility: hidden;
+}
+.aester-visual-panel.is-open {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* Overlay semi-transparente */
+.avp-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 3, 0, 0.55);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.aester-visual-panel.is-open .avp-overlay {
+  opacity: 1;
+}
+
+/* Drawer deslizante desde la derecha */
+.avp-drawer {
+  position: absolute;
+  top: var(--dt-topbar-h, 56px);
+  right: 0;
+  bottom: 0;
+  width: clamp(280px, 28vw, 360px);
+  background:
+    linear-gradient(180deg, rgba(18, 11, 2, 0.98) 0%, rgba(10, 6, 0, 0.98) 100%);
+  border-left: 1px solid rgba(245, 158, 11, 0.20);
+  box-shadow: -8px 0 40px rgba(0,0,0,0.60), 0 0 0 1px rgba(245,158,11,0.05);
+  transform: translateX(100%);
+  transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245,158,11,0.25) transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.aester-visual-panel.is-open .avp-drawer {
+  transform: translateX(0);
+}
+
+/* Header del panel */
+.avp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.14);
+  position: sticky;
+  top: 0;
+  background: rgba(18, 11, 2, 0.98);
+  z-index: 2;
+  backdrop-filter: blur(8px);
+}
+
+.avp-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--gold-text, #fde68a);
+  letter-spacing: 0.04em;
+}
+.avp-header-title svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gold-pri, #f59e0b);
+}
+
+.avp-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  background: rgba(245, 158, 11, 0.10);
+  color: rgba(245, 158, 11, 0.70);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 200ms ease;
+}
+.avp-close svg { width: 14px; height: 14px; }
+.avp-close:hover {
+  background: rgba(255, 60, 48, 0.20);
+  border-color: rgba(255, 60, 48, 0.40);
+  color: #ff3c30;
+}
+
+/* Secciones */
+.avp-section {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.08);
+}
+
+.avp-section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: rgba(245, 158, 11, 0.50);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* Grid de colores */
+.avp-color-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.avp-color-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(20, 14, 2, 0.60);
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+.avp-color-swatch:hover {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(35, 24, 4, 0.80);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.40);
+}
+.avp-color-swatch.is-selected {
+  border-color: rgba(245, 158, 11, 0.60) !important;
+  background: rgba(35, 24, 4, 0.90) !important;
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.25), inset 0 0 8px rgba(245, 158, 11, 0.08) !important;
+}
+.avp-color-swatch.is-selected .avp-swatch-dot {
+  box-shadow: 0 0 12px currentColor;
+  transform: scale(1.15);
+}
+
+.avp-swatch-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.40);
+}
+
+.avp-swatch-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.60rem;
+  color: rgba(253, 230, 138, 0.55);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+.avp-color-swatch.is-selected .avp-swatch-name {
+  color: var(--gold-text, #fde68a);
+}
+
+/* Grupo de botones opt (tamaño, intensidad, fondo) */
+.avp-btn-group {
+  display: flex;
+  gap: 6px;
+}
+
+.avp-opt-btn {
+  flex: 1;
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(20, 14, 2, 0.60);
+  color: rgba(253, 230, 138, 0.45);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 200ms ease;
+  text-align: center;
+}
+.avp-opt-btn:hover {
+  border-color: rgba(245, 158, 11, 0.30);
+  color: rgba(253, 230, 138, 0.75);
+  background: rgba(35, 24, 4, 0.70);
+}
+.avp-opt-btn.is-selected {
+  border-color: rgba(245, 158, 11, 0.55) !important;
+  background: rgba(245, 158, 11, 0.16) !important;
+  color: var(--gold-text, #fde68a) !important;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.18) !important;
+}
+
+/* Toggles de efectos */
+.avp-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.avp-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+.avp-toggle input { display: none; }
+
+.avp-toggle-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: rgba(253, 230, 138, 0.60);
+  letter-spacing: 0.06em;
+}
+
+.avp-toggle-track {
+  position: relative;
+  width: 38px;
+  height: 20px;
+  border-radius: 10px;
+  background: rgba(20, 14, 2, 0.80);
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  transition: background 250ms ease, border-color 250ms ease;
+}
+.avp-toggle input:checked + .avp-toggle-track {
+  background: rgba(245, 158, 11, 0.25);
+  border-color: rgba(245, 158, 11, 0.60);
+}
+
+.avp-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.40);
+  transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1), background 250ms ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.40);
+}
+.avp-toggle input:checked ~ .avp-toggle-track .avp-toggle-thumb,
+.avp-toggle input:checked + .avp-toggle-track .avp-toggle-thumb {
+  transform: translateX(18px);
+  background: var(--gold-pri, #f59e0b);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.55);
+}
+
+/* Footer del panel */
+.avp-footer {
+  padding: 16px 20px;
+  margin-top: auto;
+}
+
+.avp-reset-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.20);
+  background: transparent;
+  color: rgba(245, 158, 11, 0.45);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 220ms ease;
+}
+.avp-reset-btn:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: var(--gold-pri, #f59e0b);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   6. PALETAS DE COLOR POR TEMA — data-orb-color en body
+═══════════════════════════════════════════════════════════ */
+
+/* Gold (default — ya definido arriba) */
+body[data-orb-color="gold"] { /* gold is default */ }
+
+body[data-orb-color="cyan"] {
+  --gold-pri:         #00d4ff;
+  --gold-pri-dim:     #005f77;
+  --gold-text:        #7aeeff;
+  --gold-glass-border: rgba(0, 212, 255, 0.22);
+  --gold-glow:        rgba(0, 212, 255, 0.30);
+}
+body[data-orb-color="violet"] {
+  --gold-pri:         #a855f7;
+  --gold-pri-dim:     #5b21b6;
+  --gold-text:        #c084fc;
+  --gold-glass-border: rgba(168, 85, 247, 0.22);
+  --gold-glow:        rgba(168, 85, 247, 0.30);
+}
+body[data-orb-color="green"] {
+  --gold-pri:         #00ff88;
+  --gold-pri-dim:     #006633;
+  --gold-text:        #7affcc;
+  --gold-glass-border: rgba(0, 255, 136, 0.22);
+  --gold-glow:        rgba(0, 255, 136, 0.30);
+}
+body[data-orb-color="red"] {
+  --gold-pri:         #ff3b30;
+  --gold-pri-dim:     #7a1a15;
+  --gold-text:        #ffaaaa;
+  --gold-glass-border: rgba(255, 59, 48, 0.22);
+  --gold-glow:        rgba(255, 59, 48, 0.30);
+}
+body[data-orb-color="white"] {
+  --gold-pri:         #e2e8f0;
+  --gold-pri-dim:     #64748b;
+  --gold-text:        #cbd5e1;
+  --gold-glass-border: rgba(226, 232, 240, 0.22);
+  --gold-glow:        rgba(226, 232, 240, 0.30);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   7. INTENSIDAD DEL GLOW — data-orb-glow en body
+═══════════════════════════════════════════════════════════ */
+
+body[data-orb-glow="soft"] .aester-orb-iframe {
+  filter: drop-shadow(0 0 10px var(--gold-glow, rgba(245,158,11,0.20))) !important;
+}
+body[data-orb-glow="normal"] .aester-orb-iframe {
+  filter: drop-shadow(0 0 24px var(--gold-glow, rgba(245,158,11,0.35))) !important;
+}
+body[data-orb-glow="high"] .aester-orb-iframe {
+  filter: drop-shadow(0 0 48px var(--gold-glow, rgba(245,158,11,0.60)))
+          drop-shadow(0 0 80px var(--gold-glow, rgba(245,158,11,0.25))) !important;
+  animation: orbGlowPulse 2.5s ease-in-out infinite !important;
+}
+@keyframes orbGlowPulse {
+  0%, 100% { filter: drop-shadow(0 0 32px var(--gold-glow)) drop-shadow(0 0 60px rgba(245,158,11,0.18)); }
+  50%       { filter: drop-shadow(0 0 60px var(--gold-glow)) drop-shadow(0 0 100px rgba(245,158,11,0.30)); }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   8. ESTILOS DE FONDO — data-orb-bg en body
+═══════════════════════════════════════════════════════════ */
+
+body[data-orb-bg="dark"] .space-background {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(245,158,11,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 80%, rgba(120,53,15,0.10) 0%, transparent 50%),
+    linear-gradient(180deg, #0d0800 0%, #07050a 55%, #040308 100%) !important;
+}
+body[data-orb-bg="holo"] .space-background {
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(0,212,255,0.08) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 70%, rgba(168,85,247,0.09) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 50%, rgba(245,158,11,0.05) 0%, transparent 60%),
+    linear-gradient(180deg, #040810 0%, #02050c 55%, #030408 100%) !important;
+}
+body[data-orb-bg="minimal"] .space-background {
+  background: #050307 !important;
+}
+body[data-orb-bg="minimal"] .grid-overlay {
+  display: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   9. EFECTOS — data-fx-* en body
+═══════════════════════════════════════════════════════════ */
+
+body.fx-no-particles .floating-particles,
+body.fx-no-particles .data-particle { display: none !important; }
+
+body.fx-no-glow .aester-orb-iframe,
+body.fx-no-glow .ambient-glow { filter: none !important; }
+
+body.fx-anim-intense .aester-orb-iframe {
+  animation: orbIntensePulse 1.8s ease-in-out infinite;
+}
+@keyframes orbIntensePulse {
+  0%, 100% { transform: scale(1.0); }
+  50%       { transform: scale(1.022); }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   10. MEJORAS PREMIUM — sombras, hover, microinteracciones
+═══════════════════════════════════════════════════════════ */
+
+/* Topbar mark mejorado */
+.aester-topbar-mark {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  font-size: 1.2rem !important;
+  transition: box-shadow 300ms ease !important;
+}
+.aester-topbar-mark:hover {
+  box-shadow: 0 0 32px rgba(245, 158, 11, 0.65), 0 0 60px rgba(245, 158, 11, 0.25) !important;
+}
+
+/* Status pill */
+.aester-topbar-status {
+  border-radius: 10px !important;
+  padding: 5px 12px !important;
+  transition: all 300ms ease !important;
+}
+
+/* Bento card hover premium */
+.aester-bento-card {
+  transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease !important;
+}
+.aester-bento-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    0 28px 70px rgba(0,0,0,0.60),
+    0 0 30px rgba(245, 158, 11, 0.12),
+    inset 0 1px 0 rgba(253, 230, 138, 0.08) !important;
+}
+
+/* Chat input premium */
+.chat-input {
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  font-size: 0.88rem !important;
+  transition: border-color 200ms ease, box-shadow 200ms ease !important;
+}
+
+/* Botones del chat premium */
+.chat-send-btn,
+.chat-mic-btn,
+.chat-attach-btn {
+  border-radius: 10px !important;
+  transition: all 200ms ease !important;
+}
+.chat-send-btn:hover,
+.chat-mic-btn:hover,
+.chat-attach-btn:hover {
+  transform: translateY(-1px) !important;
+}
+.chat-send-btn:active,
+.chat-mic-btn:active,
+.chat-attach-btn:active {
+  transform: translateY(0) scale(0.96) !important;
+}
+
+/* Scroll del chat con scrollbar gold */
+.terminal-content {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(245, 158, 11, 0.25) transparent !important;
+}
+.terminal-content::-webkit-scrollbar { width: 4px; }
+.terminal-content::-webkit-scrollbar-track { background: transparent; }
+.terminal-content::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.25);
+  border-radius: 4px;
+}
+.terminal-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.45);
+}
+
+/* Datos de sistema premium */
+.data-row {
+  transition: background 150ms ease;
+  border-radius: 6px;
+}
+.data-row:hover {
+  background: rgba(245, 158, 11, 0.06) !important;
+}
+
+/* Orbe ring decorativo mejorado */
+.aester-orb-ring-wrap {
+  pointer-events: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   11. RESPONSIVE DESKTOP — media queries por resolución
+═══════════════════════════════════════════════════════════ */
+
+/* 1920×1080 y superiores */
+@media (min-width: 1800px) {
+  :root {
+    --dt-chat-w: 400px;
+    --dt-bento-w: 300px;
+    --dt-orb-normal: 480px;
+  }
+  .aester-identity-wordmark { font-size: 2.2rem; }
+}
+
+/* 1440×900 / 1536×864 */
+@media (max-width: 1600px) and (min-width: 1200px) {
+  :root {
+    --dt-chat-w: clamp(260px, 24vw, 360px);
+    --dt-bento-w: clamp(200px, 20vw, 280px);
+    --dt-orb-normal: clamp(280px, 34vh, 440px);
+  }
+}
+
+/* 1366×768 */
+@media (max-width: 1400px) and (min-width: 1100px) {
+  :root {
+    --dt-chat-w: clamp(240px, 22vw, 320px);
+    --dt-bento-w: clamp(180px, 18vw, 260px);
+    --dt-orb-normal: clamp(260px, 32vh, 400px);
+  }
+  .aester-bento-grid { gap: 6px !important; }
+  .aester-bento-card { padding: 10px !important; }
+}
+
+/* Pantallas pequeñas / tablets */
+@media (max-width: 1100px) {
+  .aester-bento-grid {
+    display: none !important;
+  }
+  .data-panel.system-status {
+    display: none !important;
+  }
+  :root {
+    --dt-chat-w: min(92vw, 480px);
+    --dt-orb-normal: clamp(220px, 42vw, 360px);
+  }
+  .interface-container {
+    left: 0 !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   12. PRESENCE ROW — más sutil y profesional
+═══════════════════════════════════════════════════════════ */
+
+.aester-presence-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(0.58rem, 0.7vw, 0.68rem);
+  color: rgba(245, 158, 11, 0.35);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: clamp(6px, 1.2vh, 14px);
+  pointer-events: none;
+  user-select: none;
+}
+.aester-presence-dot {
+  width: 5px;
+  height: 5px;
+  background: #00ff88;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(0, 255, 136, 0.80);
+  animation: presencePulse 2.5s ease-in-out infinite;
+}
+@keyframes presencePulse {
+  0%, 100% { opacity: 0.6; box-shadow: 0 0 4px rgba(0,255,136,0.60); }
+  50%       { opacity: 1.0; box-shadow: 0 0 10px rgba(0,255,136,0.90); }
+}
+.aester-presence-row span {
+  position: relative;
+}
+.aester-presence-row span + span::before {
+  content: '·';
+  margin-right: 10px;
+  opacity: 0.4;
+}

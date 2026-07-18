@@ -1,0 +1,4 @@
+# Isolated runtime for embedded advanced memory and structured planning.
+chromadb==1.0.15
+psutil==7.2.2
+pydantic==2.13.4

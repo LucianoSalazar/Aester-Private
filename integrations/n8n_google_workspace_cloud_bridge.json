@@ -1,0 +1,1243 @@
+{
+  "updatedAt": "2026-07-03T18:44:47.789Z",
+  "createdAt": "2026-07-03T18:10:37.900Z",
+  "id": "AesterGoogleWorkspaceCloudBridge_f43a3d8b0c",
+  "name": "Aester Google Workspace Cloud Bridge",
+  "description": "Aester Google Workspace Cloud Bridge",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aester-google-workspace-cloud-bridge",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -900,
+        0
+      ],
+      "id": "3ac2826f-6a49-45e9-96f0-e2c6bf61e566",
+      "name": "Webhook",
+      "webhookId": "aester-google-workspace-cloud-bridge-id"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first()?.json || {};\nconst body = input.body && typeof input.body === \"object\" ? input.body : input;\nconst operation = String(body.operation || \"\").trim();\nconst escapeDrive = (value) => String(value || \"\").replace(/'/g, \"\\'\");\nlet queryString = body.queryString || \"\";\nif (operation === \"drive_search_folder\") {\n  queryString = `name = '${escapeDrive(body.name)}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;\n  if (body.parentId) queryString += ` and '${escapeDrive(body.parentId)}' in parents`;\n}\nconst routeMap = { drive_search_folder: 0, drive_create_folder: 1, drive_upload_text: 2, drive_update_text: 3, docs_create_live: 4, calendar_list: 5, calendar_create: 6, gmail_create_draft: 7, gmail_send_message: 8, calendar_delete: 9, drive_list: 10, gmail_list: 11, docs_trash: 12, drive_trash: 13 };\nconst routeIndex = Object.prototype.hasOwnProperty.call(routeMap, operation) ? routeMap[operation] : 14;\nreturn [{ json: { ...body, operation, routeIndex, queryString, requestedAt: new Date().toISOString() } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -660,
+        0
+      ],
+      "id": "b1d615f6-8e28-41ef-a2d5-1a6e71bbade9",
+      "name": "Prepare Cloud Request"
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 15,
+        "output": "={{ $json.routeIndex }}"
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -420,
+        0
+      ],
+      "id": "4eb1e122-e3d1-41a3-8bdc-c30619bf54e0",
+      "name": "Operation Switch"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "list",
+        "useQueryString": true,
+        "queryString": "={{ $json.queryString }}",
+        "limit": 10,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 1,
+      "position": [
+        -140,
+        -420
+      ],
+      "id": "1d40ffd1-0875-4125-82f9-5812530d9516",
+      "name": "Google Drive Search Folder",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "q4PdPJqEizlJ1wXJ",
+          "name": "Google Drive account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json;\nconst matches = $input.all().map(item => item.json).filter(item => item && item.id);\nreturn [{ json: { ok: true, operation: req.operation, name: req.name || \"\", parentId: req.parentId || \"\", matches, first: matches[0] || null } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        180,
+        -420
+      ],
+      "id": "0b044637-0418-4aaa-8bdb-a9afa7faa755",
+      "name": "Normalize Folder Search"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "folder",
+        "operation": "create",
+        "name": "={{ $json.name }}",
+        "driveId": {
+          "mode": "list",
+          "value": "My Drive",
+          "cachedResultName": "My Drive"
+        },
+        "folderId": {
+          "mode": "id",
+          "value": "={{ $json.parentId || \"root\" }}"
+        },
+        "options": {
+          "simplifyOutput": false
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -140,
+        -320
+      ],
+      "id": "af49425c-823a-4f3a-b64e-7e3e22942350",
+      "name": "Google Drive Create Folder",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "q4PdPJqEizlJ1wXJ",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json;\nconst folder = $input.first()?.json || {};\nconst folderId = folder.id || \"\";\nreturn [{ json: { ok: Boolean(folderId), operation: req.operation, id: folderId, name: folder.name || req.name || \"\", webViewLink: folder.webViewLink || (folderId ? `https://drive.google.com/drive/folders/${folderId}` : \"\"), raw: folder } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        180,
+        -320
+      ],
+      "id": "f151e2df-d19c-41ff-8cf9-fa4abebcaabd",
+      "name": "Normalize Folder Create"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "createFromText",
+        "content": "={{ $json.content || \"\" }}",
+        "name": "={{ $json.fileName || \"Aester note.md\" }}",
+        "driveId": {
+          "mode": "list",
+          "value": "My Drive",
+          "cachedResultName": "My Drive"
+        },
+        "folderId": {
+          "mode": "id",
+          "value": "={{ $json.parentId || \"root\" }}"
+        },
+        "options": {
+          "convertToGoogleDocument": false,
+          "fields": [
+            "id",
+            "name",
+            "webViewLink"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -140,
+        -220
+      ],
+      "id": "e2062b51-34bb-4f86-9da2-b55ccf9b80d1",
+      "name": "Google Drive Upload Text",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "q4PdPJqEizlJ1wXJ",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json;\nconst file = $input.first()?.json || {};\nconst fileId = file.id || req.fileId || \"\";\nreturn [{ json: { ok: Boolean(fileId), operation: req.operation, id: fileId, fileId, name: file.name || req.fileName || \"\", webViewLink: file.webViewLink || (fileId ? `https://drive.google.com/file/d/${fileId}/view` : \"\"), raw: file } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        180,
+        -220
+      ],
+      "id": "5c958167-a3d0-421c-bf11-ba444a7740e1",
+      "name": "Normalize Upload Text"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "update",
+        "fileId": {
+          "mode": "id",
+          "value": "={{ $json.fileId }}"
+        },
+        "changeFileContent": false,
+        "newUpdatedFileName": "={{ $json.fileName || \"\" }}",
+        "options": {
+          "fields": [
+            "id",
+            "name",
+            "webViewLink"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -140,
+        -120
+      ],
+      "id": "cbefe4ce-50b0-4ddf-97f6-e61e3f6aa00c",
+      "name": "Google Drive Update Text Metadata",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "q4PdPJqEizlJ1wXJ",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json;\nconst file = $input.first()?.json || {};\nconst fileId = file.id || req.fileId || \"\";\nreturn [{ json: { ok: Boolean(fileId), operation: req.operation, id: fileId, fileId, name: file.name || req.fileName || \"\", webViewLink: file.webViewLink || (fileId ? `https://drive.google.com/file/d/${fileId}/view` : \"\"), raw: file } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        180,
+        -120
+      ],
+      "id": "40a3e2aa-5bd6-400d-8392-943d071125b4",
+      "name": "Normalize Update Text"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "document",
+        "operation": "create",
+        "driveId": "myDrive",
+        "folderId": "={{ $json.folderId || \"default\" }}",
+        "title": "={{ $json.title || \"Aester Document\" }}"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -140,
+        0
+      ],
+      "id": "80588db7-fcf0-4b67-8cbb-dbc4fbc33efd",
+      "name": "Google Docs Create Live",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "XvtQRERASLVZt3T2",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "document",
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "simple": true,
+        "actionsUi": {
+          "actionFields": [
+            {
+              "object": "text",
+              "action": "insert",
+              "text": "={{ $node[\"Prepare Cloud Request\"].json.content || \"\" }}",
+              "insertSegment": "body",
+              "locationChoice": "endOfSegmentLocation",
+              "segmentId": "",
+              "index": 1
+            }
+          ]
+        },
+        "updateFields": {}
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        180,
+        0
+      ],
+      "id": "2b0f9966-debe-4ad0-ae2b-745170ba828e",
+      "name": "Google Docs Insert Text",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "XvtQRERASLVZt3T2",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json;\nconst created = $node[\"Google Docs Create Live\"].json || {};\nconst updated = $input.first()?.json || {};\nconst documentId = updated.documentId || created.id || \"\";\nreturn [{ json: { ok: Boolean(documentId), operation: req.operation, documentId, id: documentId, title: req.title || created.name || \"\", url: documentId ? `https://docs.google.com/document/d/${documentId}/edit` : \"\", raw: { created, updated } } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        0
+      ],
+      "id": "549759f3-28a2-49ab-872c-e8e50153f8ca",
+      "name": "Normalize Docs Create"
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "operation": "getAll",
+        "calendar": {
+          "mode": "list",
+          "value": "primary",
+          "cachedResultName": "Primary"
+        },
+        "returnAll": false,
+        "limit": 10,
+        "timeMin": "={{ $json.timeMin || $now.startOf(\"day\").toISO() }}",
+        "timeMax": "={{ $json.timeMax || $now.plus({ day: 1 }).startOf(\"day\").toISO() }}",
+        "options": {
+          "singleEvents": true,
+          "orderBy": "startTime"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        -140,
+        120
+      ],
+      "id": "238cefe2-8f08-4689-854c-a8ceb26d2c22",
+      "name": "Google Calendar List",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "iOPY2bnhCNr8KNes",
+          "name": "Google Calendar account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json;\nconst events = $input.all().map(item => item.json).filter(item => item && (item.id || item.summary || item.start));\nreturn [{ json: { ok: true, operation: req.operation, events, count: events.length, timeMin: req.timeMin || \"\", timeMax: req.timeMax || \"\" } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        180,
+        120
+      ],
+      "id": "ea0b1e25-975f-45df-9202-29ffb317705b",
+      "name": "Normalize Calendar List"
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "operation": "create",
+        "calendar": {
+          "mode": "list",
+          "value": "primary",
+          "cachedResultName": "Primary"
+        },
+        "start": "={{ $json.start }}",
+        "end": "={{ $json.end }}",
+        "useDefaultReminders": true,
+        "additionalFields": {
+          "summary": "={{ $json.summary || \"Evento Aester\" }}",
+          "description": "={{ $json.description || \"Creado por Aester\" }}",
+          "sendUpdates": "none"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        -140,
+        240
+      ],
+      "id": "64eb3583-da40-4056-9ebe-d99804145955",
+      "name": "Google Calendar Create",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "iOPY2bnhCNr8KNes",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json;\nconst event = $input.first()?.json || {};\nconst eventId = event.id || \"\";\nreturn [{ json: { ok: Boolean(eventId), operation: req.operation, eventId, id: eventId, summary: event.summary || req.summary || \"\", htmlLink: event.htmlLink || \"\", raw: event } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        180,
+        240
+      ],
+      "id": "d9ae6c41-ffab-4491-ac6d-06504c2ff49f",
+      "name": "Normalize Calendar Create"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $json.subject || \"Aester\" }}",
+        "emailType": "text",
+        "message": "={{ $json.message || \"\" }}",
+        "options": {
+          "sendTo": "={{ $json.to || \"\" }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -140,
+        360
+      ],
+      "id": "2ee56071-4ded-409a-a5e5-8ca6df9f532f",
+      "name": "Gmail Create Draft",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zDnEI5fuH7XX3Au9",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json;\nconst draft = $input.first()?.json || {};\nconst draftId = draft.id || draft.message?.id || \"\";\nreturn [{ json: { ok: Boolean(draftId), operation: req.operation, draftId, id: draftId, to: req.to || \"\", subject: req.subject || \"\", raw: draft } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        180,
+        360
+      ],
+      "id": "fc3d22a4-6cc7-4546-b523-3db32ca2d10b",
+      "name": "Normalize Gmail Draft"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.to || \"\" }}",
+        "subject": "={{ $json.subject || \"Aester\" }}",
+        "emailType": "text",
+        "message": "={{ $json.message || \"\" }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -140,
+        480
+      ],
+      "id": "95f8129e-2d83-4525-87e0-e3f27f3fb799",
+      "name": "Gmail Send Message",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zDnEI5fuH7XX3Au9",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json;\nconst message = $input.first()?.json || {};\nconst messageId = message.id || \"\";\nreturn [{ json: { ok: Boolean(messageId), operation: req.operation, messageId, id: messageId, to: req.to || \"\", subject: req.subject || \"\", raw: message } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        180,
+        480
+      ],
+      "id": "1a590e36-3263-4968-912b-548379a5fe99",
+      "name": "Normalize Gmail Send"
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json;\nreturn [{ json: { ok: false, operation: req.operation || \"unknown\", error: \"Operacion Google Cloud Bridge no soportada\" } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -140,
+        600
+      ],
+      "id": "91a85ef5-8643-420a-808d-afe05179fa28",
+      "name": "Unknown Operation"
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        820,
+        120
+      ],
+      "id": "63487430-a5f9-4683-9c7e-ad76d9081584",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "operation": "delete",
+        "calendar": {
+          "mode": "list",
+          "value": "primary",
+          "cachedResultName": "Primary"
+        },
+        "eventId": "={{ $json.eventId }}",
+        "options": {
+          "sendUpdates": "none"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        20,
+        600
+      ],
+      "id": "f3482dca-0c27-4087-986d-aa6368bd9d64",
+      "name": "Google Calendar Delete",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "iOPY2bnhCNr8KNes",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json; const result = $input.first()?.json || {}; return [{ json: { ok: true, operation: req.operation, eventId: req.eventId || \"\", deleted: true, raw: result } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        340,
+        600
+      ],
+      "id": "9739f6ac-9d42-48c1-bfe8-a1a9b9cdc331",
+      "name": "Normalize Calendar Delete"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "list",
+        "useQueryString": true,
+        "queryString": "={{ $json.query || \"trashed = false\" }}",
+        "returnAll": false,
+        "limit": "={{ $json.limit || 20 }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 1,
+      "position": [
+        20,
+        720
+      ],
+      "id": "677635e0-33a1-4b9d-a651-c8d1fd35c113",
+      "name": "Google Drive List",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "q4PdPJqEizlJ1wXJ",
+          "name": "Google Drive account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json; const files = $input.all().map((item) => item.json).filter((item) => item && item.id); return [{ json: { ok: true, operation: req.operation, files, count: files.length } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        340,
+        720
+      ],
+      "id": "4866519d-11a7-4fd9-967c-fca45b72683b",
+      "name": "Normalize Drive List"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "message",
+        "operation": "getAll",
+        "returnAll": false,
+        "limit": "={{ $json.limit || 10 }}",
+        "simple": true,
+        "filters": {
+          "q": "={{ $json.query || \"in:inbox\" }}",
+          "readStatus": "both"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        20,
+        840
+      ],
+      "id": "d1f8ff33-b1b3-493d-bda6-a66d163c6e1a",
+      "name": "Gmail List",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zDnEI5fuH7XX3Au9",
+          "name": "Gmail account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json; const messages = $input.all().map((item) => item.json).filter((item) => item && (item.id || item.messageId || item.threadId)); return [{ json: { ok: true, operation: req.operation, messages, count: messages.length } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        340,
+        840
+      ],
+      "id": "867331cb-1dfb-425b-a60e-3349f54796f0",
+      "name": "Normalize Gmail List"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ \"https://www.googleapis.com/drive/v3/files/\" + encodeURIComponent(String($json.fileId || \"\")) + \"?fields=id%2Ctrashed\" }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDocsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ ({ trashed: true }) }}",
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        20,
+        960
+      ],
+      "id": "43182ea6-e61e-480e-b301-e25012e83521",
+      "name": "Google Docs Move to Trash",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "XvtQRERASLVZt3T2",
+          "name": "Google Docs account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json; const file = $input.first()?.json || {}; const fileId = file.id || req.fileId || \"\"; const trashed = file.trashed === true; return [{ json: { ok: Boolean(fileId) && trashed, operation: req.operation, fileId, id: fileId, trashed, raw: file } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        340,
+        960
+      ],
+      "id": "e9fb28a9-7581-4c3a-a412-c7ff21e2bb75",
+      "name": "Normalize Docs Trash"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ \"https://www.googleapis.com/drive/v3/files/\" + encodeURIComponent(String($json.fileId || \"\")) + \"?fields=id%2Ctrashed\" }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ ({ trashed: true }) }}",
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        20,
+        1080
+      ],
+      "id": "4da08b13-c77e-477d-bf19-b454d1406dfd",
+      "name": "Google Drive Move to Trash",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "q4PdPJqEizlJ1wXJ",
+          "name": "Google Drive account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Cloud Request\"].json; const file = $input.first()?.json || {}; const fileId = file.id || req.fileId || \"\"; const trashed = file.trashed === true; return [{ json: { ok: Boolean(fileId) && trashed, operation: req.operation, fileId, id: fileId, trashed, raw: file } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        340,
+        1080
+      ],
+      "id": "f628c50e-5d39-4b24-bb9e-3e64e4b2a5a1",
+      "name": "Normalize Drive Trash"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Prepare Cloud Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Cloud Request": {
+      "main": [
+        [
+          {
+            "node": "Operation Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Operation Switch": {
+      "main": [
+        [
+          {
+            "node": "Google Drive Search Folder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Drive Create Folder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Drive Upload Text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Drive Update Text Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Docs Create Live",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Calendar List",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Calendar Create",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail Create Draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail Send Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Calendar Delete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Drive List",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail List",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Docs Move to Trash",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Drive Move to Trash",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unknown Operation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive Search Folder": {
+      "main": [
+        [
+          {
+            "node": "Normalize Folder Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive Create Folder": {
+      "main": [
+        [
+          {
+            "node": "Normalize Folder Create",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive Upload Text": {
+      "main": [
+        [
+          {
+            "node": "Normalize Upload Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive Update Text Metadata": {
+      "main": [
+        [
+          {
+            "node": "Normalize Update Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Docs Create Live": {
+      "main": [
+        [
+          {
+            "node": "Google Docs Insert Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Docs Insert Text": {
+      "main": [
+        [
+          {
+            "node": "Normalize Docs Create",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Calendar List": {
+      "main": [
+        [
+          {
+            "node": "Normalize Calendar List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Calendar Create": {
+      "main": [
+        [
+          {
+            "node": "Normalize Calendar Create",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Create Draft": {
+      "main": [
+        [
+          {
+            "node": "Normalize Gmail Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Send Message": {
+      "main": [
+        [
+          {
+            "node": "Normalize Gmail Send",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unknown Operation": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Folder Search": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Folder Create": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Upload Text": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Update Text": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Docs Create": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Calendar List": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Calendar Create": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Gmail Draft": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Gmail Send": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Calendar Delete": {
+      "main": [
+        [
+          {
+            "node": "Normalize Calendar Delete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Calendar Delete": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive List": {
+      "main": [
+        [
+          {
+            "node": "Normalize Drive List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Drive List": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail List": {
+      "main": [
+        [
+          {
+            "node": "Normalize Gmail List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Gmail List": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Docs Move to Trash": {
+      "main": [
+        [
+          {
+            "node": "Normalize Docs Trash",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Docs Trash": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive Move to Trash": {
+      "main": [
+        [
+          {
+            "node": "Normalize Drive Trash",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Drive Trash": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "aesterCloudBridge": true,
+    "aesterGoogleBridge": true,
+    "supportsCalendarDelete": true,
+    "supportsReadOperations": true,
+    "supportsReversibleTrash": true
+  },
+  "pinData": {},
+  "versionCounter": 55,
+  "triggerCount": 1,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-07-03T18:10:37.900Z",
+      "createdAt": "2026-07-03T18:10:37.900Z",
+      "role": "workflow:owner",
+      "workflowId": "AesterGoogleWorkspaceCloudBridge_f43a3d8b0c",
+      "projectId": "3w6GuRO4Zyv3C5nb",
+      "project": {
+        "updatedAt": "2026-05-24T01:52:01.430Z",
+        "createdAt": "2026-05-24T01:50:53.797Z",
+        "id": "3w6GuRO4Zyv3C5nb",
+        "name": "Luciano Salazar <salazar.lucianodavid@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "d6622a09-e194-477d-818a-af5d0b55b900"
+      }
+    }
+  ],
+  "versionMetadata": {
+    "name": "Aester Google Workspace Cloud Bridge",
+    "description": "Aester Google Workspace Cloud Bridge"
+  }
+}

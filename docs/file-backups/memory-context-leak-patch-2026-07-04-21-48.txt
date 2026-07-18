@@ -1,0 +1,26 @@
+# MANIFIESTO: HOTFIX DE MEMORIA COGNITIVA
+Fecha/Hora: 2026-07-04T21:48:00-04:00
+
+## 1. Estado Actual (git status --short)
+ M .gitignore
+ M config.json
+ M index.html
+ M package-lock.json
+ M package.json
+ ... (archivos de backend y src modificados y trackeados)
+?? docs/AESTER_TELEGRAM_FINAL_FIX.md
+... (varios no trackeados)
+
+## 2. Archivo a tocar
+- `server/aester/cognition/cognitive-adapter.js`
+
+## 3. Causa confirmada
+`directResponseForContext` estaba interceptando los intents `project_aester` y `state_question` y devolvía un string crudo con formato ("Sobre Aester, tengo esto confirmado..."), el cual era interceptado por `core.js` y devuelto con `llm_used: false`. Esto hacía visible la memoria interna que debía ser procesada como contexto por el LLM.
+
+## 4. Cambio aplicado
+- Se agregará la función `isExplicitMemoryDumpRequest(message)` que detecta si el usuario pide ver explícitamente la memoria ("muestra tu memoria", "dump de memoria", etc).
+- Se modificará `directResponseForContext` para que retorne `projectSummaryResponse` y `stateSummaryResponse` SÓLO si `isExplicitMemoryDumpRequest` es verdadero.
+- De lo contrario, retornará `null`, permitiendo que `core.js` utilice la memoria inyectada como contexto en el LLM y responda de manera natural.
+
+## 5. Rollback
+Restaurar `docs\file-backups\cognitive-adapter.before-memory-context-leak-hotfix.2026-07-04-21-48.bak` hacia `server/aester/cognition/cognitive-adapter.js`.

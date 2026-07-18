@@ -1,0 +1,1427 @@
+{
+  "test": "openwakeword_streaming_unseen_voices",
+  "completed_at_utc": "2026-07-15T21:57:19.225621+00:00",
+  "audio_local_only": true,
+  "model": "presence\\models\\aester.onnx",
+  "model_sha256": "db6522a7ec36d2b4993cc784d8cd5e6a1140559b027b800ff1a3c22d906d101e",
+  "threshold": 0.9,
+  "confirmation_frames": 4,
+  "method": "fresh Model.reset + 20 silent warm-up frames per 2 s clip; 1280 PCM16 samples (80 ms) per predict call; detection requires 4 consecutive frames above threshold",
+  "positive_count": 100,
+  "negative_count": 100,
+  "recall": 0.99,
+  "false_positive_rate": 0.0,
+  "positive_score": {
+    "min": 0.99830794,
+    "median": 0.99977341,
+    "max": 0.99982107
+  },
+  "negative_score": {
+    "min": 0.00015756,
+    "median": 0.00039497,
+    "max": 0.92074841
+  },
+  "passed": false,
+  "cases": [
+    {
+      "file": "kokoro_a_af_sky_0001.wav",
+      "expected": "positive",
+      "score": 0.99979621,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0002.wav",
+      "expected": "positive",
+      "score": 0.99975884,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0003.wav",
+      "expected": "positive",
+      "score": 0.99980509,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0004.wav",
+      "expected": "positive",
+      "score": 0.99979663,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0005.wav",
+      "expected": "positive",
+      "score": 0.99978322,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0006.wav",
+      "expected": "positive",
+      "score": 0.99976367,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0007.wav",
+      "expected": "positive",
+      "score": 0.99979091,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0008.wav",
+      "expected": "positive",
+      "score": 0.9997654,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0009.wav",
+      "expected": "positive",
+      "score": 0.99977356,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0010.wav",
+      "expected": "positive",
+      "score": 0.99976289,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0011.wav",
+      "expected": "positive",
+      "score": 0.99980414,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0012.wav",
+      "expected": "positive",
+      "score": 0.9997952,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0013.wav",
+      "expected": "positive",
+      "score": 0.99977028,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0014.wav",
+      "expected": "positive",
+      "score": 0.99979597,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0015.wav",
+      "expected": "positive",
+      "score": 0.99979138,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0016.wav",
+      "expected": "positive",
+      "score": 0.99980593,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0017.wav",
+      "expected": "positive",
+      "score": 0.99979722,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0018.wav",
+      "expected": "positive",
+      "score": 0.99979472,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0019.wav",
+      "expected": "positive",
+      "score": 0.99977446,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0020.wav",
+      "expected": "positive",
+      "score": 0.99978805,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0001.wav",
+      "expected": "positive",
+      "score": 0.99982107,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0002.wav",
+      "expected": "positive",
+      "score": 0.99980628,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0003.wav",
+      "expected": "positive",
+      "score": 0.99980456,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0004.wav",
+      "expected": "positive",
+      "score": 0.9998101,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0005.wav",
+      "expected": "positive",
+      "score": 0.99981689,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0006.wav",
+      "expected": "positive",
+      "score": 0.99981242,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0007.wav",
+      "expected": "positive",
+      "score": 0.9998132,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0008.wav",
+      "expected": "positive",
+      "score": 0.99980462,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0009.wav",
+      "expected": "positive",
+      "score": 0.9998197,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0010.wav",
+      "expected": "positive",
+      "score": 0.99980927,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0011.wav",
+      "expected": "positive",
+      "score": 0.99980414,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0012.wav",
+      "expected": "positive",
+      "score": 0.99981117,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0013.wav",
+      "expected": "positive",
+      "score": 0.99980819,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0014.wav",
+      "expected": "positive",
+      "score": 0.99980199,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0015.wav",
+      "expected": "positive",
+      "score": 0.99980944,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0016.wav",
+      "expected": "positive",
+      "score": 0.99980444,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0017.wav",
+      "expected": "positive",
+      "score": 0.99981725,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0018.wav",
+      "expected": "positive",
+      "score": 0.99980175,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0019.wav",
+      "expected": "positive",
+      "score": 0.99981219,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0020.wav",
+      "expected": "positive",
+      "score": 0.99981433,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0001.wav",
+      "expected": "positive",
+      "score": 0.99830794,
+      "detected": false,
+      "passed": false
+    },
+    {
+      "file": "kokoro_b_bf_alice_0002.wav",
+      "expected": "positive",
+      "score": 0.99970734,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0003.wav",
+      "expected": "positive",
+      "score": 0.9997195,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0004.wav",
+      "expected": "positive",
+      "score": 0.99978852,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0005.wav",
+      "expected": "positive",
+      "score": 0.99972725,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0006.wav",
+      "expected": "positive",
+      "score": 0.99975413,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0007.wav",
+      "expected": "positive",
+      "score": 0.99969041,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0008.wav",
+      "expected": "positive",
+      "score": 0.99979019,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0009.wav",
+      "expected": "positive",
+      "score": 0.99975073,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0010.wav",
+      "expected": "positive",
+      "score": 0.99978518,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0011.wav",
+      "expected": "positive",
+      "score": 0.99971342,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0012.wav",
+      "expected": "positive",
+      "score": 0.99978876,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0013.wav",
+      "expected": "positive",
+      "score": 0.99971312,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0014.wav",
+      "expected": "positive",
+      "score": 0.99978316,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0015.wav",
+      "expected": "positive",
+      "score": 0.99973261,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0016.wav",
+      "expected": "positive",
+      "score": 0.99977899,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0017.wav",
+      "expected": "positive",
+      "score": 0.99945891,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0018.wav",
+      "expected": "positive",
+      "score": 0.99970973,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0019.wav",
+      "expected": "positive",
+      "score": 0.99972427,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0020.wav",
+      "expected": "positive",
+      "score": 0.99979019,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0001.wav",
+      "expected": "positive",
+      "score": 0.99969923,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0002.wav",
+      "expected": "positive",
+      "score": 0.99977386,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0003.wav",
+      "expected": "positive",
+      "score": 0.9997074,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0004.wav",
+      "expected": "positive",
+      "score": 0.99976921,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0005.wav",
+      "expected": "positive",
+      "score": 0.99968779,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0006.wav",
+      "expected": "positive",
+      "score": 0.9997654,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0007.wav",
+      "expected": "positive",
+      "score": 0.99977922,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0008.wav",
+      "expected": "positive",
+      "score": 0.99977708,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0009.wav",
+      "expected": "positive",
+      "score": 0.99970597,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0010.wav",
+      "expected": "positive",
+      "score": 0.99978149,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0011.wav",
+      "expected": "positive",
+      "score": 0.99973315,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0012.wav",
+      "expected": "positive",
+      "score": 0.99977326,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0013.wav",
+      "expected": "positive",
+      "score": 0.99974138,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0014.wav",
+      "expected": "positive",
+      "score": 0.99977636,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0015.wav",
+      "expected": "positive",
+      "score": 0.99973512,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0016.wav",
+      "expected": "positive",
+      "score": 0.9997679,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0017.wav",
+      "expected": "positive",
+      "score": 0.9997108,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0018.wav",
+      "expected": "positive",
+      "score": 0.99977887,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0019.wav",
+      "expected": "positive",
+      "score": 0.99972141,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0020.wav",
+      "expected": "positive",
+      "score": 0.99977112,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0001.wav",
+      "expected": "positive",
+      "score": 0.99976754,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0002.wav",
+      "expected": "positive",
+      "score": 0.99976444,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0003.wav",
+      "expected": "positive",
+      "score": 0.9997617,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0004.wav",
+      "expected": "positive",
+      "score": 0.9997766,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0005.wav",
+      "expected": "positive",
+      "score": 0.99975801,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0006.wav",
+      "expected": "positive",
+      "score": 0.99964535,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0007.wav",
+      "expected": "positive",
+      "score": 0.99974942,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0008.wav",
+      "expected": "positive",
+      "score": 0.99971521,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0009.wav",
+      "expected": "positive",
+      "score": 0.99973953,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0010.wav",
+      "expected": "positive",
+      "score": 0.99977517,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0011.wav",
+      "expected": "positive",
+      "score": 0.9997499,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0012.wav",
+      "expected": "positive",
+      "score": 0.99976027,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0013.wav",
+      "expected": "positive",
+      "score": 0.99958563,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0014.wav",
+      "expected": "positive",
+      "score": 0.99976808,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0015.wav",
+      "expected": "positive",
+      "score": 0.99976301,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0016.wav",
+      "expected": "positive",
+      "score": 0.9996919,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0017.wav",
+      "expected": "positive",
+      "score": 0.99965906,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0018.wav",
+      "expected": "positive",
+      "score": 0.99975586,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0019.wav",
+      "expected": "positive",
+      "score": 0.99975216,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0020.wav",
+      "expected": "positive",
+      "score": 0.99975967,
+      "detected": true,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0001.wav",
+      "expected": "negative",
+      "score": 0.00044951,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0002.wav",
+      "expected": "negative",
+      "score": 0.00016534,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0003.wav",
+      "expected": "negative",
+      "score": 0.01117444,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0004.wav",
+      "expected": "negative",
+      "score": 0.0002023,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0005.wav",
+      "expected": "negative",
+      "score": 0.00031671,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0006.wav",
+      "expected": "negative",
+      "score": 0.00023901,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0007.wav",
+      "expected": "negative",
+      "score": 0.00021186,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0008.wav",
+      "expected": "negative",
+      "score": 0.00028071,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0009.wav",
+      "expected": "negative",
+      "score": 0.00044906,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0010.wav",
+      "expected": "negative",
+      "score": 0.00018501,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0011.wav",
+      "expected": "negative",
+      "score": 0.00138417,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0012.wav",
+      "expected": "negative",
+      "score": 0.00021178,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0013.wav",
+      "expected": "negative",
+      "score": 0.0002456,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0014.wav",
+      "expected": "negative",
+      "score": 0.00032383,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0015.wav",
+      "expected": "negative",
+      "score": 0.00021437,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0016.wav",
+      "expected": "negative",
+      "score": 0.0003415,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0017.wav",
+      "expected": "negative",
+      "score": 0.00226876,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0018.wav",
+      "expected": "negative",
+      "score": 0.00021648,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0019.wav",
+      "expected": "negative",
+      "score": 0.01206234,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_af_sky_0020.wav",
+      "expected": "negative",
+      "score": 0.0001955,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0001.wav",
+      "expected": "negative",
+      "score": 0.00211564,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0002.wav",
+      "expected": "negative",
+      "score": 0.00015756,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0003.wav",
+      "expected": "negative",
+      "score": 0.00020319,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0004.wav",
+      "expected": "negative",
+      "score": 0.00022802,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0005.wav",
+      "expected": "negative",
+      "score": 0.00174758,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0006.wav",
+      "expected": "negative",
+      "score": 0.00019738,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0007.wav",
+      "expected": "negative",
+      "score": 0.00017643,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0008.wav",
+      "expected": "negative",
+      "score": 0.00034711,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0009.wav",
+      "expected": "negative",
+      "score": 0.01009578,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0010.wav",
+      "expected": "negative",
+      "score": 0.0001609,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0011.wav",
+      "expected": "negative",
+      "score": 0.0001609,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0012.wav",
+      "expected": "negative",
+      "score": 0.92074841,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0013.wav",
+      "expected": "negative",
+      "score": 0.6643368,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0014.wav",
+      "expected": "negative",
+      "score": 0.00024575,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0015.wav",
+      "expected": "negative",
+      "score": 0.00017107,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0016.wav",
+      "expected": "negative",
+      "score": 0.00024384,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0017.wav",
+      "expected": "negative",
+      "score": 0.00089908,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0018.wav",
+      "expected": "negative",
+      "score": 0.0001609,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0019.wav",
+      "expected": "negative",
+      "score": 0.00022385,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_a_am_fenrir_0020.wav",
+      "expected": "negative",
+      "score": 0.00040504,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0001.wav",
+      "expected": "negative",
+      "score": 0.00127456,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0002.wav",
+      "expected": "negative",
+      "score": 0.0004068,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0003.wav",
+      "expected": "negative",
+      "score": 0.00146183,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0004.wav",
+      "expected": "negative",
+      "score": 0.00022629,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0005.wav",
+      "expected": "negative",
+      "score": 0.00027576,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0006.wav",
+      "expected": "negative",
+      "score": 0.00029293,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0007.wav",
+      "expected": "negative",
+      "score": 0.0004862,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0008.wav",
+      "expected": "negative",
+      "score": 0.0003393,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0009.wav",
+      "expected": "negative",
+      "score": 0.00096816,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0010.wav",
+      "expected": "negative",
+      "score": 0.00041026,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0011.wav",
+      "expected": "negative",
+      "score": 0.09838995,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0012.wav",
+      "expected": "negative",
+      "score": 0.00020722,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0013.wav",
+      "expected": "negative",
+      "score": 0.00016868,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0014.wav",
+      "expected": "negative",
+      "score": 0.00056678,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0015.wav",
+      "expected": "negative",
+      "score": 0.00238371,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0016.wav",
+      "expected": "negative",
+      "score": 0.00028947,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0017.wav",
+      "expected": "negative",
+      "score": 0.00023699,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0018.wav",
+      "expected": "negative",
+      "score": 0.00032362,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0019.wav",
+      "expected": "negative",
+      "score": 0.22820973,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bf_alice_0020.wav",
+      "expected": "negative",
+      "score": 0.00019255,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0001.wav",
+      "expected": "negative",
+      "score": 0.00486988,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0002.wav",
+      "expected": "negative",
+      "score": 0.00030971,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0003.wav",
+      "expected": "negative",
+      "score": 0.000579,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0004.wav",
+      "expected": "negative",
+      "score": 0.0003553,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0005.wav",
+      "expected": "negative",
+      "score": 0.00323865,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0006.wav",
+      "expected": "negative",
+      "score": 0.00052336,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0007.wav",
+      "expected": "negative",
+      "score": 0.00039792,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0008.wav",
+      "expected": "negative",
+      "score": 0.00569826,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0009.wav",
+      "expected": "negative",
+      "score": 0.00245029,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0010.wav",
+      "expected": "negative",
+      "score": 0.00041497,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0011.wav",
+      "expected": "negative",
+      "score": 0.00022238,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0012.wav",
+      "expected": "negative",
+      "score": 0.00040799,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0013.wav",
+      "expected": "negative",
+      "score": 0.00105122,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0014.wav",
+      "expected": "negative",
+      "score": 0.00256824,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0015.wav",
+      "expected": "negative",
+      "score": 0.00016215,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0016.wav",
+      "expected": "negative",
+      "score": 0.4842318,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0017.wav",
+      "expected": "negative",
+      "score": 0.00948671,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0018.wav",
+      "expected": "negative",
+      "score": 0.00028101,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0019.wav",
+      "expected": "negative",
+      "score": 0.00054222,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_b_bm_daniel_0020.wav",
+      "expected": "negative",
+      "score": 0.00039726,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0001.wav",
+      "expected": "negative",
+      "score": 0.06487343,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0002.wav",
+      "expected": "negative",
+      "score": 0.00387639,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0003.wav",
+      "expected": "negative",
+      "score": 0.00089878,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0004.wav",
+      "expected": "negative",
+      "score": 0.00143275,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0005.wav",
+      "expected": "negative",
+      "score": 0.00016907,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0006.wav",
+      "expected": "negative",
+      "score": 0.0003176,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0007.wav",
+      "expected": "negative",
+      "score": 0.00717664,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0008.wav",
+      "expected": "negative",
+      "score": 0.00025681,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0009.wav",
+      "expected": "negative",
+      "score": 0.39148581,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0010.wav",
+      "expected": "negative",
+      "score": 0.00672626,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0011.wav",
+      "expected": "negative",
+      "score": 0.00071323,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0012.wav",
+      "expected": "negative",
+      "score": 0.0003815,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0013.wav",
+      "expected": "negative",
+      "score": 0.00016633,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0014.wav",
+      "expected": "negative",
+      "score": 0.00023973,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0015.wav",
+      "expected": "negative",
+      "score": 0.00790295,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0016.wav",
+      "expected": "negative",
+      "score": 0.00026572,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0017.wav",
+      "expected": "negative",
+      "score": 0.31984615,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0018.wav",
+      "expected": "negative",
+      "score": 0.0037815,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0019.wav",
+      "expected": "negative",
+      "score": 0.00297812,
+      "detected": false,
+      "passed": true
+    },
+    {
+      "file": "kokoro_e_em_santa_0020.wav",
+      "expected": "negative",
+      "score": 0.00039268,
+      "detected": false,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,523 @@
+{
+  "updatedAt": "2026-07-11T02:01:50.000Z",
+  "createdAt": "2026-07-11T01:01:02.124Z",
+  "id": "aeccb8e4-0c68-4fe7-8f70-1af0835be4d9",
+  "name": "[ARCHIVED] Aester Action Orchestrator (Antigravity)",
+  "description": "Archivado tras la recuperacion Codex. No publicar: sus funciones viven en Aester Main Orchestrator.",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aester-action",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0e0ce3b9-d552-49ac-bfad-59d3197609ba",
+      "webhookId": "1e3a7c6f-9988-44bd-9c02-ebfbfa48c27e"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first()?.json || {};\nconst body = input.body && typeof input.body === \"object\" ? input.body : input;\nconst action = String(body.action || \"\").trim();\nconst requestId = String(body.request_id || \"\").trim();\nconst startTime = Date.now();\n\nlet params = body.parameters;\nif (params !== undefined && (typeof params !== 'object' || Array.isArray(params) || params === null)) {\n  return [{ json: { ...body, request_id: requestId, startTime, _routeIndex: 6, _error: \"parameters debe ser un objeto JSON\", http_status: 400 } }];\n}\n\nif (!action) {\n  return [{ json: { ...body, request_id: requestId, startTime, _routeIndex: 6, _error: \"No action provided\", http_status: 400 } }];\n}\n\nconst routeMap = {\n  send_telegram_message: 0,\n  weather_request: 1,\n  daily_summary: 4\n};\n\nlet routeIndex = Object.prototype.hasOwnProperty.call(routeMap, action) ? routeMap[action] : 5;\n\nreturn [{ json: { ...body, action, request_id: requestId, startTime, _routeIndex: routeIndex } }];"
+      },
+      "name": "Prepare Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        200,
+        0
+      ],
+      "id": "748d265a-8d5e-4af6-bbcc-06f4bb31e0a1"
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 7,
+        "output": "={{ $json._routeIndex }}"
+      },
+      "name": "Action Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        0
+      ],
+      "id": "690942b8-4faf-4b40-9e3f-2b2077c97a68"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.parameters.chatId || 5938605126 }}",
+        "text": "={{ $json.parameters.text || $json.parameters.message || \"\" }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "name": "Telegram Send",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        600,
+        -200
+      ],
+      "id": "20abe6b3-dd2b-4639-849e-67038c523c88",
+      "credentials": {
+        "telegramApi": {
+          "id": "stAnCKYK6smnFzZb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Request\"].json;\nconst res = $input.first()?.json || {};\nreturn [{ json: {\n  http_status: 200,\n  request_id: req.request_id,\n  success: true,\n  action: req.action,\n  message: \"Mensaje enviado a Telegram\",\n  data: res,\n  error: null,\n  execution_time_ms: Date.now() - req.startTime\n} }];"
+      },
+      "name": "Normalize Telegram",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        -200
+      ],
+      "id": "eacda491-31c8-4bcd-a352-870c4015e295"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://wttr.in/{{ $json.parameters.location || \"Santiago\" }}?format=j1",
+        "options": {}
+      },
+      "name": "Weather API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        600,
+        -100
+      ],
+      "id": "04c476de-593a-403d-8b4d-c71e6916d5e9",
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Request\"].json;\nlet res = $input.first()?.json || {};\nif (res && res.data && typeof res.data === 'string') {\n  try { res = JSON.parse(res.data); } catch(e) {}\n} else if (typeof res === 'string') {\n  try { res = JSON.parse(res); } catch(e) {}\n}\nreturn [{ json: {\n  http_status: 200,\n  request_id: req.request_id,\n  success: true,\n  action: req.action,\n  message: \"Clima obtenido\",\n  data: { weather: res },\n  error: null,\n  execution_time_ms: Date.now() - req.startTime\n} }];"
+      },
+      "name": "Normalize Weather",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        -100
+      ],
+      "id": "557eb0bd-d1d7-48aa-9bd0-755f5c2ae61a"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:9999/api/actions",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "ignoreResponseCode": true
+        }
+      },
+      "name": "Backend Local Action",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        600,
+        300
+      ],
+      "id": "edbecf12-e2ea-4683-9346-874b55a96635",
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Request\"].json;\nconst firstInput = $input.first() || {};\nlet res = firstInput.json || {};\n\n// Si continueOnFail atrapo un error HTTP 4xx/5xx real o ECONNREFUSED\nif (res.error && typeof res.error.message === 'string' && res.error.message.includes(' - \"{')) {\n  try {\n    let bodyStr = res.error.message.split(' - ').slice(1).join(' - ');\n    if (bodyStr.startsWith('\"') && bodyStr.endsWith('\"')) {\n      bodyStr = JSON.parse(bodyStr);\n    }\n    res = JSON.parse(bodyStr);\n  } catch(e) {}\n}\n\nif (res.error && (res.error.code === 'ECONNREFUSED' || (typeof res.error.message === 'string' && res.error.message.includes('ECONNREFUSED')))) {\n  return [{ json: {\n    http_status: 502,\n    request_id: req.request_id,\n    success: false,\n    action: req.action,\n    message: \"El ejecutor local de Aester no esta disponible\",\n    data: {},\n    error: {\n      code: \"LOCAL_BACKEND_UNAVAILABLE\",\n      details: res.error.message || \"No fue posible conectar con localhost:9999\"\n    },\n    execution_time_ms: Date.now() - req.startTime\n  } }];\n}\n\nlet httpStatus = (res.ok === false) ? 400 : 200;\nif (res.state === 'confirmation_required') httpStatus = 409;\nif (res.state === 'unknown_action' || res.error_code === 'UNKNOWN_ACTION') httpStatus = 404;\n\nreturn [{ json: {\n  http_status: httpStatus,\n  request_id: req.request_id,\n  success: res.ok !== false,\n  action: req.action,\n  message: res.message || \"Accion procesada\",\n  data: res.data || res.result || res,\n  error: (res.ok === false && res.state === 'confirmation_required') ? { code: \"CONFIRMATION_REQUIRED\", details: res.message } : (res.error || (res.ok === false ? { code: res.error_code || \"LOCAL_ACTION_FAILED\", details: res.message } : null)),\n  execution_time_ms: Date.now() - req.startTime\n} }];"
+      },
+      "name": "Normalize Local Action",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        300
+      ],
+      "id": "8dbe97c4-7e95-4961-9b74-7aaf135898df"
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $node[\"Prepare Request\"].json;\nreturn [{ json: {\n  http_status: req._error ? 400 : 404,\n  request_id: req.request_id,\n  success: false,\n  action: req.action || \"accion_ausente\",\n  message: req._error || \"La accion solicitada no esta registrada\",\n  data: {},\n  error: { code: req._error ? \"BAD_REQUEST\" : \"UNKNOWN_ACTION\", details: req._error ? \"parameters debe ser un objeto JSON\" : \"La accion no existe en el registro de herramientas de Aester\" },\n  execution_time_ms: Date.now() - req.startTime\n} }];"
+      },
+      "name": "Unknown Action",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        600,
+        500
+      ],
+      "id": "64295beb-a620-413a-b74f-1146bf6aa5ea"
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 5,
+        "output": "={{ $json.http_status === 400 ? 1 : ($json.http_status === 404 ? 2 : ($json.http_status === 409 ? 3 : ($json.http_status === 502 ? 4 : 0))) }}"
+      },
+      "name": "Response Status Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1000,
+        0
+      ],
+      "id": "ee1af4ee-4926-4b80-af96-1a329e38225b"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Respond 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1200,
+        -200
+      ],
+      "id": "ae942efc-c013-4b07-9ce1-2177af72ae57"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 400,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Respond 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1200,
+        0
+      ],
+      "id": "0c716d16-ad9d-464a-913d-ae497cbeec16"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 404,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Respond 404",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1200,
+        200
+      ],
+      "id": "f4171b8d-6dc1-49ea-9091-a5e45fa886b3"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 409,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Respond 409",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1200,
+        400
+      ],
+      "id": "4307c107-b508-4646-9f38-c8373a91dd01"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 502,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Respond 502",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1200,
+        600
+      ],
+      "id": "8df124f2-2175-4acc-a8e2-94b2b560242e"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Prepare Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Request": {
+      "main": [
+        [
+          {
+            "node": "Action Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action Switch": {
+      "main": [
+        [
+          {
+            "node": "Telegram Send",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Weather API",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "node": "Unknown Action",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Backend Local Action",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unknown Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Send": {
+      "main": [
+        [
+          {
+            "node": "Normalize Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weather API": {
+      "main": [
+        [
+          {
+            "node": "Normalize Weather",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Backend Local Action": {
+      "main": [
+        [
+          {
+            "node": "Normalize Local Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Telegram": {
+      "main": [
+        [
+          {
+            "node": "Response Status Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Weather": {
+      "main": [
+        [
+          {
+            "node": "Response Status Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Local Action": {
+      "main": [
+        [
+          {
+            "node": "Response Status Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unknown Action": {
+      "main": [
+        [
+          {
+            "node": "Response Status Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Response Status Switch": {
+      "main": [
+        [
+          {
+            "node": "Respond 200",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 404",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 409",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 502",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": null,
+  "versionCounter": 56,
+  "triggerCount": 1,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-07-11T01:01:02.131Z",
+      "createdAt": "2026-07-11T01:01:02.131Z",
+      "role": "workflow:owner",
+      "workflowId": "aeccb8e4-0c68-4fe7-8f70-1af0835be4d9",
+      "projectId": "3w6GuRO4Zyv3C5nb",
+      "project": {
+        "updatedAt": "2026-05-24T01:52:01.430Z",
+        "createdAt": "2026-05-24T01:50:53.797Z",
+        "id": "3w6GuRO4Zyv3C5nb",
+        "name": "Luciano Salazar <salazar.lucianodavid@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "d6622a09-e194-477d-818a-af5d0b55b900"
+      }
+    }
+  ],
+  "versionMetadata": {
+    "name": null,
+    "description": null
+  }
+}

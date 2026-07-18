@@ -1,0 +1,40 @@
+{
+  "test": "presence_watchdog_real_backend_recovery",
+  "completed_at": "2026-07-14T05:25:34.456465+00:00",
+  "before": {
+    "pid": 29660,
+    "cwd_matches_project": true,
+    "command_is_backend": true,
+    "owns_backend_port": true
+  },
+  "controlled_backend_termination": {
+    "terminated_verified_pid": 29660,
+    "port_closed": true
+  },
+  "recovery": {
+    "watchdog_recovered": true,
+    "restart_calls": 1,
+    "new_pid": 18860,
+    "pid_changed": true,
+    "backend_http_ok": true,
+    "identity": {
+      "pid": 18860,
+      "cwd_matches_project": true,
+      "command_is_backend": true,
+      "owns_backend_port": true
+    }
+  },
+  "frontend": {
+    "pid_before": 7916,
+    "pid_after": 7916,
+    "same_process": true,
+    "http_ok": true,
+    "survived_backend_restart": true
+  },
+  "legitimate_busy_turn": {
+    "restart_deferred": true,
+    "restart_calls": 0
+  },
+  "unrelated_processes_terminated": 0,
+  "passed": true
+}

@@ -1,0 +1,13 @@
+{
+  "test": "presence_hotword_ambient_false_positives",
+  "completed_at_utc": "2026-07-15T20:51:10.007773+00:00",
+  "audio_local_only": true,
+  "audio_persisted": false,
+  "provider_at_start": "openwakeword",
+  "provider_at_end": "openwakeword",
+  "threshold": 0.9,
+  "duration_seconds": 300.547,
+  "intended_wakewords": 0,
+  "false_positives": 76,
+  "false_positives_per_hour": 910.340146
+}

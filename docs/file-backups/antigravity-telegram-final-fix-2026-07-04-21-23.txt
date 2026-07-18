@@ -1,0 +1,36 @@
+# MANIFIESTO: DIAGNÓSTICO QUIRÚRGICO CONTROLADO DE TELEGRAM
+Fecha/Hora: 2026-07-04T21:22:50-04:00
+
+## 1. Estado Actual
+- La aplicación local de Aester funciona correctamente.
+- Integraciones operativas probadas: Backend local, `/api/chat`, Finance (crea link, abre celular), Web Search (sin bucle), Google Drive Safety.
+- Problema crítico: Telegram no responde nada. La falla está aislada en la cadena: Telegram → Cloudflare → n8n → Aester Main Orchestrator → Send Final Telegram Message.
+
+## 2. Archivos Modificados Preexistentes
+(basado en `git status --short`)
+- Modificados en branch actual: .gitignore, config.json, index.html, package-lock.json, package.json, server/*, src/*, style.css, etc.
+- No trackeados: múltiples carpetas backend/, runtime/, config/, docs/, etc.
+
+## 3. Archivos que NO Tocaré
+- Archivos de la interfaz gráfica (UI, CSS, Vite, dist, desktop_app).
+- Archivos visuales (avatar, orbe, personaje).
+- Lógica de Finance, Web Search, Google Cloud Bridge, Drive/Docs/Calendar, Gmail OAuth.
+- Supabase, modelos, voz, tokens, credenciales.
+- Cognition, personality, memory.
+- No ejecutaré comandos destructivos ni de limpieza masiva de git.
+
+## 4. Archivos que Podría Tocar (solo tras backup)
+- `D:\Aester\Aester_Activo\runtime\cloudflare_url.txt` (sólo revisión)
+- `start_aester.ps1` o scripts de inicio de n8n (sólo para confirmar y arreglar `WEBHOOK_URL` y `NODE_OPTIONS` y reiniciar servicio).
+
+## 5. Workflows que Revisaré
+- `Aester Main Orchestrator` (específicamente Telegram Trigger y Send Final Telegram Message).
+
+## 6. Hipótesis del Problema
+- Hipótesis A: Telegram NO llega a n8n. Causa: la URL de Cloudflare cambió y `WEBHOOK_URL` en n8n quedó desactualizada. El webhook en api.telegram.org apunta a una URL muerta.
+- Hipótesis B: Telegram llega a n8n pero NO responde. Causa: Fallo en normalizador (chatId/telegramText mal formados), o timeout (ETIMEDOUT) en la salida a Telegram por falta de opciones TLS correctas en Node.js (`NODE_OPTIONS`), o falta de Retry en el nodo Send Final Telegram Message.
+
+## 7. Plan de Rollback
+- Cualquier archivo que deba ser editado se respaldará primero en `D:\Aester\Aester_Activo\docs\file-backups` con extensión `.bak`.
+- Los workflows a revisar/tocar se exportarán previamente en `D:\Aester\Aester_Activo\docs\n8n-backups`.
+- En caso de falla, se restaurarán las versiones originales y se reiniciará el sistema al estado inicial de este manifiesto.

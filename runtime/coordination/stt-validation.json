@@ -1,0 +1,36 @@
+{
+  "tested_at": "2026-07-12T20:17:46",
+  "score": 4,
+  "results": [
+    {
+      "phrase": "Aester, ¿me escuchas?",
+      "transcript": "Comuncio. Comuncio. Comuncio",
+      "intent_understood": false
+    },
+    {
+      "phrase": "Abre Spotify y busca música para concentrarme.",
+      "transcript": "Abre Spotify y busca música para concentrar.",
+      "intent_understood": true
+    },
+    {
+      "phrase": "Recuérdame terminar mi nota mañana a las diez.",
+      "transcript": "Recuerdame. Terminar minota mañana a las 10.",
+      "intent_understood": true
+    },
+    {
+      "phrase": "¿Qué tengo pendiente para hoy?",
+      "transcript": "Tengo pendiente para hoy.",
+      "intent_understood": true
+    },
+    {
+      "phrase": "Aester, te necesito.",
+      "transcript": "Aester. Necesito.",
+      "intent_understood": true
+    }
+  ],
+  "cycle": {
+    "ok": true,
+    "response": "¡Hola! ¿Cómo puedo ayudarte hoy?",
+    "spoken": true
+  }
+}

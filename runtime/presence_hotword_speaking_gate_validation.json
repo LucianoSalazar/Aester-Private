@@ -1,0 +1,14 @@
+{
+  "completed_at_utc": "2026-07-15T21:57:30Z",
+  "test": "presence_hotword_is_speaking_gate",
+  "command": "C:\\Python311\\python.exe -m pytest -q tests\\test_presence_phase4.py tests\\test_presence_phase5.py",
+  "passed": 9,
+  "failed": 0,
+  "verified_cases": [
+    "test_is_speaking_flag_coordinates_tts_and_hotword_guard",
+    "test_pause_cancels_faster_whisper_capture_for_tts_gate",
+    "test_tts_pause_interrupts_an_active_faster_whisper_capture"
+  ],
+  "openwakeword_pause_behavior": "model reset and 20-frame warm-up on every resume",
+  "audio_local_only": true
+}

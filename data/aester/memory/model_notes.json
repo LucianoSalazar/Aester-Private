@@ -1,0 +1,298 @@
+{
+  "default_model": "aester-fast",
+  "engine": "ollama",
+  "working_models": [
+    "aester-fast",
+    "qwen2.5-coder:3b",
+    "phi3:mini"
+  ],
+  "avoid_as_default": [
+    "mistral:latest"
+  ],
+  "notes": [
+    "Priorizar velocidad.",
+    "No usar modelos pesados por defecto."
+  ],
+  "history": [
+    {
+      "timestamp": "2026-06-12T21:40:54.349124+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-12T21:43:07.327903+00:00",
+      "model": "aester-normal",
+      "ok": false,
+      "elapsed": 14.037126700000954,
+      "error": "El modelo aester-normal tardo mas de 14s."
+    },
+    {
+      "timestamp": "2026-06-12T21:47:31.333650+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-12T21:48:27.390976+00:00",
+      "model": "aester-normal",
+      "ok": false,
+      "elapsed": 6.009479599997576,
+      "error": "El modelo aester-normal tardo mas de 14s."
+    },
+    {
+      "timestamp": "2026-06-12T21:52:14.344763+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-12T21:53:07.311114+00:00",
+      "model": "phi3:mini",
+      "ok": false,
+      "elapsed": 14.035271000000648,
+      "error": "El modelo phi3:mini tardo mas de 14s."
+    },
+    {
+      "timestamp": "2026-06-12T21:54:33.577241+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-12T21:55:21.216885+00:00",
+      "model": "phi3:mini",
+      "ok": false,
+      "elapsed": 14.021657800003595,
+      "error": "El modelo phi3:mini tardo mas de 14s."
+    },
+    {
+      "timestamp": "2026-06-13T22:50:25.311306+00:00",
+      "model": "phi3:mini",
+      "ok": false,
+      "elapsed": 15.91451830000733,
+      "error": "El modelo phi3:mini tardo mas de 14s."
+    },
+    {
+      "timestamp": "2026-06-14T03:32:29.488698+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-14T03:33:00.273903+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-14T03:55:49.549751+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-14T03:56:06.862494+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-14T04:00:04.499879+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-14T04:00:47.422443+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-14T04:07:40.624555+00:00",
+      "model": "phi3:mini",
+      "ok": false,
+      "elapsed": 10.012756500014802,
+      "error": "El modelo phi3:mini tardo mas de 10s."
+    },
+    {
+      "timestamp": "2026-06-14T04:08:01.845359+00:00",
+      "model": "phi3:mini",
+      "ok": false,
+      "elapsed": 10.018585600017104,
+      "error": "El modelo phi3:mini tardo mas de 10s."
+    },
+    {
+      "timestamp": "2026-06-14T04:08:23.175058+00:00",
+      "model": "phi3:mini",
+      "ok": false,
+      "elapsed": 10.065863900003023,
+      "error": "El modelo phi3:mini tardo mas de 10s."
+    },
+    {
+      "timestamp": "2026-06-14T04:08:43.325465+00:00",
+      "model": "phi3:mini",
+      "ok": false,
+      "elapsed": 10.02782760001719,
+      "error": "El modelo phi3:mini tardo mas de 10s."
+    },
+    {
+      "timestamp": "2026-06-14T04:09:03.861669+00:00",
+      "model": "phi3:mini",
+      "ok": false,
+      "elapsed": 10.086261799995555,
+      "error": "El modelo phi3:mini tardo mas de 10s."
+    },
+    {
+      "timestamp": "2026-06-14T04:14:04.060832+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-14T04:16:13.100453+00:00",
+      "model": "phi3:mini",
+      "ok": false,
+      "elapsed": 22.007578599994304,
+      "error": "El modelo phi3:mini tardo mas de 22s."
+    },
+    {
+      "timestamp": "2026-06-14T04:16:51.616789+00:00",
+      "model": "phi3:mini",
+      "ok": true,
+      "elapsed": 16.221433700004127,
+      "error": ""
+    },
+    {
+      "timestamp": "2026-06-14T04:17:11.832079+00:00",
+      "model": "aester-fast",
+      "ok": true,
+      "elapsed": 20.135880000016186,
+      "error": ""
+    },
+    {
+      "timestamp": "2026-06-14T04:17:22.530577+00:00",
+      "model": "aester-fast",
+      "ok": true,
+      "elapsed": 10.611425799987046,
+      "error": ""
+    },
+    {
+      "timestamp": "2026-06-14T04:17:31.420301+00:00",
+      "model": "aester-fast",
+      "ok": true,
+      "elapsed": 8.821582600008696,
+      "error": ""
+    },
+    {
+      "timestamp": "2026-06-14T04:20:47.602019+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-14T04:22:19.323730+00:00",
+      "model": "phi3:mini",
+      "ok": true,
+      "elapsed": 18.17016199999489,
+      "error": ""
+    },
+    {
+      "timestamp": "2026-06-14T04:23:10.367929+00:00",
+      "model": "phi3:mini",
+      "ok": true,
+      "elapsed": 20.941199900000356,
+      "error": ""
+    },
+    {
+      "timestamp": "2026-06-14T04:23:34.045888+00:00",
+      "model": "aester-fast",
+      "ok": true,
+      "elapsed": 23.545856199983973,
+      "error": ""
+    },
+    {
+      "timestamp": "2026-06-14T04:23:52.024790+00:00",
+      "model": "aester-fast",
+      "ok": true,
+      "elapsed": 17.877401000005193,
+      "error": ""
+    },
+    {
+      "timestamp": "2026-06-14T04:28:19.936490+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-14T04:28:26.899681+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-14T04:31:17.702121+00:00",
+      "model": "qwen2.5-coder:3b",
+      "ok": false,
+      "elapsed": 30.03657149997889,
+      "error": "El modelo qwen2.5-coder:3b tardo mas de 30s."
+    },
+    {
+      "timestamp": "2026-06-14T04:31:46.748152+00:00",
+      "model": "aester-fast",
+      "ok": true,
+      "elapsed": 28.948517199984053,
+      "error": ""
+    },
+    {
+      "timestamp": "2026-06-14T04:32:10.998149+00:00",
+      "model": "aester-fast",
+      "ok": true,
+      "elapsed": 24.184451699984493,
+      "error": ""
+    },
+    {
+      "timestamp": "2026-06-14T04:32:34.845734+00:00",
+      "model": "aester-fast",
+      "ok": true,
+      "elapsed": 23.750972800015006,
+      "error": ""
+    },
+    {
+      "timestamp": "2026-06-14T04:36:26.182624+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-14T04:37:01.927553+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-06-14T04:37:45.076392+00:00",
+      "model": "aester-fast",
+      "ok": false,
+      "elapsed": 0.0,
+      "error": "timeout"
+    }
+  ]
+}

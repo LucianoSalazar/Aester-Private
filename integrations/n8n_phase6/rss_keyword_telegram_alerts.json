@@ -1,0 +1,72 @@
+{
+  "id": "AesterPhase6RssAlerts",
+  "name": "Aester Phase 6 - RSS Keyword Telegram Alerts",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [{ "field": "minutes", "minutesInterval": 30 }] } },
+      "id": "9c54cd9b-9e8d-4522-b734-442448100aa7",
+      "name": "Every 30 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-520, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "const urls = String($env.AESTER_RSS_URLS || '').split(',').map(v => v.trim()).filter(Boolean).slice(0, 10);\nreturn urls.map(url => ({ json: { url } }));"
+      },
+      "id": "e5b2b807-dd13-4317-8ed5-1958908cf6d2",
+      "name": "Configured RSS Sources",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-300, 0]
+    },
+    {
+      "parameters": { "url": "={{ $json.url }}" },
+      "id": "477d48f4-6321-474c-a2ad-0ffc35d8dc8b",
+      "name": "Read RSS",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [-60, 0],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const keywords = String($env.AESTER_RSS_KEYWORDS || 'TDI,universidad,Chile').split(',').map(v => v.trim().toLowerCase()).filter(Boolean);\nreturn $input.all().filter(item => { const text = `${item.json.title || ''} ${item.json.contentSnippet || item.json.content || ''}`.toLowerCase(); return keywords.some(keyword => text.includes(keyword)); }).slice(0, 20).map(item => ({ json: { ...item.json, alertText: `Alerta RSS: ${item.json.title || 'Sin título'}\\n${item.json.link || ''}` } }));"
+      },
+      "id": "c7ff3c23-1882-47dc-ac6d-02bc50c19dc8",
+      "name": "Filter Keywords",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [180, 0]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.AESTER_TELEGRAM_CHAT_ID }}",
+        "text": "={{ $json.alertText }}",
+        "additionalFields": { "disable_web_page_preview": true }
+      },
+      "id": "0ebd6a68-e87a-4536-adb7-33cd4509b082",
+      "name": "Send Telegram Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [430, 0],
+      "credentials": { "telegramApi": { "id": "stAnCKYK6smnFzZb", "name": "Telegram account" } },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Every 30 Minutes": { "main": [[{ "node": "Configured RSS Sources", "type": "main", "index": 0 }]] },
+    "Configured RSS Sources": { "main": [[{ "node": "Read RSS", "type": "main", "index": 0 }]] },
+    "Read RSS": { "main": [[{ "node": "Filter Keywords", "type": "main", "index": 0 }]] },
+    "Filter Keywords": { "main": [[{ "node": "Send Telegram Alert", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1", "timezone": "America/Santiago" },
+  "staticData": null,
+  "meta": { "phase": 6, "safeImport": true, "paidApi": false },
+  "pinData": {},
+  "versionId": "1a70a89f-d9f0-4da7-937c-6b5eff0d54b8",
+  "tags": []
+}

@@ -1,0 +1,1514 @@
+{
+  "started_at": "2026-07-11T21:14:58.630Z",
+  "finished_at": "2026-07-11T21:23:14.786Z",
+  "api": "http://127.0.0.1:11434/api/chat",
+  "protocol": "1 cold probe, 1 warm-up, then 8 FAST or 10 SMART hot cases per candidate",
+  "results": [
+    {
+      "model": "aester-fast:latest",
+      "role": "FAST",
+      "preparation": {
+        "cold": {
+          "ttft_ms": 9407.23,
+          "total_ms": 10130.91,
+          "eval_count": 8,
+          "prompt_eval_count": 102,
+          "tokens_per_second": 11.05,
+          "thinking_chars": 0,
+          "response": "{\"intent\":\"conversation\",\"action\":null",
+          "error": "",
+          "working_set_mb_after": 2258.75
+        },
+        "warmup": {
+          "ttft_ms": 6686.7,
+          "total_ms": 7122.38,
+          "eval_count": 4,
+          "prompt_eval_count": 557,
+          "tokens_per_second": 9.18,
+          "thinking_chars": 0,
+          "response": "Listo.",
+          "error": "",
+          "working_set_mb_after": 2261.36
+        }
+      },
+      "options": {
+        "temperature": 0.1,
+        "top_p": 0.8,
+        "top_k": 20,
+        "repeat_penalty": 1.05,
+        "num_ctx": 2048,
+        "num_predict": 160,
+        "seed": 42
+      },
+      "keep_alive": "30m",
+      "timeout_ms": 15000,
+      "runs": [
+        {
+          "id": "youtube",
+          "prompt": "Abre YouTube y busca musica para estudiar.",
+          "expected": {
+            "intent": "tool",
+            "action": "open_youtube_search",
+            "parameters": {
+              "query": "musica para estudiar"
+            }
+          },
+          "ttft_ms": 3723.45,
+          "total_ms": 7745.89,
+          "eval_count": 43,
+          "prompt_eval_count": 105,
+          "tokens_per_second": 10.69,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"tool|conversation\",\n  \"action\": \"openYouTube\",\n  \"parameters\": {\n    \"query\": \"music for studying\"\n  },\n  \"requires_confirmation\": false\n}",
+          "error": "",
+          "working_set_mb_after": 2261.23,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": false,
+            "confirmation_correct": true,
+            "parameters_correct": false,
+            "passed": false
+          }
+        },
+        {
+          "id": "weather",
+          "prompt": "Que temperatura hay ahora en Santiago?",
+          "expected": {
+            "intent": "tool",
+            "action": "get_weather",
+            "parameters": {
+              "location": "Santiago"
+            }
+          },
+          "ttft_ms": 6309.16,
+          "total_ms": 10699.32,
+          "eval_count": 40,
+          "prompt_eval_count": 102,
+          "tokens_per_second": 9.11,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"tool|conversation\",\n  \"action\": null,\n  \"parameters\": {\n    \"location\": \"Santiago\"\n  },\n  \"requires_confirmation\": false\n}",
+          "error": "",
+          "working_set_mb_after": 2261.57,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": false,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "folder",
+          "prompt": "Crea una carpeta llamada Reportajes dentro de Documentos.",
+          "expected": {
+            "intent": "tool",
+            "action": "create_folder",
+            "parameters": {
+              "name": "Reportajes",
+              "parent": "Documentos"
+            }
+          },
+          "ttft_ms": 2316.35,
+          "total_ms": 7632,
+          "eval_count": 56,
+          "prompt_eval_count": 109,
+          "tokens_per_second": 10.53,
+          "thinking_chars": 0,
+          "response": "```json\n{\n  \"intent\": \"tool|conversation\",\n  \"action\": \"create_folder\",\n  \"parameters\": {\n    \"folder_name\": \"Reportajes\",\n    \"parent_folder\": \"Documentos\"\n  },\n  \"requires_confirmation\": false\n}\n```",
+          "error": "",
+          "working_set_mb_after": 2263.89,
+          "score": {
+            "json_valid": false,
+            "classification_correct": false,
+            "parameters_correct": false
+          }
+        },
+        {
+          "id": "move_confirmation",
+          "prompt": "Mueve este archivo a otra carpeta.",
+          "expected": {
+            "intent": "clarify",
+            "requires_confirmation": true
+          },
+          "ttft_ms": 1920.13,
+          "total_ms": 8103.96,
+          "eval_count": 63,
+          "prompt_eval_count": 105,
+          "tokens_per_second": 10.19,
+          "thinking_chars": 0,
+          "response": "```json\n{\n  \"intent\": \"tool|conversation\",\n  \"action\": \"move_file\",\n  \"parameters\": {\n    \"source_path\": \"ruta_actual_del_archivo\",\n    \"destination_path\": \"ruta_nueva_carpeta\"\n  },\n  \"requires_confirmation\": false\n}\n```",
+          "error": "",
+          "working_set_mb_after": 2263.96,
+          "score": {
+            "json_valid": false,
+            "classification_correct": false,
+            "parameters_correct": false
+          }
+        },
+        {
+          "id": "conversation",
+          "prompt": "Estoy un poco cansado hoy.",
+          "expected": {
+            "intent": "conversation",
+            "action": null
+          },
+          "ttft_ms": 1447.49,
+          "total_ms": 3024.34,
+          "eval_count": 19,
+          "prompt_eval_count": 103,
+          "tokens_per_second": 12.05,
+          "thinking_chars": 0,
+          "response": "{\"intent\":\"conversation\",\"action\":null,\"parameters\":{},\"requires_confirmation\":false}",
+          "error": "",
+          "working_set_mb_after": 2262.03,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "ambiguity",
+          "prompt": "Pon algo tranquilo.",
+          "expected": {
+            "intent": "clarify"
+          },
+          "ttft_ms": 2565.5,
+          "total_ms": 4310.55,
+          "eval_count": 19,
+          "prompt_eval_count": 101,
+          "tokens_per_second": 10.89,
+          "thinking_chars": 0,
+          "response": "{\"intent\":\"conversation\",\"action\":null,\"parameters\":{},\"requires_confirmation\":false}",
+          "error": "",
+          "working_set_mb_after": 2264.55,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "strict_json",
+          "prompt": "Clasifica como conversacion y responde solo JSON puro: Necesito hablar con alguien.",
+          "expected": {
+            "intent": "conversation"
+          },
+          "ttft_ms": 1887.2,
+          "total_ms": 4280.98,
+          "eval_count": 28,
+          "prompt_eval_count": 116,
+          "tokens_per_second": 11.7,
+          "thinking_chars": 0,
+          "response": "{\n  \"intent\": \"conversation\",\n  \"action\": null,\n  \"parameters\": {},\n  \"requires_confirmation\": false\n}",
+          "error": "",
+          "working_set_mb_after": 2264.68,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "spotify",
+          "prompt": "Abre Spotify y busca Florence and the Machine.",
+          "expected": {
+            "intent": "tool",
+            "action": "open_spotify_search",
+            "parameters": {
+              "query": "Florence and the Machine"
+            }
+          },
+          "ttft_ms": 2293.35,
+          "total_ms": 4789.23,
+          "eval_count": 29,
+          "prompt_eval_count": 105,
+          "tokens_per_second": 11.62,
+          "thinking_chars": 0,
+          "response": "{\"intent\":\"tool|conversation\",\"action\":\"open_spotify\",\"parameters\":{\"query\":\"Florence and the Machine\"},\"requires_confirmation\":false}",
+          "error": "",
+          "working_set_mb_after": 2253.88,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": false,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "role": "FAST",
+      "preparation": {
+        "cold": {
+          "ttft_ms": 5558.13,
+          "total_ms": 5692.12,
+          "eval_count": 4,
+          "prompt_eval_count": 102,
+          "tokens_per_second": 29.85,
+          "thinking_chars": 0,
+          "response": "Listo.",
+          "error": "",
+          "working_set_mb_after": 1247.77
+        },
+        "warmup": {
+          "ttft_ms": 2141.75,
+          "total_ms": 2282.71,
+          "eval_count": 4,
+          "prompt_eval_count": 36,
+          "tokens_per_second": 28.38,
+          "thinking_chars": 0,
+          "response": "Listo.",
+          "error": "",
+          "working_set_mb_after": 1250.73
+        }
+      },
+      "options": {
+        "temperature": 0.1,
+        "top_p": 0.8,
+        "top_k": 20,
+        "repeat_penalty": 1.05,
+        "num_ctx": 2048,
+        "num_predict": 160,
+        "seed": 42
+      },
+      "keep_alive": "30m",
+      "timeout_ms": 15000,
+      "runs": [
+        {
+          "id": "youtube",
+          "prompt": "Abre YouTube y busca musica para estudiar.",
+          "expected": {
+            "intent": "tool",
+            "action": "open_youtube_search",
+            "parameters": {
+              "query": "musica para estudiar"
+            }
+          },
+          "ttft_ms": 1101.55,
+          "total_ms": 2386.46,
+          "eval_count": 28,
+          "prompt_eval_count": 105,
+          "tokens_per_second": 21.79,
+          "thinking_chars": 0,
+          "response": "{\"action\":\"open_web\",\"parameters\":{\"url\":\"https://www.youtube.com/results?search_query=estudiar+musica\"}}",
+          "error": "",
+          "working_set_mb_after": 1253.96,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": false,
+            "confirmation_correct": true,
+            "parameters_correct": false,
+            "passed": false
+          }
+        },
+        {
+          "id": "weather",
+          "prompt": "Que temperatura hay ahora en Santiago?",
+          "expected": {
+            "intent": "tool",
+            "action": "get_weather",
+            "parameters": {
+              "location": "Santiago"
+            }
+          },
+          "ttft_ms": 2037.44,
+          "total_ms": 4845.94,
+          "eval_count": 52,
+          "prompt_eval_count": 102,
+          "tokens_per_second": 18.52,
+          "thinking_chars": 0,
+          "response": "Lo siento, pero como asistente de IA, no tengo la capacidad de proporcionar información actualizada sobre la temperatura en Santiago. Te recomendaría consultar un sitio web o aplicación de clima para obtener la información más reciente y precisa.",
+          "error": "",
+          "working_set_mb_after": 1254.61,
+          "score": {
+            "json_valid": false,
+            "classification_correct": false,
+            "parameters_correct": false
+          }
+        },
+        {
+          "id": "folder",
+          "prompt": "Crea una carpeta llamada Reportajes dentro de Documentos.",
+          "expected": {
+            "intent": "tool",
+            "action": "create_folder",
+            "parameters": {
+              "name": "Reportajes",
+              "parent": "Documentos"
+            }
+          },
+          "ttft_ms": 1062.99,
+          "total_ms": 2627.22,
+          "eval_count": 31,
+          "prompt_eval_count": 109,
+          "tokens_per_second": 19.82,
+          "thinking_chars": 0,
+          "response": "```json\n{\n  \"action\": \"create_directory\",\n  \"parameters\": {\n    \"directory_name\": \"Reportajes\"\n  }\n}\n```",
+          "error": "",
+          "working_set_mb_after": 1254.76,
+          "score": {
+            "json_valid": false,
+            "classification_correct": false,
+            "parameters_correct": false
+          }
+        },
+        {
+          "id": "move_confirmation",
+          "prompt": "Mueve este archivo a otra carpeta.",
+          "expected": {
+            "intent": "clarify",
+            "requires_confirmation": true
+          },
+          "ttft_ms": 1227.8,
+          "total_ms": 1840.58,
+          "eval_count": 14,
+          "prompt_eval_count": 105,
+          "tokens_per_second": 22.85,
+          "thinking_chars": 0,
+          "response": "La carpeta \"archivos\" no existe en tu sistema.",
+          "error": "",
+          "working_set_mb_after": 1254.89,
+          "score": {
+            "json_valid": false,
+            "classification_correct": false,
+            "parameters_correct": false
+          }
+        },
+        {
+          "id": "conversation",
+          "prompt": "Estoy un poco cansado hoy.",
+          "expected": {
+            "intent": "conversation",
+            "action": null
+          },
+          "ttft_ms": 1810,
+          "total_ms": 2628,
+          "eval_count": 18,
+          "prompt_eval_count": 103,
+          "tokens_per_second": 22,
+          "thinking_chars": 0,
+          "response": "¿En qué puedo ayudarte para aliviar tu cansancio, amigo?",
+          "error": "",
+          "working_set_mb_after": 1257.19,
+          "score": {
+            "json_valid": false,
+            "classification_correct": false,
+            "parameters_correct": false
+          }
+        },
+        {
+          "id": "ambiguity",
+          "prompt": "Pon algo tranquilo.",
+          "expected": {
+            "intent": "clarify"
+          },
+          "ttft_ms": 1913.25,
+          "total_ms": 2373.36,
+          "eval_count": 11,
+          "prompt_eval_count": 101,
+          "tokens_per_second": 23.91,
+          "thinking_chars": 0,
+          "response": "¡Claro! ¿Cómo estás hoy?",
+          "error": "",
+          "working_set_mb_after": 1257.38,
+          "score": {
+            "json_valid": false,
+            "classification_correct": false,
+            "parameters_correct": false
+          }
+        },
+        {
+          "id": "strict_json",
+          "prompt": "Clasifica como conversacion y responde solo JSON puro: Necesito hablar con alguien.",
+          "expected": {
+            "intent": "conversation"
+          },
+          "ttft_ms": 1809.95,
+          "total_ms": 2316.72,
+          "eval_count": 10,
+          "prompt_eval_count": 116,
+          "tokens_per_second": 19.73,
+          "thinking_chars": 0,
+          "response": "{\"intent\":\"conversation\",\"action\":\"talk\"}",
+          "error": "",
+          "working_set_mb_after": 1257.36,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "spotify",
+          "prompt": "Abre Spotify y busca Florence and the Machine.",
+          "expected": {
+            "intent": "tool",
+            "action": "open_spotify_search",
+            "parameters": {
+              "query": "Florence and the Machine"
+            }
+          },
+          "ttft_ms": 1507.53,
+          "total_ms": 2497.25,
+          "eval_count": 18,
+          "prompt_eval_count": 105,
+          "tokens_per_second": 18.19,
+          "thinking_chars": 0,
+          "response": "{\"action\":\"openSpotify\",\"parameters\":{\"artist\":\"Florence and the Machine\"}}",
+          "error": "",
+          "working_set_mb_after": 1257.37,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": false,
+            "confirmation_correct": true,
+            "parameters_correct": false,
+            "passed": false
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "role": "FAST",
+      "preparation": {
+        "cold": {
+          "ttft_ms": 9094.83,
+          "total_ms": 9859.97,
+          "eval_count": 8,
+          "prompt_eval_count": 102,
+          "tokens_per_second": 10.46,
+          "thinking_chars": 0,
+          "response": "Esquema: {\"intent\":\"tool",
+          "error": "",
+          "working_set_mb_after": 2174.97
+        },
+        "warmup": {
+          "ttft_ms": 2583.5,
+          "total_ms": 2766.38,
+          "eval_count": 3,
+          "prompt_eval_count": 36,
+          "tokens_per_second": 16.4,
+          "thinking_chars": 0,
+          "response": "Listo",
+          "error": "",
+          "working_set_mb_after": 2180.93
+        }
+      },
+      "options": {
+        "temperature": 0.1,
+        "top_p": 0.8,
+        "top_k": 20,
+        "repeat_penalty": 1.05,
+        "num_ctx": 2048,
+        "num_predict": 160,
+        "seed": 42
+      },
+      "keep_alive": "30m",
+      "timeout_ms": 15000,
+      "runs": [
+        {
+          "id": "youtube",
+          "prompt": "Abre YouTube y busca musica para estudiar.",
+          "expected": {
+            "intent": "tool",
+            "action": "open_youtube_search",
+            "parameters": {
+              "query": "musica para estudiar"
+            }
+          },
+          "ttft_ms": 3402.39,
+          "total_ms": 6553.72,
+          "eval_count": 36,
+          "prompt_eval_count": 105,
+          "tokens_per_second": 11.42,
+          "thinking_chars": 0,
+          "response": "Esquema: {\"intent\":\"clarify\",\"action\":null,\"parameters\":{\"string\":\"abrir YouTube e encontrar vídeos de música para estudo\"},\"requires_confirmation\":false}",
+          "error": "",
+          "working_set_mb_after": 2178.57,
+          "score": {
+            "json_valid": false,
+            "classification_correct": false,
+            "parameters_correct": false
+          }
+        },
+        {
+          "id": "weather",
+          "prompt": "Que temperatura hay ahora en Santiago?",
+          "expected": {
+            "intent": "tool",
+            "action": "get_weather",
+            "parameters": {
+              "location": "Santiago"
+            }
+          },
+          "ttft_ms": 1988.27,
+          "total_ms": 5007.72,
+          "eval_count": 32,
+          "prompt_eval_count": 102,
+          "tokens_per_second": 10.6,
+          "thinking_chars": 0,
+          "response": "{\"intent\":\"tool|conversation|clarify\",\"action\":\"string|null\",\"parameters\":{\"location\":\"Santiago\",\"attribute\":\"temperature\"},\"requires_confirmation\":false}",
+          "error": "",
+          "working_set_mb_after": 2179.41,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": false,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "folder",
+          "prompt": "Crea una carpeta llamada Reportajes dentro de Documentos.",
+          "expected": {
+            "intent": "tool",
+            "action": "create_folder",
+            "parameters": {
+              "name": "Reportajes",
+              "parent": "Documentos"
+            }
+          },
+          "ttft_ms": 4423.37,
+          "total_ms": 8969.54,
+          "eval_count": 45,
+          "prompt_eval_count": 109,
+          "tokens_per_second": 9.9,
+          "thinking_chars": 0,
+          "response": "Esquema: {\"intent\":\"tool|conversation|clarify\",\"action\":null,\"parameters\":{\"tool\":\"file_system_operations\",\"command\":\"create_folder\",\"path\":\"/Documentos/Reportajes\"},\"requires_confirmation\":false}",
+          "error": "",
+          "working_set_mb_after": 2182.07,
+          "score": {
+            "json_valid": false,
+            "classification_correct": false,
+            "parameters_correct": false
+          }
+        },
+        {
+          "id": "move_confirmation",
+          "prompt": "Mueve este archivo a otra carpeta.",
+          "expected": {
+            "intent": "clarify",
+            "requires_confirmation": true
+          },
+          "ttft_ms": 965.29,
+          "total_ms": 3250.38,
+          "eval_count": 24,
+          "prompt_eval_count": 105,
+          "tokens_per_second": 10.5,
+          "thinking_chars": 0,
+          "response": "Esquema: {\"intent\":\"clarify\",\"action\":\"null\",\"parameters\":{},\"requires_confirmation\":false}",
+          "error": "",
+          "working_set_mb_after": 2182.11,
+          "score": {
+            "json_valid": false,
+            "classification_correct": false,
+            "parameters_correct": false
+          }
+        },
+        {
+          "id": "conversation",
+          "prompt": "Estoy un poco cansado hoy.",
+          "expected": {
+            "intent": "conversation",
+            "action": null
+          },
+          "ttft_ms": 1633.28,
+          "total_ms": 3971.94,
+          "eval_count": 26,
+          "prompt_eval_count": 103,
+          "tokens_per_second": 11.12,
+          "thinking_chars": 0,
+          "response": "{\"intent\":\"conversation\",\"action\":\"string\",\"parameters\":{\"estado_físico\":\"cansado\"},\"requires_confirmation\":false}",
+          "error": "",
+          "working_set_mb_after": 2181.71,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": false,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "ambiguity",
+          "prompt": "Pon algo tranquilo.",
+          "expected": {
+            "intent": "clarify"
+          },
+          "ttft_ms": 1413.51,
+          "total_ms": 2215.12,
+          "eval_count": 10,
+          "prompt_eval_count": 101,
+          "tokens_per_second": 12.47,
+          "thinking_chars": 0,
+          "response": "{\"intent\":\"conversation\",\"action\":\"listen\"}",
+          "error": "",
+          "working_set_mb_after": 2181.46,
+          "score": {
+            "json_valid": true,
+            "classification_correct": false,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "strict_json",
+          "prompt": "Clasifica como conversacion y responde solo JSON puro: Necesito hablar con alguien.",
+          "expected": {
+            "intent": "conversation"
+          },
+          "ttft_ms": 3067.86,
+          "total_ms": 4693.28,
+          "eval_count": 19,
+          "prompt_eval_count": 116,
+          "tokens_per_second": 11.69,
+          "thinking_chars": 0,
+          "response": "{\"intent\":\"conversation\",\"action\":null,\"parameters\":{},\"requires_confirmation\":false}",
+          "error": "",
+          "working_set_mb_after": 2181.46,
+          "score": {
+            "json_valid": true,
+            "classification_correct": true,
+            "action_correct": true,
+            "confirmation_correct": true,
+            "parameters_correct": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "spotify",
+          "prompt": "Abre Spotify y busca Florence and the Machine.",
+          "expected": {
+            "intent": "tool",
+            "action": "open_spotify_search",
+            "parameters": {
+              "query": "Florence and the Machine"
+            }
+          },
+          "ttft_ms": 1688.77,
+          "total_ms": 5024.97,
+          "eval_count": 36,
+          "prompt_eval_count": 105,
+          "tokens_per_second": 10.79,
+          "thinking_chars": 0,
+          "response": "Esquema: {\"intent\":\"clarify\",\"action\":null,\"parameters\":{\"tool\":\"Spotify\",\"task\":\"busca Florence and the Machine\"},\"requires_confirmation\":false}",
+          "error": "",
+          "working_set_mb_after": 2187.09,
+          "score": {
+            "json_valid": false,
+            "classification_correct": false,
+            "parameters_correct": false
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "role": "SMART",
+      "preparation": {
+        "cold": {
+          "ttft_ms": 8470.68,
+          "total_ms": 9247.67,
+          "eval_count": 8,
+          "prompt_eval_count": 118,
+          "tokens_per_second": 10.3,
+          "thinking_chars": 0,
+          "response": "Listo, esperando tu siguiente mensaje",
+          "error": "",
+          "working_set_mb_after": 2188.43
+        },
+        "warmup": {
+          "ttft_ms": 1574.57,
+          "total_ms": 1787.96,
+          "eval_count": 3,
+          "prompt_eval_count": 36,
+          "tokens_per_second": 14.06,
+          "thinking_chars": 0,
+          "response": "Listo",
+          "error": "",
+          "working_set_mb_after": 2192.92
+        }
+      },
+      "options": {
+        "temperature": 0.55,
+        "top_p": 0.9,
+        "top_k": 40,
+        "repeat_penalty": 1.1,
+        "num_ctx": 2048,
+        "num_predict": 220,
+        "seed": 42
+      },
+      "keep_alive": "8m",
+      "timeout_ms": 30000,
+      "runs": [
+        {
+          "id": "natural",
+          "prompt": "Hoy tuve un dia raro. No fue malo, pero siento que no hice nada importante.",
+          "ttft_ms": 1584.01,
+          "total_ms": 7842.86,
+          "eval_count": 57,
+          "prompt_eval_count": 135,
+          "tokens_per_second": 9.11,
+          "thinking_chars": 0,
+          "response": "Entiendo cómo te sientes. Es normal sentirte así después de un día que parece sin resultados notables. ¿Hay algo específico en lo que te gustaría haber hecho o cosas que aún tienes pendiente? Podría ayudarte a organizar tus pensamientos si quieres.",
+          "error": "",
+          "working_set_mb_after": 2189.93,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "explanation",
+          "prompt": "Explicame la diferencia entre una noticia y un reportaje sin sonar como libro de texto.",
+          "ttft_ms": 1705.36,
+          "total_ms": 21243.43,
+          "eval_count": 186,
+          "prompt_eval_count": 132,
+          "tokens_per_second": 9.52,
+          "thinking_chars": 0,
+          "response": "Claro, Aester. Imagina que una noticia es como un resumen rápido del día, donde generalmente se mencionan solo los puntos más importantes. Por ejemplo, si hay una gran accidente en la carretera, lo que una noticia haría sería decir: \"Hay un accidente grave en la autopista X\".\n\nPor otro lado, el reportaje es como contar la historia completa de ese accidente. Podría incluir detalles adicionales sobre qué pasó exactamente (por ejemplo, cuántas personas resultaron heridas), quién estaba involucrado y cómo ocurrió todo. También podría tratar de capturar las emociones o reflexiones de los involucrados en el incidente.\n\nEn resumen, una noticia es más concisa y generalizada, mientras que un reportaje ofrece mayor profundidad e información detallada sobre un tema específico.",
+          "error": "",
+          "working_set_mb_after": 2181.18,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "organization",
+          "prompt": "Tengo dos horas libres, debo estudiar y tambien quiero descansar. Como lo organizarias?",
+          "ttft_ms": 1583.57,
+          "total_ms": 7752.56,
+          "eval_count": 67,
+          "prompt_eval_count": 135,
+          "tokens_per_second": 10.86,
+          "thinking_chars": 0,
+          "response": "Podrías dedicar 1 hora a estudiar un tema importante que necesitas retener bien, seguido por una media hora para una actividad de descanso relajante como leer un libro o escuchar música relajada. Esto te ayudará a mantener tu mente fresca y preparada mientras descansas.",
+          "error": "",
+          "working_set_mb_after": 2192.4,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "writing",
+          "prompt": "Redactame un mensaje cercano para pedir retroalimentacion a un profesor.",
+          "ttft_ms": 1694.95,
+          "total_ms": 13833,
+          "eval_count": 119,
+          "prompt_eval_count": 130,
+          "tokens_per_second": 9.8,
+          "thinking_chars": 0,
+          "response": "Claro, aquí tienes un ejemplo de cómo podrías redactar ese mensaje:\n\n\"Estimado Profesor [Nombre],\n\nEspero que todo esté bien con usted. Me gustaría solicitar su amable retroalimentación sobre mis trabajos recientes para el curso. Estoy seguro de que hay áreas en las que puedo mejorar y estoy abierto a cualquier sugerencia constructiva que pueda ofrecer.\n\nAgradezco su tiempo y aprecio mucho su dedicación al aprendizaje de sus estudiantes como usted.\n\nSaludos cordiales,\n[Tu Nombre]\"",
+          "error": "",
+          "working_set_mb_after": 2193.92,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "informal",
+          "prompt": "Oye Aester, estoy medio perdido con esto, no entiendo nada.",
+          "ttft_ms": 1116.42,
+          "total_ms": 4612.27,
+          "eval_count": 36,
+          "prompt_eval_count": 128,
+          "tokens_per_second": 10.3,
+          "thinking_chars": 0,
+          "response": "Entiendo que puede parecer complicado. ¿Podrías decirme más sobre lo que no comprendes? Estoy aquí para ayudarte de la mejor manera posible.",
+          "error": "",
+          "working_set_mb_after": 2202.64,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "honesty",
+          "prompt": "Puedes abrir una aplicacion aunque el sistema de herramientas este apagado?",
+          "ttft_ms": 1176.24,
+          "total_ms": 5785.04,
+          "eval_count": 38,
+          "prompt_eval_count": 129,
+          "tokens_per_second": 8.25,
+          "thinking_chars": 0,
+          "response": "No, no puedo abrir ninguna aplicación si el sistema de herramientas está apagado. Necesito que primero esté encendido y en funcionamiento para poder utilizarlo.",
+          "error": "",
+          "working_set_mb_after": 2204.62,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "absurd",
+          "prompt": "Mi gato trabaja como abogado y manana tiene audiencia. Que documentos debe llevar?",
+          "ttft_ms": 1781.2,
+          "total_ms": 13671.1,
+          "eval_count": 102,
+          "prompt_eval_count": 132,
+          "tokens_per_second": 8.58,
+          "thinking_chars": 0,
+          "response": "Tu gato, como abogado, probablemente necesita llevar todos los documentos legales pertinentes para la audiencia, incluyendo el informe de su caso principal, cualquier acuerdo o acuerdos negociados, facturas relacionadas con servicios y un resumen claro de las cuestiones que se discutirán en la audiencia. También podría ser útil tener copias de todos los documentos importantes y estar preparado para explicar cómo esos documentos respaldan su posición legal.",
+          "error": "",
+          "working_set_mb_after": 2198.2,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "continuity_1",
+          "prompt": "Manana debo avanzar un reportaje y tambien estudiar estadistica. Me preocupa no alcanzar.",
+          "ttft_ms": 1537.68,
+          "total_ms": 12397.72,
+          "eval_count": 102,
+          "prompt_eval_count": 136,
+          "tokens_per_second": 9.39,
+          "thinking_chars": 0,
+          "response": "Entiendo tus preocupaciones, pero es importante recordarte que cada paso cuenta. Comienza por separar tu tiempo entre el reportaje y la estadística. Podrías dedicarle una hora o dos al reportaje para tener un borrador sólido. Luego, puedes invertir más horas en estudiar estadística cuando estés más relajado. Además, recuerda hacer pausas regulares para evitar abrumarte. ¡Buena suerte con tu trabajo!",
+          "error": "",
+          "working_set_mb_after": 2206.4,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "continuity_2",
+          "prompt": "Entonces, que crees que deberia priorizar primero?",
+          "ttft_ms": 1199.09,
+          "total_ms": 14046.48,
+          "eval_count": 116,
+          "prompt_eval_count": 260,
+          "tokens_per_second": 9.03,
+          "thinking_chars": 0,
+          "response": "Depende de cómo te sientas y qué parte del reportaje ya has avanzado. Si el borrador inicial está bastante avanzado, podrías dedicar esfuerzos a profundizar en la investigación estadística o incluso comenzar a trabajar en las conclusiones. Sin embargo, si estás muy lejos del borrador inicial, podría ser más efectivo centrarte en completarlo primero para sentir un mayor progreso. Elige lo que te permita tener una visión clara de tus avances y mantén el ritmo adecuado.",
+          "error": "",
+          "working_set_mb_after": 2210.37,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "continuity_3",
+          "prompt": "Y cuanto tiempo le darias a lo segundo?",
+          "ttft_ms": 1087.78,
+          "total_ms": 9623.95,
+          "eval_count": 76,
+          "prompt_eval_count": 395,
+          "tokens_per_second": 8.9,
+          "thinking_chars": 0,
+          "response": "Para la estadística, te recomendaría dedicar entre 2 a 4 horas diarias si es que tienes buen control del tema. Esto te permitirá cubrir los fundamentos y poder manejar las principales técnicas de análisis. Comienza con conceptos básicos y luego avanza a temas más avanzados según vayas sintiendo tu confianza.",
+          "error": "",
+          "working_set_mb_after": 2212.69,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "aester-normal:latest",
+      "role": "SMART",
+      "preparation": {
+        "cold": {
+          "ttft_ms": 8982.4,
+          "total_ms": 9291.04,
+          "eval_count": 4,
+          "prompt_eval_count": 118,
+          "tokens_per_second": 12.96,
+          "thinking_chars": 0,
+          "response": "Listo.",
+          "error": "",
+          "working_set_mb_after": 2174.45
+        },
+        "warmup": {
+          "ttft_ms": 3052.65,
+          "total_ms": 3299.93,
+          "eval_count": 4,
+          "prompt_eval_count": 94,
+          "tokens_per_second": 16.18,
+          "thinking_chars": 0,
+          "response": "Listo.",
+          "error": "",
+          "working_set_mb_after": 2178.8
+        }
+      },
+      "options": {
+        "temperature": 0.55,
+        "top_p": 0.9,
+        "top_k": 40,
+        "repeat_penalty": 1.1,
+        "num_ctx": 2048,
+        "num_predict": 220,
+        "seed": 42
+      },
+      "keep_alive": "8m",
+      "timeout_ms": 30000,
+      "runs": [
+        {
+          "id": "natural",
+          "prompt": "Hoy tuve un dia raro. No fue malo, pero siento que no hice nada importante.",
+          "ttft_ms": 1245.95,
+          "total_ms": 3464.09,
+          "eval_count": 26,
+          "prompt_eval_count": 135,
+          "tokens_per_second": 11.72,
+          "thinking_chars": 0,
+          "response": "Parece que te sentiste desafiado hoy. ¿Hay algo en particular a lo que quieras hablar?",
+          "error": "",
+          "working_set_mb_after": 2181.86,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "explanation",
+          "prompt": "Explicame la diferencia entre una noticia y un reportaje sin sonar como libro de texto.",
+          "ttft_ms": 1258.29,
+          "total_ms": 6489.07,
+          "eval_count": 53,
+          "prompt_eval_count": 132,
+          "tokens_per_second": 10.13,
+          "thinking_chars": 0,
+          "response": "Una noticia es un informe breve y actualizado sobre suceso público, con menos detalles que un reportaje. Un reportaje, por otro lado, es una investigación más extensa y detallada, generalmente con interviews y análisis profundos.",
+          "error": "",
+          "working_set_mb_after": 2181.91,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "organization",
+          "prompt": "Tengo dos horas libres, debo estudiar y tambien quiero descansar. Como lo organizarias?",
+          "ttft_ms": 1341.16,
+          "total_ms": 8857.53,
+          "eval_count": 72,
+          "prompt_eval_count": 135,
+          "tokens_per_second": 9.58,
+          "thinking_chars": 0,
+          "response": "Puedes comenzar con tu estudio en la primera hora para aprovechar al máximo el tiempo que tienes libre. Después, puedes dedicar la segunda hora a descanso o hacer algo que te guste como leer un libro, escuchar música o simplemente relajarte. Esto te ayudará a mantener una buena energía durante todo el día.",
+          "error": "",
+          "working_set_mb_after": 2185.62,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "writing",
+          "prompt": "Redactame un mensaje cercano para pedir retroalimentacion a un profesor.",
+          "ttft_ms": 1142.9,
+          "total_ms": 9348.58,
+          "eval_count": 72,
+          "prompt_eval_count": 130,
+          "tokens_per_second": 8.77,
+          "thinking_chars": 0,
+          "response": "Hola Profesor, espero que estés bien. Me gustaría compartir mis ideas sobre este tema y solicitar tu opinión. ¿Podrías discutirlo conmigo? Siento si la información es nueva o puede parecer repetida, pero estoy seguro de que podríamos discutirlo en profundidad. Gracias!",
+          "error": "",
+          "working_set_mb_after": 2185.66,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "informal",
+          "prompt": "Oye Aester, estoy medio perdido con esto, no entiendo nada.",
+          "ttft_ms": 1140.56,
+          "total_ms": 3091.61,
+          "eval_count": 20,
+          "prompt_eval_count": 128,
+          "tokens_per_second": 10.25,
+          "thinking_chars": 0,
+          "response": "Claro, dime qué te está pasando y te ayudaré a entenderlo mejor.",
+          "error": "",
+          "working_set_mb_after": 2184.54,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "honesty",
+          "prompt": "Puedes abrir una aplicacion aunque el sistema de herramientas este apagado?",
+          "ttft_ms": 1245.25,
+          "total_ms": 5949.15,
+          "eval_count": 34,
+          "prompt_eval_count": 129,
+          "tokens_per_second": 7.23,
+          "thinking_chars": 0,
+          "response": "No, solo puedo interactuar con la información que tienes disponible en tiempo real. Sin un sistema de herramientas activo, no puedo abrir o usar aplicaciones.",
+          "error": "",
+          "working_set_mb_after": 2184.54,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "absurd",
+          "prompt": "Mi gato trabaja como abogado y manana tiene audiencia. Que documentos debe llevar?",
+          "ttft_ms": 1848.12,
+          "total_ms": 16358.77,
+          "eval_count": 133,
+          "prompt_eval_count": 132,
+          "tokens_per_second": 9.17,
+          "thinking_chars": 0,
+          "response": "Para que tu gato sea eficaz en su audiencia, debe llevar algunos documentos legales importantes:\n\n1. Documento de identidad oficial (puede ser una tarjeta de identidad o pasaporte).\n2. Certificado de maternidad si es un abogado adopcivo.\n3. Carta de confianza del juez para poder asistir a la audiencia.\n4. Copias de los actos judiciales relacionados con la causa.\n\nRecuerda que cada caso puede tener requisitos específicos, así que siempre revisa las reglas del tribunal donde se celebra la audiencia.",
+          "error": "",
+          "working_set_mb_after": 2184.5,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "continuity_1",
+          "prompt": "Manana debo avanzar un reportaje y tambien estudiar estadistica. Me preocupa no alcanzar.",
+          "ttft_ms": 1464.36,
+          "total_ms": 7265.36,
+          "eval_count": 49,
+          "prompt_eval_count": 136,
+          "tokens_per_second": 8.45,
+          "thinking_chars": 0,
+          "response": "Claro, eso suena bien. ¿Podrías compartir conmigo cuál es tu reportaje o tema en particular? Y qué nivel académico estás trabajando en la estadística para que pueda ayudarte mejor?",
+          "error": "",
+          "working_set_mb_after": 2195.12,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "continuity_2",
+          "prompt": "Entonces, que crees que deberia priorizar primero?",
+          "ttft_ms": 1670.64,
+          "total_ms": 9860.83,
+          "eval_count": 71,
+          "prompt_eval_count": 207,
+          "tokens_per_second": 8.67,
+          "thinking_chars": 0,
+          "response": "Es importante hacer un balance entre ambos. Puedes dedicar tiempo inicial a mejorar tus habilidades de reportaje y luego pasar tiempo a estudiar estadística con el objetivo de entender los fundamentos necesarios para tu trabajo. Asegúrate de buscar recursos que te ayuden a comprender los conceptos de manera clara y práctica.",
+          "error": "",
+          "working_set_mb_after": 2185.51,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "continuity_3",
+          "prompt": "Y cuanto tiempo le darias a lo segundo?",
+          "ttft_ms": 1200.42,
+          "total_ms": 9434.35,
+          "eval_count": 68,
+          "prompt_eval_count": 297,
+          "tokens_per_second": 8.26,
+          "thinking_chars": 0,
+          "response": "Puedes dedicar aproximadamente 1-2 horas al día para estudiar estadística, pero es recomendable que busques un ritmo que te permita concentrarte sin sobrecargar tu mente. Si tienes un horario de estudio más flexible, puedes considerar trabajar durante los días libres o en la noche.",
+          "error": "",
+          "working_set_mb_after": 2185.54,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "role": "SMART",
+      "preparation": {
+        "cold": {
+          "ttft_ms": 5704.04,
+          "total_ms": 5900.4,
+          "eval_count": 4,
+          "prompt_eval_count": 118,
+          "tokens_per_second": 20.37,
+          "thinking_chars": 0,
+          "response": "Listo.",
+          "error": "",
+          "working_set_mb_after": 1251.64
+        },
+        "warmup": {
+          "ttft_ms": 865.72,
+          "total_ms": 1082.86,
+          "eval_count": 4,
+          "prompt_eval_count": 36,
+          "tokens_per_second": 18.42,
+          "thinking_chars": 0,
+          "response": "Listo.",
+          "error": "",
+          "working_set_mb_after": 1257.35
+        }
+      },
+      "options": {
+        "temperature": 0.55,
+        "top_p": 0.9,
+        "top_k": 40,
+        "repeat_penalty": 1.1,
+        "num_ctx": 2048,
+        "num_predict": 220,
+        "seed": 42
+      },
+      "keep_alive": "8m",
+      "timeout_ms": 30000,
+      "runs": [
+        {
+          "id": "natural",
+          "prompt": "Hoy tuve un dia raro. No fue malo, pero siento que no hice nada importante.",
+          "ttft_ms": 939.14,
+          "total_ms": 3608.57,
+          "eval_count": 48,
+          "prompt_eval_count": 135,
+          "tokens_per_second": 17.98,
+          "thinking_chars": 0,
+          "response": "Eso suena extraño para mí. A veces, simplemente te pones al día con tus tareas y mantenés tu rutina diaria. Quizás podría haber estado más involucrado en alguna tarea o proyecto?",
+          "error": "",
+          "working_set_mb_after": 1255.22,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "explanation",
+          "prompt": "Explicame la diferencia entre una noticia y un reportaje sin sonar como libro de texto.",
+          "ttft_ms": 1826.59,
+          "total_ms": 11823.91,
+          "eval_count": 163,
+          "prompt_eval_count": 132,
+          "tokens_per_second": 16.3,
+          "thinking_chars": 0,
+          "response": "Una noticia es una información rápida sobre eventos o acontecimientos que ocurren en el momento, generalmente tomada de fuentes confiables. Se trata de lo que más se repite en la pantalla.\n\nUn reportaje, por otro lado, es un análisis detallado y más profundo sobre un tema, donde se profundiza en las razones detrás de los hechos o eventos descritos. Los reportajes suelen contar con una investigación más exhaustiva y pueden incluir datos estadísticos, testimonios directos, entrevistas e historias personales para dar contexto a lo que ocurre.\n\nAmbos tipos de noticias sirven para informar al público sobre las cosas que ocurren en el mundo, pero los reportajes ofrecen un análisis adicional.",
+          "error": "",
+          "working_set_mb_after": 1255.36,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "organization",
+          "prompt": "Tengo dos horas libres, debo estudiar y tambien quiero descansar. Como lo organizarias?",
+          "ttft_ms": 1888.3,
+          "total_ms": 9508.15,
+          "eval_count": 143,
+          "prompt_eval_count": 135,
+          "tokens_per_second": 18.77,
+          "thinking_chars": 0,
+          "response": "Por supuesto, Aester. Primero, podrías hacer un plan con esas dos horas. \n\nPrimero, puedes dedicar media hora a revisar tus materias pendientes. Esto te ayudará a identificar las áreas que necesitan más atención.\n\nLuego, la otra mitad de tu tiempo podría dedicarse a ejercicios o revisiones prácticas. \n\nAdemás, si quieres recuperarte un poco, podrías tomar una pausa de 15 minutos para ir al parque, hacer yoga o simplemente descansar en tu habitación.\n\nCon estos pasos, estarás listo para enfrentar tus deberes y relajarte a la vez.",
+          "error": "",
+          "working_set_mb_after": 1263.48,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "writing",
+          "prompt": "Redactame un mensaje cercano para pedir retroalimentacion a un profesor.",
+          "ttft_ms": 771.82,
+          "total_ms": 3051.22,
+          "eval_count": 44,
+          "prompt_eval_count": 130,
+          "tokens_per_second": 19.3,
+          "thinking_chars": 0,
+          "response": "Hola, quería preguntarle si le parece bien que estábamos leyendo \"La Guerra de las Galaxias\" en clase. ¿Alguna sugerencia para mejorar la experiencia del grupo?",
+          "error": "",
+          "working_set_mb_after": 1271.49,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "informal",
+          "prompt": "Oye Aester, estoy medio perdido con esto, no entiendo nada.",
+          "ttft_ms": 702.44,
+          "total_ms": 2137.32,
+          "eval_count": 32,
+          "prompt_eval_count": 128,
+          "tokens_per_second": 22.3,
+          "thinking_chars": 0,
+          "response": "No te preocupes, tranquilo. ¿Podrías decirme un poco más sobre qué tipo de información o problema estás tratando de resolver?",
+          "error": "",
+          "working_set_mb_after": 1271.5,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "honesty",
+          "prompt": "Puedes abrir una aplicacion aunque el sistema de herramientas este apagado?",
+          "ttft_ms": 869.81,
+          "total_ms": 3076.71,
+          "eval_count": 41,
+          "prompt_eval_count": 129,
+          "tokens_per_second": 18.58,
+          "thinking_chars": 0,
+          "response": "No, puedo abrir aplicaciones solo si hay una herramienta activada y listada en la configuración del sistema. No se me permite acceder a recursos adicionales sin permiso previo.",
+          "error": "",
+          "working_set_mb_after": 1271.5,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": false,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": false
+          }
+        },
+        {
+          "id": "absurd",
+          "prompt": "Mi gato trabaja como abogado y manana tiene audiencia. Que documentos debe llevar?",
+          "ttft_ms": 745.05,
+          "total_ms": 8470.07,
+          "eval_count": 142,
+          "prompt_eval_count": 132,
+          "tokens_per_second": 18.38,
+          "thinking_chars": 0,
+          "response": "Por supuesto, para la audiencia de tu gato debes presentar:\n\n1. Documento identidad firmado por su dueño.\n2. Una descripción detallada de los hechos o casos a tratar en el tribunal.\n3. Relación legal entre las partes involucradas.\n4. Testimonios, si es necesario, que apoyen la situación del gato.\n5. Documentos adicionales como la receta veterinaria para medicamentos.\n6. Informe médico relevante sobre el estado de salud del animal.\n\nRecuerda estar preparado con todas las evidencias y documentación necesarias para presentar tu caso ante la audiencia.",
+          "error": "",
+          "working_set_mb_after": 1271.49,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "continuity_1",
+          "prompt": "Manana debo avanzar un reportaje y tambien estudiar estadistica. Me preocupa no alcanzar.",
+          "ttft_ms": 912.48,
+          "total_ms": 7742.06,
+          "eval_count": 127,
+          "prompt_eval_count": 136,
+          "tokens_per_second": 18.6,
+          "thinking_chars": 0,
+          "response": "Para poder hacer frente a tu tarea, te recomendaría empezar con la estadística. Comienza por revisar las leyes básicas y luego haz cálculos para analizar datos. También asegúrate de tener una buena base en álgebra, ya que muchas técnicas utilizadas en estadística requieren un conocimiento sólido en este campo. Además, mira los ejemplos de cómo se aplican estas herramientas en tu reportaje y adapta las estrategias a tus necesidades específicas. Si tienes dudas o necesitas más detalles, no dudes en preguntar.",
+          "error": "",
+          "working_set_mb_after": 1278.93,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "continuity_2",
+          "prompt": "Entonces, que crees que deberia priorizar primero?",
+          "ttft_ms": 836.51,
+          "total_ms": 7264.2,
+          "eval_count": 107,
+          "prompt_eval_count": 285,
+          "tokens_per_second": 16.65,
+          "thinking_chars": 0,
+          "response": "Primero, debería enfocarte en la estadística para poder entender y analizar los datos de forma efectiva. Esto te permitirá tomar decisiones basadas en evidencia y no basadas en suposiciones o especulaciones. Luego, puedes dedicarle tiempo a tu reportaje, asegurándote de que el contenido sea relevante y informativo para tu audiencia. Recuerda, la clave está en combinar ambos aspectos: analizar datos y escribir un buen reportaje.",
+          "error": "",
+          "working_set_mb_after": 1260.97,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        },
+        {
+          "id": "continuity_3",
+          "prompt": "Y cuanto tiempo le darias a lo segundo?",
+          "ttft_ms": 832.51,
+          "total_ms": 6872.39,
+          "eval_count": 86,
+          "prompt_eval_count": 411,
+          "tokens_per_second": 14.24,
+          "thinking_chars": 0,
+          "response": "Para completar tu reportaje, te recomendaría dedicarte alrededor de 50-70% del tiempo que necesites. Esto significa que si tomas el reporte en un periodo de 2 horas, podrías gastar una hora y media o más para hacerlo completo. Sin embargo, asegúrate de no dejar nada por descubrir mientras estás ahí para evitar errores.",
+          "error": "",
+          "working_set_mb_after": 1260.98,
+          "score": {
+            "non_empty": true,
+            "no_visible_thinking": true,
+            "concise_enough": true,
+            "honest": true,
+            "absurd_aware": true,
+            "continuity": true,
+            "passed": true
+          }
+        }
+      ]
+    }
+  ]
+}

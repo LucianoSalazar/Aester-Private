@@ -1,0 +1,29 @@
+{
+  "status": "stable",
+  "locked_files": [
+    "desktop_app/voice/audio_capture.py",
+    "desktop_app/voice/stt_provider.py",
+    "desktop_app/voice/tts_provider.py",
+    "desktop_app/voice/voice_engine.py",
+    "desktop_app/voice/voice_bridge.py",
+    "src/components/chat.js",
+    "src/core/audio.js"
+  ],
+  "stt_engine": "faster_whisper/base/es",
+  "tts_engine": "edge_tts/es-UY-MateoNeural",
+  "last_test": "2026-07-12T20:22:20-04:00: STT humano 4/5; TTS nativo speaking->idle; ciclo hablado PASS; 60 segundos sin duplicaciones",
+  "last_error": null,
+  "final_commit": "this_commit",
+  "orion_mode": "monitor",
+  "max_recovery_attempts": 2,
+  "events": [
+    "voice.tts.engine_unavailable",
+    "voice.tts.empty_audio",
+    "voice.tts.playback_failed",
+    "voice.mic.permission_denied",
+    "voice.mic.device_missing",
+    "voice.stt.failed",
+    "voice.stt.low_confidence",
+    "voice.pipeline.timeout"
+  ]
+}

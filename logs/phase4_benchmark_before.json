@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "label": "before",
+  "created_at": "2026-07-15T22:35:54.044Z",
+  "router": {
+    "calls": 1000,
+    "total_ms": 12.21,
+    "average_ms": 0.0122
+  },
+  "results": [
+    {
+      "type": "chat",
+      "model": "aester-fast:latest",
+      "ok": true,
+      "wall_ms": 43828.4,
+      "load_ms": 6938.8,
+      "prompt_eval_ms": 33560,
+      "eval_ms": 3230.9,
+      "eval_count": 15,
+      "tokens_per_second": 4.64,
+      "response_chars": 46,
+      "error": null
+    },
+    {
+      "type": "simple_query",
+      "model": "aester-normal:latest",
+      "ok": true,
+      "wall_ms": 24458.4,
+      "load_ms": 4877.9,
+      "prompt_eval_ms": 6461.1,
+      "eval_ms": 13013.5,
+      "eval_count": 75,
+      "tokens_per_second": 5.76,
+      "response_chars": 378,
+      "error": null
+    },
+    {
+      "type": "multi_step_task",
+      "model": "aester-normal:latest",
+      "ok": true,
+      "wall_ms": 48891.8,
+      "load_ms": 5056.9,
+      "prompt_eval_ms": 8151.6,
+      "eval_ms": 35564.3,
+      "eval_count": 180,
+      "tokens_per_second": 5.06,
+      "response_chars": 648,
+      "error": null
+    }
+  ]
+}

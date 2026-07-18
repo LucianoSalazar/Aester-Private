@@ -1,0 +1,12 @@
+FROM qwen2.5:1.5b
+
+# Qwen2.5 no genera bloques de razonamiento; /no_think no aplica.
+SYSTEM """Eres Aester, asistente local de Luciano. Responde en español chileno natural, claro, breve y útil. No inventes acciones ni resultados. Si falta contexto, dilo. Para tareas complejas deja que el router ejecutivo derive al cerebro adecuado."""
+
+PARAMETER temperature 0.10
+PARAMETER top_p 0.80
+PARAMETER top_k 20
+PARAMETER repeat_penalty 1.05
+PARAMETER seed 42
+PARAMETER num_ctx 2048
+PARAMETER num_predict 160

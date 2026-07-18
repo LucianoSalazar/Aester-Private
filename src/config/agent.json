@@ -1,0 +1,97 @@
+{
+  "name": "Aester",
+  "nameEn": "Aester",
+  "title": "Aester está contigo",
+  "status": "Activo",
+  "model": "Aester Local / Qwen2.5 3B",
+  "provider": "Ollama local",
+  "contextSize": 2048,
+  "colors": {
+    "primary": "#22ddff",
+    "secondary": "#2b9dff",
+    "tertiary": "#bff7ff",
+    "success": "#55ffca",
+    "warning": "#fbbf24",
+    "danger": "#ff6b8a"
+  },
+  "skills": [
+    {
+      "icon": "🧠",
+      "name": "Memoria",
+      "status": "on"
+    },
+    {
+      "icon": "💬",
+      "name": "Conversación",
+      "status": "on"
+    },
+    {
+      "icon": "⚙️",
+      "name": "Herramientas",
+      "status": "on"
+    },
+    {
+      "icon": "🌦️",
+      "name": "Clima",
+      "status": "pending"
+    },
+    {
+      "icon": "🎧",
+      "name": "Audio",
+      "status": "on"
+    }
+  ],
+  "tasks": [
+    {
+      "text": "Conservar orbe central",
+      "status": "done"
+    },
+    {
+      "text": "Interfaz aesthetic azul/cian",
+      "status": "done"
+    },
+    {
+      "text": "Conectar Ollama local",
+      "status": "active"
+    },
+    {
+      "text": "Preparar memoria de Aester",
+      "status": "pending"
+    }
+  ],
+  "schedule": [
+    {
+      "time": "local",
+      "name": "Revisión de contexto",
+      "status": "on"
+    },
+    {
+      "time": "manual",
+      "name": "Recordatorios",
+      "status": "pending"
+    }
+  ],
+  "memories": [
+    "Aester usa una interfaz local con orbe central.",
+    "El usuario verificado quiere una IA conversacional, cálida y rápida.",
+    "La paleta visual principal es azul/cian premium."
+  ],
+  "demoTracks": [
+    {
+      "label": "MERKABA",
+      "url": "./assets/audio/Merkaba.mp3"
+    },
+    {
+      "label": "DHAMIKA",
+      "url": "./assets/audio/Dhamika.mp3"
+    },
+    {
+      "label": "VACANT",
+      "url": "./assets/audio/Vacant.mp3"
+    },
+    {
+      "label": "LXSTNGHT",
+      "url": "./assets/audio/lxstnght-back_1.mp3"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "generated_at": "2026-07-16T22:50:53.428Z",
+  "run": "4f37e56b",
+  "fixture": {
+    "write": "Recuerda durante esta conversación que mi proyecto se llama Proyecto Luna, su fuente principal es Valentina y vence el martes a las 12:00.",
+    "read": "¿Cuál es la fuente principal y cuándo vence Proyecto Luna?"
+  },
+  "temp_memory_dir": "C:\\Users\\salaz\\AppData\\Local\\Temp\\aester-memory-path-4f37e56b-W1ap4G",
+  "rows": [
+    {
+      "path": "unit",
+      "identifiers": {
+        "session_id": "unit-4f37e56b",
+        "user_id": "unit-user-4f37e56b",
+        "conversation_id": "unit-conversation-4f37e56b",
+        "write_turn_id": "unit-write-4f37e56b",
+        "read_turn_id": "unit-read-4f37e56b"
+      },
+      "write": {
+        "ok": true,
+        "route": "memory_write",
+        "response": "Listo, guardé Proyecto Luna durante esta conversación.",
+        "scope": "conversation",
+        "attributes_saved": {
+          "primary_source": "Valentina",
+          "deadline": "martes a las 12:00"
+        }
+      },
+      "read": {
+        "ok": true,
+        "route": "memory_read",
+        "response": "Recuerdo que su fuente principal es Valentina, la fecha límite es el martes a las 12:00.",
+        "records_found": 1
+      },
+      "store_snapshot": null,
+      "assertions": {
+        "project": true,
+        "source": true,
+        "deadline": true
+      }
+    },
+    {
+      "path": "integration",
+      "identifiers": {
+        "session_id": "integration-4f37e56b",
+        "user_id": "integration-user-4f37e56b",
+        "conversation_id": "integration-conversation-4f37e56b",
+        "write_turn_id": "integration-write-4f37e56b",
+        "read_turn_id": "integration-read-4f37e56b"
+      },
+      "write": {
+        "ok": true,
+        "route": "memory_write",
+        "response": "Listo, guardé Proyecto Luna durante esta conversación.",
+        "scope": "conversation",
+        "attributes_saved": {
+          "primary_source": "Valentina",
+          "deadline": "martes a las 12:00"
+        }
+      },
+      "read": {
+        "ok": true,
+        "route": "memory_read",
+        "response": "Recuerdo que su fuente principal es Valentina, la fecha límite es el martes a las 12:00.",
+        "records_found": 1
+      },
+      "store_snapshot": null,
+      "assertions": {
+        "project": true,
+        "source": true,
+        "deadline": true
+      }
+    },
+    {
+      "path": "api",
+      "identifiers": {
+        "session_id": "api-4f37e56b",
+        "user_id": "api-user-4f37e56b",
+        "conversation_id": "api-conversation-4f37e56b",
+        "write_turn_id": "api-write-4f37e56b",
+        "read_turn_id": "api-read-4f37e56b"
+      },
+      "write": {
+        "ok": true,
+        "route": "memory_write",
+        "response": "Listo, guardé Proyecto Luna durante esta conversación.",
+        "scope": "",
+        "attributes_saved": {
+          "name": "Proyecto Luna",
+          "primary_source": "Valentina",
+          "deadline": "martes a las 12:00"
+        }
+      },
+      "read": {
+        "ok": true,
+        "route": "memory_read",
+        "response": "Recuerdo que su fuente principal es Valentina, la fecha límite es el martes a las 12:00.",
+        "records_found": null
+      },
+      "store_snapshot": {
+        "id": "ses****80d6",
+        "type": "project",
+        "entity_type": "project",
+        "entity_id": "proyecto-luna",
+        "title": "Proyecto Luna",
+        "project": "Proyecto Luna",
+        "attributes": {
+          "name": "Proyecto Luna",
+          "primary_source": "Valentina",
+          "deadline": "martes a las 12:00"
+        },
+        "attribute_history": [],
+        "scope": "conversation",
+        "user_id": "api-user-4f37e56b",
+        "session_id": "api-4f37e56b",
+        "conversation_id": "api-conversation-4f37e56b",
+        "namespace": "temporary:api-user-4f37e56b:api-4f37e56b:api-conversation-4f37e56b",
+        "source_turn_id": "api-write-4f37e56b",
+        "created_at": "2026-07-16T22:50:53.223Z",
+        "updated_at": "2026-07-16T22:50:53.223Z",
+        "active": true,
+        "status": "active"
+      },
+      "assertions": {
+        "project": true,
+        "source": true,
+        "deadline": true
+      }
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "total": 3
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "label": "after-chat",
+  "created_at": "2026-07-15T22:41:08.929Z",
+  "router": {
+    "calls": 1000,
+    "total_ms": 3.069,
+    "average_ms": 0.0031
+  },
+  "results": [
+    {
+      "type": "chat",
+      "model": "aester-fast:latest",
+      "ok": true,
+      "wall_ms": 7206.1,
+      "load_ms": 2720.9,
+      "prompt_eval_ms": 2806.5,
+      "eval_ms": 1600.4,
+      "eval_count": 13,
+      "tokens_per_second": 8.12,
+      "response_chars": 35,
+      "error": null
+    }
+  ]
+}

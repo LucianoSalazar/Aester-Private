@@ -1,0 +1,24 @@
+AESTER DARK MODE RESTORE & FLICKER FIX MANIFEST
+
+FECHA: 2026-07-04-23-22
+CAUSA: Se elimino el modo oscuro por error durante un rediseño UI asumiendo que era obsoleto, pero era el diseño original de Aester. El problema real era que el modo oscuro parpadeaba.
+
+Archivos respaldados (estado previo al arreglo):
+- style.css
+- index.html
+- src/main.js
+- src/components/ui-settings.js
+
+Archivos identificados con backup del modo oscuro original:
+- style.css.bak
+- index.html.bak2
+- src/main.js.bak
+
+Plan de restauracion:
+1. Extraer colores oscuros, filtros y logica de los archivos .bak.
+2. Reintegrar la clase .dark y vars de color oscuro a style.css.
+3. Arreglar el toggle en ui-settings.js y main.js para permitir elegir Dark o Light y persistir.
+4. Identificar qué causaba parpadeo (probablemente mix-blend-mode, backdrop-filter pesado, o transiciones globales en el body) y removerlo en modo dark.
+
+Rollback:
+- Copiar los archivos desde este directorio D:\Aester\Aester_Activo\docs\file-backups\dark-mode-restore-flicker-fix-2026-07-04-23-22 a la raíz.

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "pmem-mqpzj9jy-51xrvd",
+      "type": "user_preference",
+      "text": "recuerda que prefiero respuestas muy cortas",
+      "tags": [
+        "preference",
+        "luciano-local"
+      ],
+      "source": "explicit-memory",
+      "importance": "high",
+      "metadata": {},
+      "created_at": "2026-06-23T01:48:10.654Z",
+      "updated_at": "2026-06-23T01:48:10.654Z",
+      "deleted": false
+    }
+  ],
+  "summaries": [],
+  "updated_at": "2026-07-16T00:09:35.723Z"
+}

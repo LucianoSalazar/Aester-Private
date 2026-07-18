@@ -1,0 +1,29 @@
+# MANIFIESTO: HOTFIX VISOR DE MEMORIA
+Fecha/Hora: 2026-07-04T21:59:00-04:00
+
+## 1. Estado Actual (git status --short)
+ M .gitignore
+ M config.json
+ M index.html
+ M package-lock.json
+ M package.json
+ ... (archivos de backend y src modificados y trackeados)
+?? docs/AESTER_TELEGRAM_FINAL_FIX.md
+?? docs/file-backups/cognitive-adapter.before-memory-context-leak-hotfix.2026-07-04-21-48.bak
+?? docs/file-backups/memory-context-leak-patch-2026-07-04-21-48.txt
+... (varios no trackeados)
+
+## 2. Archivo a tocar
+- `server/aester/cognition/cognitive-adapter.js`
+
+## 3. Causa confirmada
+La función `projectSummaryResponse(context)` y `stateSummaryResponse(context)` devuelven una representación cruda, tipo log interno, de la memoria. La función `isExplicitMemoryDumpRequest` atrapaba tanto consultas amigables ("muestra tu memoria") como comandos técnicos crudos, disparando el volcado técnico feo en ambos casos.
+
+## 4. Cambio aplicado
+- Se separó `isExplicitMemoryDumpRequest` en `isPrettyMemoryViewerRequest` y `isRawMemoryDumpRequest`.
+- Se creó `prettyMemoryViewerResponse(context)` para mostrar un resumen ordenado por categorías sin dump crudo, IDs ni strings técnicos en inglés.
+- Si es `isPrettyMemoryViewerRequest`, se llama a `prettyMemoryViewerResponse`.
+- Solo si es `isRawMemoryDumpRequest` ("muestra dump técnico"), se llama al volcado viejo.
+
+## 5. Rollback
+Restaurar `docs\file-backups\cognitive-adapter.before-memory-viewer-hotfix.2026-07-04-21-59.bak` hacia `server/aester/cognition/cognitive-adapter.js`.

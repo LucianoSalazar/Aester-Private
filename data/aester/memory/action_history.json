@@ -1,0 +1,54 @@
+{
+  "actions": [
+    {
+      "id": "action-1e2973c775",
+      "timestamp": "2026-06-12T21:40:54.148904+00:00",
+      "intent": "calculate",
+      "tool": "calculate",
+      "success": true,
+      "confirmation_required": false,
+      "path": "",
+      "error": ""
+    },
+    {
+      "id": "action-923ba9d052",
+      "timestamp": "2026-06-13T22:31:47.619456+00:00",
+      "intent": "open_youtube",
+      "tool": "open_youtube",
+      "success": true,
+      "confirmation_required": false,
+      "path": "",
+      "error": ""
+    },
+    {
+      "id": "action-bc6a2b2dd9",
+      "timestamp": "2026-06-13T22:32:26.930780+00:00",
+      "intent": "play_spotify",
+      "tool": "play_spotify",
+      "success": true,
+      "confirmation_required": false,
+      "path": "",
+      "error": ""
+    },
+    {
+      "id": "action-aea9056863",
+      "timestamp": "2026-06-14T03:32:24.249838+00:00",
+      "intent": "calculate",
+      "tool": "calculate",
+      "success": true,
+      "confirmation_required": false,
+      "path": "",
+      "error": ""
+    },
+    {
+      "id": "action-214a34bc27",
+      "timestamp": "2026-06-14T03:56:44.735532+00:00",
+      "intent": "calculate",
+      "tool": "calculate",
+      "success": true,
+      "confirmation_required": false,
+      "path": "",
+      "error": ""
+    }
+  ]
+}

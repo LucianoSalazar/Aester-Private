@@ -1,0 +1,350 @@
+{
+  "generated_at": "2026-07-18T19:41:39.485337+00:00",
+  "pid": 10140,
+  "executable": "C:\\Python311\\pythonw.exe",
+  "argv": [
+    "D:\\Aester\\Aester_Activo\\aester_presence.py"
+  ],
+  "working_directory": "D:\\Aester\\Aester_Activo",
+  "root": "D:\\Aester\\Aester_Activo",
+  "git_commit": "b317f3252834559c11f7d453a986cf78401aa858",
+  "entrypoint_sha256": "71e2f44247990006ddfcaf1101ce8e3e1d98d91fdd9629de80dbb13bac41159a",
+  "loaded_local_modules": [
+    {
+      "module": "__main__",
+      "path": "aester_presence.py",
+      "source_sha256": "71e2f44247990006ddfcaf1101ce8e3e1d98d91fdd9629de80dbb13bac41159a",
+      "backup_like_path": false
+    },
+    {
+      "module": "desktop_app.voice",
+      "path": "desktop_app/voice/__init__.py",
+      "source_sha256": "4add181e5b3a7cae4610fe04e0c62946c9d8d9fb5ab225862710d43ab7104938",
+      "backup_like_path": false
+    },
+    {
+      "module": "desktop_app.voice.audio_capture",
+      "path": "desktop_app/voice/audio_capture.py",
+      "source_sha256": "bdeb7f1d745178beb386744fb02ee7ab008aa1d6e4bcc0e906e8f9a3360b22c0",
+      "backup_like_path": false
+    },
+    {
+      "module": "desktop_app.voice.silero_vad",
+      "path": "desktop_app/voice/silero_vad.py",
+      "source_sha256": "47d52c9a0a949430dc1a7aa237af31742c3dfb89f8d4e7229569b1ddbc01f1b1",
+      "backup_like_path": false
+    },
+    {
+      "module": "desktop_app.voice.stt_debug_log",
+      "path": "desktop_app/voice/stt_debug_log.py",
+      "source_sha256": "0b3a4190a05fd18fdcb598cdfbc60137824aa1e0531d7b96e404241670125ba1",
+      "backup_like_path": false
+    },
+    {
+      "module": "desktop_app.voice.stt_provider",
+      "path": "desktop_app/voice/stt_provider.py",
+      "source_sha256": "616bd5959e1ab2016b4616047549ef5910a7fc1ed7fca86a6901408d8908ce90",
+      "backup_like_path": false
+    },
+    {
+      "module": "desktop_app.voice.tts_provider",
+      "path": "desktop_app/voice/tts_provider.py",
+      "source_sha256": "cc9115744769e1f306f80e7dae240969591c1098a5caf2cd19506419bd172bfe",
+      "backup_like_path": false
+    },
+    {
+      "module": "desktop_app.voice.voice_engine",
+      "path": "desktop_app/voice/voice_engine.py",
+      "source_sha256": "2efb696c8ae1b3221babcd4434ad35a1d315b38a3c59163d240b73eef05a608b",
+      "backup_like_path": false
+    },
+    {
+      "module": "desktop_app.voice.voice_state",
+      "path": "desktop_app/voice/voice_state.py",
+      "source_sha256": "2b60126b14b5b51ca1bd37733d02d42630bdc6574085bba4adb5161a06d30e52",
+      "backup_like_path": false
+    },
+    {
+      "module": "presence",
+      "path": "presence/__init__.py",
+      "source_sha256": "975d199bbf6185ca10b5a3c34038924521153e6b1cf89ea9f71cc02db415c6f3",
+      "backup_like_path": false
+    },
+    {
+      "module": "presence.commands",
+      "path": "presence/commands.py",
+      "source_sha256": "6df28d5c0514eff8e46bfc59198f58fd4a145d2b2f70cde6d5f88342d4139351",
+      "backup_like_path": false
+    },
+    {
+      "module": "presence.conversation",
+      "path": "presence/conversation.py",
+      "source_sha256": "35f5ace45b090bf70eeab7cf0b2f11cdddb09c3511f03df065fb851e0c70d6f8",
+      "backup_like_path": false
+    },
+    {
+      "module": "presence.hotkey",
+      "path": "presence/hotkey.py",
+      "source_sha256": "7dd96474febb20e7612cec255dfc06bf96bb50e058603d73f1b43e4940c3a02b",
+      "backup_like_path": false
+    },
+    {
+      "module": "presence.hotword",
+      "path": "presence/hotword.py",
+      "source_sha256": "e9b78c92ef7aede181b2bbc2bafc23e23bd7e37a8eb69b76688d3524127d0c78",
+      "backup_like_path": false
+    },
+    {
+      "module": "presence.instrumented_engine",
+      "path": "presence/instrumented_engine.py",
+      "source_sha256": "c86ca52b802b2dafc7a5ce8442a2a2aa34f5637924c12173f31ffca319fd5cb5",
+      "backup_like_path": false
+    },
+    {
+      "module": "presence.latency",
+      "path": "presence/latency.py",
+      "source_sha256": "2d5d32bb758feba4da7ab263125f3030eed2dfe3b4fd5cd628b13a7bcc1f525d",
+      "backup_like_path": false
+    },
+    {
+      "module": "presence.orb_widget",
+      "path": "presence/orb_widget.py",
+      "source_sha256": "d80a9df75b1d8ae71820ba7b42ebdd4fce233b862bbc09cc72516d14af67d2c2",
+      "backup_like_path": false
+    },
+    {
+      "module": "presence.runtime",
+      "path": "presence/runtime.py",
+      "source_sha256": "c8718d153cf9d2c3633a7698b5848cee75b0e76a2111b3e7bc3ba076985ce363",
+      "backup_like_path": false
+    },
+    {
+      "module": "presence.runtime_manifest",
+      "path": "presence/runtime_manifest.py",
+      "source_sha256": "8382c6d9b1ada7843aa139efa8f695e9a59fd39a3a1b7d13b4af6571dc6cff5f",
+      "backup_like_path": false
+    },
+    {
+      "module": "presence.semantic",
+      "path": "presence/semantic.py",
+      "source_sha256": "7ca8e55c55eafbedc3bcabcb94f76b1216e71679d127cec59b91ae924fc1b474",
+      "backup_like_path": false
+    },
+    {
+      "module": "presence.state_machine",
+      "path": "presence/state_machine.py",
+      "source_sha256": "819b3ee920d0981e59005164dfaeac65c8d2efb860688c961e1f8422f85e72fb",
+      "backup_like_path": false
+    },
+    {
+      "module": "presence.voice_controller",
+      "path": "presence/voice_controller.py",
+      "source_sha256": "9dcad7e5c684e3ed28fa1d3a0c2f824808756bc6f2f1a119717b7a5db8fb4083",
+      "backup_like_path": false
+    },
+    {
+      "module": "presence.watchdog",
+      "path": "presence/watchdog.py",
+      "source_sha256": "05197380296eb504b645f3436ce079b8829d9daf52beead20e7483551eb6527e",
+      "backup_like_path": false
+    }
+  ],
+  "loaded_backup_module_count": 0,
+  "environment_overrides": {},
+  "backend_url": "http://127.0.0.1:9999",
+  "frontend_url": "http://127.0.0.1:8001",
+  "voice": {
+    "mode": "native_desktop",
+    "capture_mode": "push_to_talk",
+    "auto_send": true,
+    "streaming_transcript": false,
+    "safe_final_mode": true,
+    "partial_chunk_seconds": 1.5,
+    "max_record_seconds": 14,
+    "silence_timeout_ms": 850,
+    "tts_enabled": true,
+    "conversation_loop_ready": true,
+    "conversation_loop_enabled": false,
+    "web_speech_used": false,
+    "windows_h_used": false,
+    "capture": {
+      "available": true,
+      "provider": "pyaudio",
+      "devices": [
+        {
+          "index": 0,
+          "name": "Asignador de sonido Microsoft - Input",
+          "channels": 2,
+          "sample_rate": 44100
+        },
+        {
+          "index": 1,
+          "name": "Grupo de microfones (Tecnologia",
+          "channels": 2,
+          "sample_rate": 44100
+        },
+        {
+          "index": 4,
+          "name": "Controlador primario de captura de sonido",
+          "channels": 2,
+          "sample_rate": 44100
+        },
+        {
+          "index": 5,
+          "name": "Grupo de microfones (Tecnologia IntelÂ® Smart Sound para microfones digitais)",
+          "channels": 2,
+          "sample_rate": 44100
+        },
+        {
+          "index": 9,
+          "name": "Grupo de microfones (Tecnologia IntelÂ® Smart Sound para microfones digitais)",
+          "channels": 2,
+          "sample_rate": 48000
+        },
+        {
+          "index": 10,
+          "name": "Mezcla estÃ©reo (Realtek HD Audio Stereo input)",
+          "channels": 2,
+          "sample_rate": 48000
+        },
+        {
+          "index": 11,
+          "name": "MicrÃ³fono (Realtek HD Audio Mic input)",
+          "channels": 2,
+          "sample_rate": 44100
+        },
+        {
+          "index": 14,
+          "name": "Altavoz de PC (Realtek HD Audio output with SST)",
+          "channels": 2,
+          "sample_rate": 48000
+        }
+      ]
+    },
+    "stt": {
+      "provider": "faster_whisper",
+      "installed": true,
+      "available": true,
+      "configured": true,
+      "reason": "ready",
+      "message": "faster-whisper listo.",
+      "model": "base",
+      "model_source": "D:\\Aester\\Aester_Activo\\desktop_app\\models\\faster-whisper-base",
+      "model_path_exists": true,
+      "device": "cpu",
+      "compute_type": "int8",
+      "language": "es",
+      "beam_size": 1,
+      "vad_filter": true,
+      "timeout_seconds": 55,
+      "safe_final_mode": true,
+      "model_loaded": false,
+      "load_duration_ms": null,
+      "loaded_at": "",
+      "last_error": "",
+      "active_provider": "faster_whisper",
+      "requested_provider": "faster_whisper",
+      "faster_whisper": {
+        "provider": "faster_whisper",
+        "installed": true,
+        "available": true,
+        "configured": true,
+        "reason": "ready",
+        "message": "faster-whisper listo.",
+        "model": "base",
+        "model_source": "D:\\Aester\\Aester_Activo\\desktop_app\\models\\faster-whisper-base",
+        "model_path_exists": true,
+        "device": "cpu",
+        "compute_type": "int8",
+        "language": "es",
+        "beam_size": 1,
+        "vad_filter": true,
+        "timeout_seconds": 55,
+        "safe_final_mode": true,
+        "model_loaded": false,
+        "load_duration_ms": null,
+        "loaded_at": "",
+        "last_error": ""
+      },
+      "vosk_fallback": {
+        "provider": "vosk",
+        "installed": true,
+        "available": true,
+        "configured": true,
+        "reason": "ready",
+        "message": "Vosk fallback listo.",
+        "model_path": "D:\\Aester\\Aester_Activo\\desktop_app\\models\\vosk-es",
+        "last_error": ""
+      },
+      "fallback_available": true
+    },
+    "tts": {
+      "provider": "kokoro",
+      "active_provider": "kokoro",
+      "available": true,
+      "reason": "ready",
+      "message": "Kokoro local listo.",
+      "voice": "em_alex",
+      "primary_available": true,
+      "fallbacks": {
+        "edge_tts": true,
+        "pyttsx3": true
+      },
+      "last_fallback": "",
+      "rate": "-5%",
+      "pitch": "-2Hz",
+      "max_chars": 700
+    },
+    "state": {
+      "state": "idle",
+      "message": "Listo",
+      "listening": false,
+      "transcribing": false,
+      "thinking": false,
+      "speaking": false,
+      "last_error": "",
+      "last_transcript": "",
+      "last_response": "",
+      "updated_at": "2026-07-18T15:41:37"
+    },
+    "ready": true,
+    "message": "Voz nativa lista.",
+    "elevenlabs": {
+      "enabled": false,
+      "configured": false,
+      "model_id": "eleven_multilingual_v2",
+      "max_chars_per_request": 600,
+      "daily_char_limit": 3000
+    }
+  },
+  "hotword": {
+    "provider": "openwakeword",
+    "preferred_provider": "verified",
+    "hotword_mode": "verified",
+    "custom_model_role": "experimental",
+    "verification_required": true,
+    "fallback_provider": "faster-whisper-local",
+    "fallback_reason": "",
+    "wake_word": "Aester",
+    "activation_phrase": "Aester, te necesito",
+    "custom_model_available": true,
+    "openwakeword_preprocessors_available": true,
+    "faster_whisper_fallback_available": true,
+    "vosk_keyword_model_available": true,
+    "paused": false,
+    "windows_observed": 0,
+    "detections": 0,
+    "last_detection_score": null,
+    "false_positives": 0,
+    "verification_attempts": 0,
+    "verification_rejections": 0,
+    "last_verification_confirmed": null,
+    "keyword_confidence": 0.995,
+    "threshold": 0.9,
+    "confirmation_frames": 4,
+    "observed_detection_rate": 0.0,
+    "audio_local_only": true,
+    "free_form_transcription": false,
+    "command_preroll_buffered": false
+  }
+}

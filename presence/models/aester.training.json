@@ -1,0 +1,121 @@
+{
+  "trained_at_utc": "2026-07-15T21:33:37.415549+00:00",
+  "method": "Kokoro multi-voice/speed + clear negatives + streaming-aligned 80 ms windows + local real voice features weighted 3x + locally mined hard negatives",
+  "feature_backbone": "openWakeWord melspectrogram.onnx + embedding_model.onnx; 16x96 windows from the same streaming AudioFeatures buffer used at inference",
+  "synthetic_dataset_sha256": "c180bded8743d4bc7329a23f527c60a37e34b7886a300be5b6e2a0a30bc722ea",
+  "audio_local_only": true,
+  "seed": 20260714,
+  "augmentation_variants_per_synthetic_train_clip": 2,
+  "counts": {
+    "positive_train_features": 7890,
+    "negative_train_features": 13900,
+    "positive_test_features": 400,
+    "negative_test_features": 600,
+    "background_train_features": 1300,
+    "background_test_features": 200,
+    "real_voice_original_features": 40,
+    "real_voice_train_original_features": 30,
+    "real_voice_validation_holdout_features": 10,
+    "real_voice_weight": 3,
+    "hard_negative_source_count": 25,
+    "hard_negative_train_base_features": 180,
+    "hard_negative_train_weight": 5,
+    "hard_negative_validation_features": 45
+  },
+  "input_shape": [
+    16,
+    96
+  ],
+  "validation": {
+    "threshold": 0.9,
+    "confirmation_frames": 4,
+    "recall": 0.987805,
+    "false_positive_rate": 0.002367,
+    "threshold_source": "explicit_streaming_calibration",
+    "automatic_window_threshold": {
+      "threshold": 0.67,
+      "recall": 0.997561,
+      "false_positive_rate": 0.004734
+    },
+    "synthetic_positive_recall": 0.99,
+    "real_holdout_recall": 0.9,
+    "negative_false_positive_rate": 0.002367,
+    "synthetic_negative_false_positive_rate": 0.0,
+    "background_false_positive_rate": 0.0,
+    "hard_negative_false_positive_rate": 0.044444
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.147688,
+      "validation_loss": 0.045522
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.017591,
+      "validation_loss": 0.033308
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.009976,
+      "validation_loss": 0.070554
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.006775,
+      "validation_loss": 0.028954
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.001641,
+      "validation_loss": 0.037304
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.003389,
+      "validation_loss": 0.014147
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.001054,
+      "validation_loss": 0.034614
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.000126,
+      "validation_loss": 0.028891
+    },
+    {
+      "epoch": 9,
+      "train_loss": 9.3e-05,
+      "validation_loss": 0.02971
+    },
+    {
+      "epoch": 10,
+      "train_loss": 7.5e-05,
+      "validation_loss": 0.031676
+    },
+    {
+      "epoch": 11,
+      "train_loss": 6.1e-05,
+      "validation_loss": 0.032098
+    },
+    {
+      "epoch": 12,
+      "train_loss": 5.1e-05,
+      "validation_loss": 0.033709
+    },
+    {
+      "epoch": 13,
+      "train_loss": 4.3e-05,
+      "validation_loss": 0.033822
+    },
+    {
+      "epoch": 14,
+      "train_loss": 3.6e-05,
+      "validation_loss": 0.03468
+    }
+  ],
+  "onnx_sha256": "db6522a7ec36d2b4993cc784d8cd5e6a1140559b027b800ff1a3c22d906d101e",
+  "onnx_verified_against_pytorch": true
+}

@@ -1,0 +1,21 @@
+{
+  "completed_at_utc": "2026-07-15T21:29:49.627337+00:00",
+  "method": "streaming hard-negative mining; top-scoring frames per false activation",
+  "audio_local_only": true,
+  "source_wav_count_this_extraction": 7,
+  "source_count_total": 25,
+  "augmentation_variants_per_source": 2,
+  "top_frames_per_version": 3,
+  "feature_shape": [
+    225,
+    16,
+    96
+  ],
+  "newly_extracted_feature_count": 63,
+  "group_count": 25,
+  "score_before_training_min": 3.3020973205566406e-05,
+  "score_before_training_max": 0.9999064207077026,
+  "feature_artifact_sha256": "3ce3533c3e2794d6a4c866e0c5e3359223819a8bac5dceb4192778c09d046c47",
+  "raw_audio_deleted_after_feature_verification": true,
+  "raw_wav_remaining": 0
+}

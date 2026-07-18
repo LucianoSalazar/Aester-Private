@@ -1,0 +1,31 @@
+export function nativeVoiceConfig() {
+  return {
+    mode: process.env.AESTER_VOICE_MODE || 'native_desktop',
+    captureMode: process.env.AESTER_VOICE_CAPTURE_MODE || 'push_to_talk',
+    autoSend: process.env.AESTER_VOICE_AUTO_SEND === 'true',
+    maxRecordSeconds: Number(process.env.AESTER_VOICE_MAX_RECORD_SECONDS || 18),
+    silenceTimeoutMs: Number(process.env.AESTER_VOICE_FINAL_SILENCE_MS || process.env.AESTER_VOICE_SILENCE_TIMEOUT_MS || 1800),
+    streamingTranscript: process.env.AESTER_VOICE_STREAMING_TRANSCRIPT === 'true',
+    partialChunkSeconds: Number(process.env.AESTER_VOICE_PARTIAL_CHUNK_SECONDS || 1.5),
+    ttsEnabled: process.env.AESTER_VOICE_TTS_ENABLED !== 'false',
+    ttsProvider: process.env.AESTER_TTS_PROVIDER || 'windows_sapi',
+    ttsMaxChars: Number(process.env.AESTER_TTS_MAX_CHARS || 700),
+    sttProvider: process.env.AESTER_STT_PROVIDER || 'faster_whisper',
+    whisperModel: process.env.AESTER_WHISPER_MODEL || 'base',
+    whisperModelPath: process.env.AESTER_WHISPER_MODEL_PATH || 'desktop_app/models/faster-whisper-base',
+    whisperDevice: process.env.AESTER_WHISPER_DEVICE || 'cpu',
+    whisperComputeType: process.env.AESTER_WHISPER_COMPUTE_TYPE || 'int8',
+    whisperLanguage: process.env.AESTER_WHISPER_LANGUAGE || 'es',
+    whisperBeamSize: Number(process.env.AESTER_WHISPER_BEAM_SIZE || 1),
+    whisperVad: process.env.AESTER_WHISPER_VAD !== 'false',
+    conversationLoopReady: true,
+    conversationLoopEnabled: (process.env.AESTER_VOICE_CAPTURE_MODE || 'push_to_talk') === 'conversation_loop',
+    elevenlabs: {
+      enabled: process.env.ELEVENLABS_ENABLED === 'true',
+      configured: Boolean(process.env.ELEVENLABS_API_KEY),
+      modelId: process.env.ELEVENLABS_MODEL_ID || 'eleven_multilingual_v2',
+      maxCharsPerRequest: Number(process.env.ELEVENLABS_MAX_CHARS_PER_REQUEST || 600),
+      dailyCharLimit: Number(process.env.ELEVENLABS_DAILY_CHAR_LIMIT || 3000),
+    },
+  };
+}

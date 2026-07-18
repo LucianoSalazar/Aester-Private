@@ -1,0 +1,130 @@
+﻿AESTER ORCHESTRATOR GOOGLE GMAIL REPAIR MANIFEST
+Timestamp: 20260703-205301
+Root: D:\Aester\Aester_Activo
+
+SQLite backup:
+D:\Aester\Aester_Activo\docs\n8n-backups\database-before-orchestrator-google-gmail-repair-20260703-205301.sqlite
+
+SQLite integrity_check:
+ok
+
+Workflow exports:
+
+FullName                                                                                                               
+--------                                                                                                               
+D:\Aester\Aester_Activo\docs\n8n-backups\Aester Google Workspace Cloud Bridge - BEFORE ORCHESTRATOR GOOGLE GMAIL REP...
+D:\Aester\Aester_Activo\docs\n8n-backups\Aester Main Orchestrator - BEFORE ORCHESTRATOR GOOGLE GMAIL REPAIR - 202607...
+D:\Aester\Aester_Activo\docs\n8n-backups\Aester Web Search - BEFORE ORCHESTRATOR GOOGLE GMAIL REPAIR - 20260703-2053...
+
+
+
+
+Git status --short:
+ M .gitignore
+ M config.json
+ M index.html
+ M package-lock.json
+ M package.json
+ M public/manifest.json
+ M server/index.js
+ M server/routes/chat.js
+ M server/routes/memory.js
+ M server/routes/schedule.js
+ M server/routes/skills.js
+ M server/routes/status.js
+ M server/routes/tasks.js
+ M server/routes/tts-routes.js
+ M server/routes/voice.js
+ M server/tts.js
+ M src/components/chat.js
+ M src/components/controls.js
+ M src/components/draggable.js
+ M src/components/memory.js
+ M src/components/orb-messages.js
+ M src/components/powersave.js
+ M src/components/schedule.js
+ M src/components/skills.js
+ M src/components/tasks.js
+ M src/components/thought-stream.js
+ M src/config/agent.json
+ M src/config/config-loader.js
+ M src/config/theme.js
+ M src/core/audio.js
+ M src/core/scene.js
+ M src/main.js
+ M style.css
+?? .env.example
+?? .env.supabase.example
+?? AESTER_UI_CHANGES.md
+?? Iniciar_Aester_Total.bat
+?? Iniciar_Aester_Total_DEBUG.bat
+?? MIGRATION_TO_CLEAN_AESTER.md
+?? actions/
+?? assets/aester/
+?? assets/avatars/
+?? backend/
+?? config/
+?? data/
+?? desktop_app/
+?? docs/
+?? integrations/
+?? memory/
+?? personality/
+?? runtime/
+?? scripts/
+?? server/aester/
+?? server/routes/actions.js
+?? server/routes/automations.js
+?? server/routes/brain.js
+?? server/routes/finance.js
+?? server/routes/google-workspace.js
+?? server/routes/llm-raw.js
+?? server/routes/security.js
+?? server/routes/supabase.js
+?? server/routes/ui-settings.js
+?? server/routes/web-search.js
+?? src/components/nucleus-toggle.js
+?? src/components/ui-settings.js
+?? src/ui/
+?? start_aester.bat
+?? start_aester.ps1
+?? tmp/
+
+
+n8n processes:
+
+
+ProcessId   : 7228
+CommandLine : "C:\Program Files\nodejs\node.exe" C:\Users\salaz\AppData\Roaming\npm\node_modules\n8n\bin\n8n start 
+
+ProcessId   : 5948
+CommandLine : node --disallow-code-generation-from-strings --disable-proto=delete 
+              C:\Users\salaz\AppData\Roaming\npm\node_modules\n8n\node_modules\@n8n\task-runner\dist\start.js
+
+
+
+
+
+Workflows expected to inspect/touch:
+- Aester Main Orchestrator
+- Aester Google Workspace Cloud Bridge (verification only unless required)
+- Aester Web Search (verification only unless required)
+- Gmail-related workflows if present
+
+Files expected to touch:
+- docs/AESTER_ORCHESTRATOR_REPAIR_REPORT.md
+- docs/AESTER_GOOGLE_CLOUD_SYNC_IMPLEMENTATION.md
+- docs/AESTER_GMAIL_OAUTH_RECOVERY.md if Gmail requires manual reconnect
+- docs/AESTER_SUPER_IA_GOOGLE_WORKSPACE_CONNECTION.md
+- n8n SQLite workflow records if a workflow repair is required
+
+Forbidden files/areas:
+- UI Desktop, avatar, orbe, CSS, Vite, dist, desktop_app, start_aester.ps1, Starter V2, Cloudflare, voz, modelos, tokens, secrets, visual assets, base memory implementation.
+
+Initial state:
+- Google Cloud Bridge functional for Drive/Docs/Calendar in previous phase.
+- Gmail OAuth reports: The OAuth client was deleted.
+- Aester Main Orchestrator activation reports Bad request / timeout.
+
+Initial hypothesis:
+- Main Orchestrator activation is likely blocked by Telegram Trigger webhook registration environment, duplicate webhook registration, or a node/credential validation issue. Exact cause pending diagnostic.

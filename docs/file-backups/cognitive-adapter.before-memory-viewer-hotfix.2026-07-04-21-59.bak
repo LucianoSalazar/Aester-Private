@@ -1,0 +1,205 @@
+import { shouldStoreMemoryFragment } from '../memory-base/memory-store.js';
+import { applyStablePersonalityToDraft } from '../personality/aester-personality.js';
+import { buildPromptContext } from './prompt-context-builder.js';
+
+export function isCognitionEnabled(env = process.env) {
+  const value = String(env.AESTER_COGNITION_ENABLED ?? 'true').trim().toLowerCase();
+  return !['0', 'false', 'off', 'no', 'disabled'].includes(value);
+}
+
+export async function prepareCognitiveContextForChat(message = '', options = {}) {
+  return buildPromptContext({ message, userId: options.userId }, options);
+}
+
+export async function prepareAesterBrainContext(message = '', options = {}) {
+  if (!isCognitionEnabled(options.env || process.env)) {
+    return { enabled: false, context: null, contextBlock: '', safety: null, directResponse: null };
+  }
+
+  const context = await prepareCognitiveContextForChat(message, options);
+  const safety = evaluateSafetyBeforeAction({ message }, context);
+  const memory = evaluateMemorySaveSuggestion(message, context);
+  const directResponse = directResponseForContext(context, safety);
+
+  return {
+    enabled: true,
+    context,
+    safety,
+    memory,
+    directResponse,
+    contextBlock: buildCognitivePromptBlock(context, safety, memory),
+  };
+}
+
+export function applyPersonalityToDraftResponse(draft = '', context = {}) {
+  return applyStablePersonalityToDraft(draft, context);
+}
+
+export function buildCapabilitiesResponse() {
+  return [
+    'Mi rey, puedo ayudarte en varias cosas.',
+    '',
+    'Puedo conversar contigo, explicarte temas paso a paso, ayudarte a programar Aester, recordar proyectos importantes cuando estan guardados en memoria, organizar tareas, trabajar con Finance, Drive, Docs y Calendar, apoyar reportajes, revisar ideas, crear textos y buscar informacion cuando Web Search este disponible.',
+    '',
+    'Tambien tengo reglas de seguridad: no envio correos, no borro archivos, no cambio permisos ni hago acciones delicadas sin confirmacion explicita. Y si algo no esta conectado, te lo digo sin inventar.',
+  ].join('\n');
+}
+
+export function evaluateMemorySaveSuggestion(message = '', context = {}) {
+  const policy = shouldStoreMemoryFragment({ text: message });
+  return {
+    shouldSuggestSave: Boolean(policy.shouldSave),
+    shouldSaveAutomatically: false,
+    reason: policy.reason,
+    proposedType: policy.proposedType || null,
+    userId: context.userId || 'luciano',
+  };
+}
+
+export function evaluateSafetyBeforeAction(action = {}, context = {}) {
+  const actionName = String(action.name || action.type || '').toLowerCase();
+  const message = String(action.message || context.message || '').toLowerCase();
+  const riskLevel = context.riskLevel || 'low';
+
+  if (riskLevel === 'critical') {
+    return {
+      allowed: false,
+      requiresConfirmation: true,
+      riskLevel: 'critical',
+      reason: 'critical_risk_requires_explicit_confirmation',
+    };
+  }
+
+  if (/gmail|send_email|correo/.test(actionName) || /manda.*correo|envia.*correo/.test(message)) {
+    return {
+      allowed: false,
+      requiresConfirmation: true,
+      riskLevel: 'high',
+      reason: 'gmail_send_requires_explicit_confirmation_and_complete_recipient',
+    };
+  }
+
+  if (/calendar|event/.test(actionName) && /mass|masivo|todos|semana completa/.test(message)) {
+    return {
+      allowed: false,
+      requiresConfirmation: true,
+      riskLevel: 'high',
+      reason: 'calendar_mass_creation_requires_confirmation',
+    };
+  }
+
+  if (/drive/.test(actionName) && /delete|move|share|permission|borra|mueve|comparte|permisos/.test(message)) {
+    return {
+      allowed: false,
+      requiresConfirmation: true,
+      riskLevel: 'critical',
+      reason: 'drive_destructive_action_requires_confirmation',
+    };
+  }
+
+  return {
+    allowed: false,
+    requiresConfirmation: false,
+    riskLevel,
+    reason: 'tools_not_executed_in_entrega_2',
+  };
+}
+
+export function buildCognitivePromptBlock(context = {}, safety = {}, memory = {}) {
+  if (!context?.detectedIntent) return '';
+  const lines = [
+    'AESTER COGNITIVE CONTEXT:',
+    `- userId: ${context.userId || 'luciano'}`,
+    `- detectedIntent: ${context.detectedIntent}`,
+    context.relatedProject ? `- relatedProject: ${context.relatedProject}` : '',
+    context.relatedTool ? `- relatedTool: ${context.relatedTool}` : '',
+    `- riskLevel: ${context.riskLevel || safety?.riskLevel || 'low'}`,
+    safety?.reason ? `- safetyDecision: ${safety.reason}; requiresConfirmation=${Boolean(safety.requiresConfirmation)}` : '',
+    context.shouldAskClarification ? '- shouldAskClarification: true' : '',
+    memory?.shouldSuggestSave ? `- memorySuggestion: ${memory.proposedType || 'memory'}; ${memory.reason}` : '',
+    formatRows('Project state', context.projectState, (item) => `${item.name}: ${item.status}. ${item.summary || ''}`),
+    formatRows('Tool state', context.toolState, (item) => `${item.name}: ${item.status}. ${item.summary || ''}`),
+    formatRows('Relevant memory', context.relevantMemories, (item) => `${item.type}/${item.title}: ${item.content}`),
+    formatRows('Safety rules', context.safetyRules, (item) => `${item.title}: ${item.content}`),
+    context.personalityContext ? `Personality context:\n${limitText(context.personalityContext, 1400)}` : '',
+    'Instructions: use this context selectively; do not claim memories that are not listed; do not execute tools from this block; if safety asks for confirmation, ask instead of acting.',
+  ].filter(Boolean);
+  return limitText(lines.join('\n'), 4200);
+}
+
+export function isExplicitMemoryDumpRequest(message = '') {
+  const text = String(message || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return /\b(muestrame tu memoria|muestra tu memoria|lista tus memorias|dime exactamente que tienes guardado|que memoria tienes sobre aester|dump de memoria|muestra el estado tecnico completo)\b/i.test(text);
+}
+
+function directResponseForContext(context = {}, safety = {}) {
+  if (!context?.detectedIntent) return null;
+  if (context.detectedIntent === 'capabilities') {
+    return buildCapabilitiesResponse();
+  }
+  if (context.detectedIntent === 'affection_question') {
+    return applyStablePersonalityToDraft('affection', context);
+  }
+  if (context.detectedIntent === 'state_question') {
+    if (isExplicitMemoryDumpRequest(context.message)) {
+      return stateSummaryResponse(context);
+    }
+  }
+  if (context.detectedIntent === 'project_aester') {
+    if (isExplicitMemoryDumpRequest(context.message)) {
+      return projectSummaryResponse(context);
+    }
+  }
+  if (context.riskLevel === 'critical') {
+    if (/\b(token|credencial|password|contrasena|api key|secreto)\b/i.test(context.message || '')) {
+      return 'Detecte un posible secreto o token. No lo voy a guardar ni repetir como memoria. Mejor dejalo en un `.env` o gestor seguro y hablemos usando el nombre de la variable.';
+    }
+    return 'No voy a ejecutar eso a ciegas, querido. Borrar, mover, compartir archivos o manejar secretos requiere confirmacion explicita y una revision clara del riesgo antes de tocar nada.';
+  }
+  if (context.detectedIntent === 'gmail_request' && context.shouldAskClarification) {
+    return 'Puedo ayudarte con el correo, pero no voy a enviarlo sin confirmacion explicita. Necesito destinatario, asunto y contenido antes de preparar cualquier accion.';
+  }
+  if (context.detectedIntent === 'calendar_request' && context.shouldAskClarification) {
+    return 'Puedo ayudarte con calendario, pero necesito fecha, hora y confirmacion antes de crear eventos. Si son muchos eventos, lo revisamos primero como plan.';
+  }
+  if (safety?.requiresConfirmation && ['high', 'critical'].includes(safety.riskLevel)) {
+    return 'Puedo ayudarte, pero esa accion necesita confirmacion explicita y datos completos antes de hacer cualquier cosa.';
+  }
+  return null;
+}
+
+function stateSummaryResponse(context = {}) {
+  const projects = (context.projectState || [])
+    .slice(0, 8)
+    .map((item) => `${item.name}: ${item.status}${item.summary ? ` (${item.summary})` : ''}`);
+  const tools = (context.toolState || [])
+    .slice(0, 8)
+    .map((item) => `${item.name}: ${item.status}${item.summary ? ` (${item.summary})` : ''}`);
+  const parts = [];
+  if (projects.length) parts.push(`Proyectos:\n${projects.map((row) => `- ${row}`).join('\n')}`);
+  if (tools.length) parts.push(`Herramientas:\n${tools.map((row) => `- ${row}`).join('\n')}`);
+  if (!parts.length) return 'No tengo estado suficiente para responder eso sin inventar. Puedo revisar el estado de proyectos y herramientas cuando este disponible.';
+  return `Ya, esto es lo que veo sin inventar:\n\n${parts.join('\n\n')}`;
+}
+
+function projectSummaryResponse(context = {}) {
+  const projects = context.projectState || [];
+  const memories = context.relevantMemories || [];
+  const rows = [
+    ...projects.map((item) => `- ${item.name}: ${item.status}. ${item.summary || ''}`.trim()),
+    ...memories.map((item) => `- ${item.title}: ${item.content}`.trim()),
+  ].slice(0, 8);
+  if (!rows.length) return 'Tengo a Aester como proyecto activo, pero no encontre mas memoria confirmada para esa pregunta. Prefiero no rellenar con suposiciones.';
+  return `Sobre Aester, tengo esto confirmado:\n${rows.join('\n')}`;
+}
+
+function formatRows(label, rows = [], formatter) {
+  const list = (Array.isArray(rows) ? rows : []).slice(0, 6);
+  if (!list.length) return '';
+  return `${label}:\n${list.map((item) => `- ${limitText(formatter(item), 260)}`).join('\n')}`;
+}
+
+function limitText(text = '', max = 500) {
+  const clean = String(text || '').replace(/\s+\n/g, '\n').trim();
+  return clean.length > max ? `${clean.slice(0, max - 3).trim()}...` : clean;
+}

@@ -1,0 +1,23 @@
+{
+  "visual_identity": "Aester, no Jarvis ni OpenJarvis en la interfaz visible.",
+  "default_visual_mode": "BALANCED",
+  "available_visual_modes": [
+    "LIGHT",
+    "BALANCED",
+    "CINEMATIC"
+  ],
+  "default_model": "qwen2.5-coder:3b",
+  "optional_aester_model": "aester-fast",
+  "fast_fallbacks": [
+    "qwen2.5-coder:3b",
+    "phi3:mini"
+  ],
+  "preferred_voice": "voz masculina local",
+  "interaction_style": [
+    "rapida",
+    "bonita",
+    "util",
+    "viva",
+    "operativa"
+  ]
+}
